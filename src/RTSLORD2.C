@@ -9781,7 +9781,7 @@ get_master_details(                   /* fill in a master's details           */
     /* the sixth master */
     strcpy(master_name, "Sparhawk");
 #ifdef GCWINNT
-    strcpy(weapon_name, "DOUBLE Bladed Sword");
+    strcpy(weapon_name, "Double Bladed Sword");
 #else
     strcpy(weapon_name, "Double Bladed Sword");
 #endif
