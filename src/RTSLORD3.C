@@ -3344,7 +3344,7 @@ void weapon_table(             /* weapon number to its data            */
   /* weapon 3 */
   if (weapon == 3) {
 #ifdef GCWINNT
-    strcpy(name, "SHORT Sword");
+    strcpy(name, "Short Sword");
 #else
     strcpy(name, "Short Sword");
 #endif
@@ -3354,7 +3354,7 @@ void weapon_table(             /* weapon number to its data            */
   /* weapon 4 */
   if (weapon == 4) {
 #ifdef GCWINNT
-    strcpy(name, "LONG Sword");
+    strcpy(name, "Long Sword");
 #else
     strcpy(name, "Long Sword");
 #endif
@@ -3933,7 +3933,7 @@ void describe_looks(int sex,    /* 0 for a man                  */
     if (charm == 26) {
       strcpy(text,
 #ifdef GCWINNT
-             "is only one step away from good looking..But a LONG"
+             "is only one step away from good looking..But a long"
 #else
              "is only one step away from good looking..But a long"
 #endif
@@ -3965,7 +3965,7 @@ void describe_looks(int sex,    /* 0 for a man                  */
     /* scores 34 to 36 */
     if (charm == 34) {
 #ifdef GCWINNT
-      strcpy(text, "is fairly strapping, but his hair is SOOO LONG!");
+      strcpy(text, "is fairly strapping, but his hair is SOOO long!");
 #else
       strcpy(text, "is fairly strapping, but his hair is SOOO long!");
 #endif
@@ -4286,7 +4286,7 @@ void describe_looks(int sex,    /* 0 for a man                  */
     if (charm == 26) {
       strcpy(text,
 #ifdef GCWINNT
-             "is only one step away from good looking..But a LONG"
+             "is only one step away from good looking..But a long"
 #else
              "is only one step away from good looking..But a long"
 #endif

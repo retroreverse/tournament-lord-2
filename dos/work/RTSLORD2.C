@@ -602,7 +602,7 @@ int press_statement_entry(void) /* press statement, first step          */
     } else if (strlen(input) > 0x37) {
       prf(
 #ifdef GCWINNT
-          colour_to_ansi_buf1("\n  `2You talk so LONG the press gets bored and"
+          colour_to_ansi_buf1("\n  `2You talk so long the press gets bored and"
 #else
           colour_to_ansi_buf1("\n  `2You talk so long the press gets bored and"
 #endif
@@ -5149,7 +5149,7 @@ int death_knight_court_event(void) {
                             " shall not harm a hair on his\n"));
     prf(
 #ifdef GCWINNT
-        colour_to_ansi_buf1("  head, as LONG as I have a breath in me"
+        colour_to_ansi_buf1("  head, as long as I have a breath in me"
 #else
         colour_to_ansi_buf1("  head, as long as I have a breath in me"
 #endif
@@ -8682,7 +8682,7 @@ void raise_class_skill(void) {
       /* a new skill: the old man appears and teaches it */
       prf(
 #ifdef GCWINNT
-          colour_to_ansi_buf1("\n  `2An old man with a LONG white beard"
+          colour_to_ansi_buf1("\n  `2An old man with a long white beard"
 #else
           colour_to_ansi_buf1("\n  `2An old man with a long white beard"
 #endif
@@ -9717,7 +9717,7 @@ get_master_details(                   /* fill in a master's details           */
     /* the first master */
     strcpy(master_name, "Halder");
 #ifdef GCWINNT
-    strcpy(weapon_name, "SHORT Sword");
+    strcpy(weapon_name, "Short Sword");
 #else
     strcpy(weapon_name, "Short Sword");
 #endif
