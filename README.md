@@ -27,3 +27,21 @@ python3 build.py --target utils  # support utilities only
 ```
 
 Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `utils/`, or `docs/`.
+
+## Known Original Bugs & DOS/NT Divergences (For Future Light-Patch Pass)
+
+> Kept verbatim in this repository to preserve byte-exactness (`cmp -s` exit 0). Planned for cleanup in a future light-patch branch.
+
+- **DOS→NT uppercase type macros / search-and-replace artifacts:** Uses `LONG, SHORT` (often from lazy DOS 16-bit `int`/`long` → NT Win32 search-and-replace porting).
+- **Preserved original bugs / `(sic)` quirks:**
+  - `RTSLORD.C`: /* (sic) counts records copied, never read; written volatile only so the compiler keeps the counter the original code increments */
+  - `RTSLORD.C`: /* (sic) BCC32 exits nested scopes to this shared tail; an inner break cannot reach it without extra control flow (repair). */
+  - `RTSLORD.C`: /* records copied; never read (sic) */
+  - `RTSLORD.C`: /* Tests whether a file exists by opening it for reading. Returns 1 when it can be opened, 0 when it cannot. (sic) The file pointer is close
+  - `RTSLORD.C`: /* Tests whether a file exists by opening it for reading. Returns 1 when it can be opened, 0 when it cannot. (sic) The file pointer is close
+  - `RTSLORD.C`: /* Formats a number with a comma between each group of three digits (1234567 becomes 1,234,567). The digits are taken from the end of the de
+- **Documented match-only forms, quirks & divergences (from original handoff/recovery docs):**
+  - *Build and check:*
+    - No separate data units: variables are typed C in `RTSLORD.C`; literals are in the functions using them.
+    - Registration logic is ordinary C in `RTSLORD2.C`. No code is printed by the build or listed here.
+
