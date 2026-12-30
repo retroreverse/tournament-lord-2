@@ -47,3 +47,8 @@ Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `
     - No separate data units: variables are typed C in `RTSLORD.C`; literals are in the functions using them.
     - Registration logic is ordinary C in `RTSLORD2.C`. No code is printed by the build or listed here.
 
+
+## Release Notes (Patched / Dual-Platform)
+
+See [`RELEASE_NOTES.md`](./RELEASE_NOTES.md) for the full sysop changelog, bug fixes, and DOS/NT design choices.
+- **Uppercase `SHORT`/`LONG` String-Literal Corruptions:** Fixed `"SHORT Sword"` → `"Short Sword"`, `"LONG Sword"` → `"Long Sword"`, and dialogue strings across 4 files.
