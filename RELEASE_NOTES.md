@@ -2,6 +2,7 @@
 
 ## What's Fixed / New in This Release
 
+- **Remaining `SHORT` Straggler:** Fixed `"her hair is too SHORT."` → `"her hair is too short."` in `RTSLORD3.C`.
 - **Uppercase `SHORT`/`LONG` String-Literal Corruptions:** Fixed `"SHORT Sword"` → `"Short Sword"`, `"LONG Sword"` → `"Long Sword"`, and dialogue strings across 4 files.
 
 ## DOS vs NT Behavioral & Compatibility Choices
