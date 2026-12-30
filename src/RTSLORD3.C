@@ -4318,7 +4318,7 @@ void describe_looks(int sex,    /* 0 for a man                  */
     /* scores 34 to 36 */
     if (charm == 34) {
 #ifdef GCWINNT
-      strcpy(text, "is fairly cute, but her hair is too SHORT.");
+      strcpy(text, "is fairly cute, but her hair is too short.");
 #else
       strcpy(text, "is fairly cute, but her hair is too short.");
 #endif
