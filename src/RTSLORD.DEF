@@ -1,0 +1,6 @@
+; RTSLORD2.DLL: the original keeps the first game's module name and description
+LIBRARY RTSLORD
+PROTMODE
+DESCRIPTION 'RTSLORD.DLL'
+EXPORTS
+     _INIT__RTSLORD
