@@ -129,7 +129,7 @@ int weapon_shop(void) /* weapon shop                          */
   char name[30];
   char gold[16];
 
-  if (curplr->state == 0x32) {
+  if (curplr->state == 50) {
     /* selling: waiting for the answer to the shopkeeper's offer */
     if (curplr->draw_screen == 1) {
       show_prompt_with_figures(usrnum);
@@ -162,7 +162,7 @@ int weapon_shop(void) /* weapon shop                          */
       show_prompt_with_figures(usrnum);
       return (1);
     }
-  } else if (curplr->state == 0x46) {
+  } else if (curplr->state == 70) {
     /* buying: waiting for the answer to the shopkeeper's price */
     if (curplr->draw_screen == 1) {
       show_prompt_with_figures(usrnum);
@@ -205,7 +205,7 @@ int weapon_shop(void) /* weapon shop                          */
           chan_a->weapon_len = copy_text_return_len(chan_a->weapon, name);
           chan_a->strength = chan_a->strength + curplr->item_power;
           chan_a->weapon_num = curplr->item_num;
-          usrptr->substt = 0x11A;
+          usrptr->substt = 282;
           set_menu_keys_for_state();
           show_prompt_with_figures(usrnum);
           return (1);
@@ -246,8 +246,8 @@ int weapon_shop(void) /* weapon shop                          */
                 "  `9\"Hmmm...I will sell you my FAVORITE`% %s`9"
                 " for %s!\"\n"),
             name, gold);
-        curplr->state = 0x46;
-        curplr->prompt_msg = 0x6E;
+        curplr->state = 70;
+        curplr->prompt_msg = 110;
         show_prompt_with_figures(usrnum);
         curplr->input_mode = 1;
         strcpy(curplr->menu_keys, "NY");
@@ -257,7 +257,7 @@ int weapon_shop(void) /* weapon shop                          */
   } else {
     /* the shop menu */
     /* the menu: show it, then act on the letter typed */
-    usrptr->substt = 0x69;
+    usrptr->substt = 105;
     set_menu_keys_for_state();
     if (curplr->draw_screen == 1) {
       prfmsg(KINGA, colour_to_ansi_buf1(curplr->name));
@@ -268,7 +268,7 @@ int weapon_shop(void) /* weapon shop                          */
       /* "Q" or "R": leave the shop */
       if ((buf9c12[0] == 'Q') | (buf9c12[0] == 'R')) {
         if (chan_a->expert_mode != 0) {
-          usrptr->substt = 0x11A;
+          usrptr->substt = 282;
           curplr->draw_screen = 0;
           set_menu_keys_for_state();
           prf("\n");
@@ -298,8 +298,8 @@ int weapon_shop(void) /* weapon shop                          */
           prf(colour_to_ansi_buf1("  `9\"Hmm...I will buy that`% %s`9 for %s."
                                   "  Agreed?\"\n"),
               name, gold);
-          curplr->state = 0x32;
-          curplr->prompt_msg = 0x6F;
+          curplr->state = 50;
+          curplr->prompt_msg = 111;
           show_prompt_with_figures(usrnum);
           strcpy(curplr->menu_keys, "NY");
           return (1);
@@ -308,7 +308,7 @@ int weapon_shop(void) /* weapon shop                          */
       /* "B": ask which weapon he wants to buy */
       else if (buf9c12[0] == 'B') {
         prfmsg(KABUY);
-        curplr->prompt_msg = 0x6C;
+        curplr->prompt_msg = 108;
         show_prompt_with_figures(usrnum);
         curplr->input_mode = 2;
         return (1);
@@ -393,7 +393,7 @@ int confirm_press_statement(void) /* confirm the press statement          */
   char name[100];
 
   /* confirmation prompt of the press statement */
-  usrptr->substt = 0xE8;
+  usrptr->substt = 232;
   set_menu_keys_for_state();
   if (curplr->draw_screen == 1) {
     show_prompt_with_figures(usrnum);
@@ -411,9 +411,9 @@ int confirm_press_statement(void) /* confirm the press statement          */
     }
     /* "N": ask again */
     if (buf9c12[0] == 'N') {
-      usrptr->substt = 0xE7;
+      usrptr->substt = 231;
       set_menu_keys_for_state();
-      curplr->prompt_msg = 0xEA;
+      curplr->prompt_msg = 234;
       show_prompt_with_figures(usrnum);
       curplr->input_mode = 2;
 #ifdef GCWINNT
@@ -424,11 +424,11 @@ int confirm_press_statement(void) /* confirm the press statement          */
       if (chan_a->hit_points < 1) {
         return (0);
       }
-      usrptr->substt = 0x3B;
+      usrptr->substt = 59;
       /* state 0xC5: announce the player by name */
-      if (curplr->state == 0xC5) {
+      if (curplr->state == 197) {
         curplr->draw_screen = 0;
-        usrptr->substt = 0x75;
+        usrptr->substt = 117;
         set_menu_keys_for_state();
         curplr->input_mode = 2;
         pascal_to_c_string(name, chan_a->weapon_len, chan_a->weapon);
@@ -436,13 +436,13 @@ int confirm_press_statement(void) /* confirm the press statement          */
         /* show who is in the jabber room */
         show_jabber_room_members();
         curplr->foe_chan = -1;
-        curplr->state = 0xC3;
+        curplr->state = 195;
 #ifdef GCWINNT
         return 1;
 #endif
       } else {
-        if (curplr->state == 0x4B) {
-          usrptr->substt = 0x8F;
+        if (curplr->state == 75) {
+          usrptr->substt = 143;
         }
         set_menu_keys_for_state();
         show_prompt_with_figures(usrnum);
@@ -488,7 +488,7 @@ int build_press_statement(void) /* build the press statement            */
   char said[300];
 
   /* the mood menu of the press statement */
-  usrptr->substt = 0xE9;
+  usrptr->substt = 233;
   set_menu_keys_for_state();
   if (curplr->draw_screen == 1) {
     prfmsg(PRESSE);
@@ -576,7 +576,7 @@ int press_statement_entry(void) /* press statement, first step          */
 {
   char name[100];
 
-  usrptr->substt = 0xE7;
+  usrptr->substt = 231;
   set_menu_keys_for_state();
   if (curplr->draw_screen == 1) {
     /* the prompt is shown again */
@@ -599,7 +599,7 @@ int press_statement_entry(void) /* press statement, first step          */
 #else
       goto leave;
 #endif
-    } else if (strlen(input) > 0x37) {
+    } else if (strlen(input) > 55) {
       prf(
 #ifdef GCWINNT
           colour_to_ansi_buf1("\n  `2You talk so long the press gets bored and"
@@ -624,19 +624,19 @@ int press_statement_entry(void) /* press statement, first step          */
     if (chan_a->hit_points < 1) {
       /* dead: thrown out of the inn */
       log_bad_saying();
-      if (curplr->state == 0x4B) {
+      if (curplr->state == 75) {
         prf(colour_to_ansi_buf1(
             "\n  `2Your body is thrown out an Inn window!"));
       }
       return (0);
     }
     log_player_saying();
-    usrptr->substt = 0x3B;
+    usrptr->substt = 59;
     set_menu_keys_for_state();
-    if (curplr->state == 0xC5) {
+    if (curplr->state == 197) {
       /* back to the jabber room */
       curplr->draw_screen = 0;
-      usrptr->substt = 0x75;
+      usrptr->substt = 117;
       set_menu_keys_for_state();
       curplr->input_mode = 2;
       pascal_to_c_string(name, chan_a->weapon_len, chan_a->weapon);
@@ -644,14 +644,14 @@ int press_statement_entry(void) /* press statement, first step          */
       /* show who is in the jabber room */
       show_jabber_room_members();
       curplr->foe_chan = -1;
-      curplr->state = 0xC3;
+      curplr->state = 195;
 #ifdef GCWINNT
 
       return 1;
 #endif
     } else {
-      if (curplr->state == 0x4B) {
-        usrptr->substt = 0x8F;
+      if (curplr->state == 75) {
+        usrptr->substt = 143;
       }
       set_menu_keys_for_state();
       show_prompt_with_figures(usrnum);
@@ -751,7 +751,7 @@ int daily_log_screens(void) /* daily log screens                    */
   char path[80];
 
   /* state 0x14: the daily log */
-  usrptr->substt = 0x14;
+  usrptr->substt = 20;
   set_menu_keys_for_state();
   if (curplr->draw_screen == 1) {
     /* first time here: today's log */
@@ -797,7 +797,7 @@ int daily_log_screens(void) /* daily log screens                    */
     }
     /* the places that led here return to their own menu state */
     if ((curplr->state == 0x29) | (chan_a->room_rented == 5)) {
-      usrptr->substt = 0xCF;
+      usrptr->substt = 207;
       set_menu_keys_for_state();
       prf("\n");
       show_prompt_with_figures(usrnum);
@@ -805,7 +805,7 @@ int daily_log_screens(void) /* daily log screens                    */
       return (1);
     } else {
       /* everybody else goes back to the main menu */
-      usrptr->substt = 0x11A;
+      usrptr->substt = 282;
       set_menu_keys_for_state();
       prf("\n");
       show_prompt_with_figures(usrnum);
@@ -874,7 +874,7 @@ int training_master_hall(void) /* training master                      */
   char text[200];
 
   /* state 0xA8: the training master's hall */
-  usrptr->substt = 0xA8;
+  usrptr->substt = 168;
   set_menu_keys_for_state();
   /* clear the master's experience and work it out for this level */
   curplr->master_exp = 0;
@@ -894,7 +894,7 @@ int training_master_hall(void) /* training master                      */
 #endif
   /* the player's game name as a C string */
   pascal_to_c_string(name, chan_a->weapon_len, chan_a->weapon);
-  if (curplr->state == 0x32) {
+  if (curplr->state == 50) {
     /* the player raises his weapon to strike */
     prf("\b\b\b\b\b\b\b\b\b");
     prf(colour_to_ansi_buf1(
@@ -906,11 +906,11 @@ int training_master_hall(void) /* training master                      */
     strcpy(curplr->menu_keys, " ABCDEFGHIJKLMNOPQRSTUVWXYZ");
     prfmsg(PAUSE);
     curplr->prompt_msg = PAUSE;
-    curplr->state = 0x33;
+    curplr->state = 51;
 #ifdef GCWINNT
     return 1;
 #endif
-  } else if (curplr->state == 0x33) {
+  } else if (curplr->state == 51) {
     /* the weapon is gone */
     prf("\b\b\b\b\b\b\b\b\b");
     prf(colour_to_ansi_buf1(
@@ -918,11 +918,11 @@ int training_master_hall(void) /* training master                      */
     prfmsg(PAUSE);
     strcpy(curplr->menu_keys, " ABCDEFGHIJKLMNOPQRSTUVWXYZ");
     curplr->prompt_msg = PAUSE;
-    curplr->state = 0x34;
+    curplr->state = 52;
 #ifdef GCWINNT
     return 1;
 #endif
-  } else if (curplr->state == 0x34) {
+  } else if (curplr->state == 52) {
     /* the humiliation is over */
     prf("\b\b\b\b\b\b\b\b\b");
     prfmsg(THUMIL);
@@ -949,7 +949,7 @@ int training_master_hall(void) /* training master                      */
                                 " words advise you to find and\n"));
         prf(colour_to_ansi_buf1("  kill the `4Red Dragon`2.\n"));
         prfmsg(PAUSE);
-        usrptr->substt = 0x11A;
+        usrptr->substt = 282;
         set_menu_keys_for_state();
 #ifdef GCWINNT
         return 1;
@@ -965,7 +965,7 @@ int training_master_hall(void) /* training master                      */
       /* "R": back to the main menu */
       curplr->master_exp = 0;
       prf("\n");
-      usrptr->substt = 0x11A;
+      usrptr->substt = 282;
       set_menu_keys_for_state();
       show_prompt_with_figures(usrnum);
 #ifdef GCWINNT
@@ -1014,14 +1014,14 @@ int training_master_hall(void) /* training master                      */
         prfmsg(PAUSE);
         strcpy(curplr->menu_keys, " ABCDEFGHIJKLMNOPQRSTUVWXYZ");
         curplr->prompt_msg = PAUSE;
-        curplr->state = 0x32;
+        curplr->state = 50;
 #ifdef GCWINNT
         return 1;
 #endif
       } else {
         /* experience enough: the fight with the master begins */
         prfmsg(TFIGHT, name, colour_to_ansi_buf1(curplr->foe_name));
-        usrptr->substt = 0xEE;
+        usrptr->substt = 238;
         curplr->draw_screen = 1;
         curplr->acct_b = -1;
         flush_output(usrnum);
@@ -1030,7 +1030,7 @@ int training_master_hall(void) /* training master                      */
 #ifdef GCWINNT
         if (random(10) == 1) {
 #else
-        if ((int)(rand() * 10L / 0x8000L) == 1) {
+        if ((int)(rand() * 10L / 32768L) == 1) {
 #endif
           prf(colour_to_ansi_buf1("  `0%s `2surprises you!\r\r"),
               colour_to_ansi_buf2(curplr->foe_name));
@@ -1047,8 +1047,8 @@ int training_master_hall(void) /* training master                      */
       }
     } else if (buf9c12[0] == 'V') {
       /* "V": visit the room entered from here */
-      usrptr->substt = 0x18;
-      curplr->pause_substt = 0xA8;
+      usrptr->substt = 24;
+      curplr->pause_substt = 168;
       strcpy(curplr->saved_keys, curplr->menu_keys);
       show_heroes_list();
 #ifdef GCWINNT
@@ -1146,7 +1146,7 @@ int mystical_skills_menu(void) /* mystical skills menu                 */
 {
   int pick;
 
-  usrptr->substt = 0xD4;
+  usrptr->substt = 212;
   set_menu_keys_for_state();
   if (curplr->draw_screen == 1) {
     /* the menu is drawn */
@@ -1155,7 +1155,7 @@ int mystical_skills_menu(void) /* mystical skills menu                 */
 #ifdef GCWINNT
     pick = random(7) + 1;
 #else
-    pick = (int)(rand() * 7L / 0x8000L) + 1;
+    pick = (int)(rand() * 7L / 32768L) + 1;
 #endif
     prf(colour_to_ansi_buf1("`5  "));
     /* one of seven lines to open the menu */
@@ -1242,7 +1242,7 @@ int mystical_skills_menu(void) /* mystical skills menu                 */
   } else if (buf9c12[0] == 'Q') {
     /* "Q": back to the status screens */
     prf("\n\n");
-    usrptr->substt = 0xEE;
+    usrptr->substt = 238;
     set_menu_keys_for_state();
     show_own_fight_status();
     return (1);
@@ -1290,7 +1290,7 @@ int mystical_skills_menu(void) /* mystical skills menu                 */
     buf9c12[0] = '6';
   }
   /* go to the fight screen with the chosen skill */
-  usrptr->substt = 0xEE;
+  usrptr->substt = 238;
   set_menu_keys_for_state();
   return (fight_round_key_command());
 }
@@ -1322,7 +1322,7 @@ int rent_room_at_inn(void) /* rent a room at the inn               */
 {
   long cost;
 
-  usrptr->substt = 0x88;
+  usrptr->substt = 136;
   set_menu_keys_for_state();
   /* the price of a room: 400 gold per level */
   cost = chan_a->level * 400;
@@ -1355,7 +1355,7 @@ int rent_room_at_inn(void) /* rent a room at the inn               */
 #ifdef GCWINNT
       goto back_to_bar; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (back_to_bar). */
 #else
-      usrptr->substt = 0xCF;
+      usrptr->substt = 207;
       set_menu_keys_for_state();
       show_prompt_with_figures(usrnum);
       return (1);
@@ -1381,7 +1381,7 @@ int rent_room_at_inn(void) /* rent a room at the inn               */
 #ifdef GCWINNT
   back_to_bar:
 #endif
-    usrptr->substt = 0xCF;
+    usrptr->substt = 207;
     set_menu_keys_for_state();
     show_prompt_with_figures(usrnum);
 #ifdef GCWINNT
@@ -1551,7 +1551,7 @@ int confirm_name_change(void) /* confirm a change of game name        */
   char name[100];
 #endif
 
-  usrptr->substt = 0x97;
+  usrptr->substt = 151;
   set_menu_keys_for_state();
   if (curplr->draw_screen == 1) {
     /* show the name for confirmation */
@@ -1559,7 +1559,7 @@ int confirm_name_change(void) /* confirm a change of game name        */
     curplr->draw_screen = 0;
     curplr->input_mode = 1;
     strcpy(curplr->menu_keys, "YN");
-    curplr->prompt_msg = 0x27;
+    curplr->prompt_msg = 39;
 #ifdef GCWINNT
     return 1;
 #endif
@@ -1569,7 +1569,7 @@ int confirm_name_change(void) /* confirm a change of game name        */
     prfmsg(GETNAM);
     echon();
     curplr->input_mode = 2;
-    usrptr->substt = 0x98;
+    usrptr->substt = 152;
 #ifdef GCWINNT
     return 1;
 #endif
@@ -1579,7 +1579,7 @@ int confirm_name_change(void) /* confirm a change of game name        */
     strcpy(curplr->name, curplr->typed_text);
     chan_a->name_len = copy_text_return_len(chan_a->name, curplr->name);
     pascal_to_c_string(name, chan_a->name_len, chan_a->name);
-    usrptr->substt = 0x8F;
+    usrptr->substt = 143;
     set_menu_keys_for_state();
     curplr->input_mode = 1;
     prf(colour_to_ansi_buf1("\n\n  `%NAME CHANGED.\n"));
@@ -1671,7 +1671,7 @@ STATIC int bard_sings_song(void) /* the bard sings a song                */
 #ifdef GCWINNT
   pick = random(4) + 1;
 #else
-  pick = (int)(rand() * 4L / 0x8000L) + 1;
+  pick = (int)(rand() * 4L / 32768L) + 1;
 #endif
   if (pick == 1) {
     prfmsg(SONGM1, colour_to_ansi_buf1(curplr->name));
@@ -1724,7 +1724,7 @@ STATIC int bard_sings_unisex_song(void) /* the bard sings a song (SONGU) */
 #ifdef GCWINNT
   pick = random(5) + 1;
 #else
-  pick = (int)(rand() * 5L / 0x8000L) + 1;
+  pick = (int)(rand() * 5L / 32768L) + 1;
 #endif
   if (pick == 1) {
     prfmsg(SONGU1, colour_to_ansi_buf1(curplr->name));
@@ -1779,7 +1779,7 @@ STATIC void bard_sings_female_song(void) /* the bard sings to a female player */
 #ifdef GCWINNT
   pick = random(3) + 1;
 #else
-  pick = (int)(rand() * 3L / 0x8000L) + 1;
+  pick = (int)(rand() * 3L / 32768L) + 1;
 #endif
   if (pick == 1) {
     prfmsg(SONGF1, colour_to_ansi_buf1(curplr->name));
@@ -1857,7 +1857,7 @@ void save_player_from_chan_b(void) /* write the player record back         */
 #ifdef GCWINNT
         memcpy(oth_chan, chan_b, sizeof(struct chan));
 #else
-        memcpy(oth_chan, chan_b, 0xEC);
+        memcpy(oth_chan, chan_b, 236);
 #endif
         refresh_list_from_chan_b();
         return;
@@ -1881,8 +1881,8 @@ void save_player_from_chan_b(void) /* write the player record back         */
     recsz = sizeof(struct chan);
     pos = (long)curplr->acct_b * recsz;
 #else
-    recsz = 0xEC;
-    pos = (long)curplr->acct_b * 0xEC;
+    recsz = 236;
+    pos = (long)curplr->acct_b * 236;
 #endif
     fseek(fp, pos, 0);
     fwrite(chan_b, (unsigned)recsz, 1, fp);
@@ -1944,7 +1944,7 @@ int bard_menu(void) /* the bard's bar menu (state 0x16E)    */
   int pick;
 
   /* the state of the bard's bar */
-  usrptr->substt = 0x16E;
+  usrptr->substt = 366;
   set_menu_keys_for_state();
   if (curplr->draw_screen == 1) {
     /* the greeting depends on the sex figure */
@@ -1973,7 +1973,7 @@ int bard_menu(void) /* the bard's bar menu (state 0x16E)    */
 #ifdef GCWINNT
     if (random(2) + 1 == 1) {
 #else
-    if ((int)(rand() * 2L / 0x8000L) + 1 == 1) {
+    if ((int)(rand() * 2L / 32768L) + 1 == 1) {
 #endif
       bard_sings_unisex_song();
     } else if (chan_a->sex == 0) {
@@ -2020,7 +2020,7 @@ int bard_menu(void) /* the bard's bar menu (state 0x16E)    */
 #ifdef GCWINNT
       pick = random(8) + 1;
 #else
-      pick = (int)(rand() * 8L / 0x8000L) + 1;
+      pick = (int)(rand() * 8L / 32768L) + 1;
 #endif
       if (pick == 1) {
         prf(colour_to_ansi_buf1("\n\n  `0\"I love you too, honey!\"\n"));
@@ -2081,7 +2081,7 @@ int bard_menu(void) /* the bard's bar menu (state 0x16E)    */
   else if ((buf9c12[0] == 'R') | (buf9c12[0] == 'Q')) {
     prf(colour_to_ansi_buf1(
         "\n\n  `2You decide to cruise the bar for a while.\n"));
-    usrptr->substt = 0xCF;
+    usrptr->substt = 207;
     set_menu_keys_for_state();
     show_prompt_with_figures(usrnum);
     return (1);
@@ -2147,17 +2147,17 @@ int violet_flirt_menu(void) /* Violet's flirt menu (state 0x13B)    */
   char text[200]; /* log line, message argument    */
 
   /* the state of the flirt menu */
-  usrptr->substt = 0x13B;
+  usrptr->substt = 315;
   set_menu_keys_for_state();
   /* a flirt is under way: go to the answer for it */
-  if (curplr->state == 0x29) {
+  if (curplr->state == 41) {
 #ifdef GCWINNT
     goto wink_result; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (wink_result). */
 #else
     goto wink_result;
 #endif
   }
-  if (curplr->state == 0x2A) {
+  if (curplr->state == 42) {
 #ifdef GCWINNT
     goto kiss_result; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (kiss_result). */
 #else
@@ -2165,35 +2165,35 @@ int violet_flirt_menu(void) /* Violet's flirt menu (state 0x13B)    */
 #endif
   }
   /* the state number says which flirt is being answered */
-  if (curplr->state == 0x2B) {
+  if (curplr->state == 43) {
 #ifdef GCWINNT
     goto peck_result; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (peck_result). */
 #else
     goto peck_result;
 #endif
   }
-  if (curplr->state == 0x2C) {
+  if (curplr->state == 44) {
 #ifdef GCWINNT
     goto lap_result; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (lap_result). */
 #else
     goto lap_result;
 #endif
   }
-  if (curplr->state == 0x2D) {
+  if (curplr->state == 45) {
 #ifdef GCWINNT
     goto grab_result; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (grab_result). */
 #else
     goto grab_result;
 #endif
   }
-  if (curplr->state == 0x2E) {
+  if (curplr->state == 46) {
 #ifdef GCWINNT
     goto upstairs_result; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (upstairs_result). */
 #else
     goto upstairs_result;
 #endif
   }
-  if (curplr->state == 0x2F) {
+  if (curplr->state == 47) {
 #ifdef GCWINNT
     goto proposal_answer; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (proposal_answer). */
 #else
@@ -2221,7 +2221,7 @@ int violet_flirt_menu(void) /* Violet's flirt menu (state 0x13B)    */
       /* the wink itself; the answer comes next */
       prfmsg(VIO1);
       curplr->pause_due = 1;
-      curplr->state = 0x29;
+      curplr->state = 41;
       return (1);
     wink_result:
       /* the answer to the wink: good news needs a figure above 0 */
@@ -2234,7 +2234,7 @@ int violet_flirt_menu(void) /* Violet's flirt menu (state 0x13B)    */
       /* flirted today, back to the bar */
       chan_a->flirted = 5;
     back_to_bar:
-      usrptr->substt = 0xCF;
+      usrptr->substt = 207;
       set_menu_keys_for_state();
       curplr->pause_due = 1;
       /* the state is cleared where the menu was shown */
@@ -2249,7 +2249,7 @@ int violet_flirt_menu(void) /* Violet's flirt menu (state 0x13B)    */
     /* the wink itself; the answer comes next */
     prfmsg(VIO1);
     curplr->pause_due = 1;
-    curplr->state = 0x29;
+    curplr->state = 41;
     return (1);
   wink_result:
     /* the answer to the wink: good news needs a figure above 0 */
@@ -2262,7 +2262,7 @@ int violet_flirt_menu(void) /* Violet's flirt menu (state 0x13B)    */
     /* flirted today, back to the bar */
     chan_a->flirted = 5;
   back_to_bar:
-    usrptr->substt = 0xCF;
+    usrptr->substt = 207;
     set_menu_keys_for_state();
     curplr->pause_due = 1;
     /* the state is cleared where the menu was shown */
@@ -2282,7 +2282,7 @@ int violet_flirt_menu(void) /* Violet's flirt menu (state 0x13B)    */
     prf("\n");
     prfmsg(VIO2);
     curplr->pause_due = 1;
-    curplr->state = 0x2A;
+    curplr->state = 42;
     return (1);
   kiss_result:
     /* the answer to the kiss: the figure decides */
@@ -2309,7 +2309,7 @@ int violet_flirt_menu(void) /* Violet's flirt menu (state 0x13B)    */
     prf("\n");
     prfmsg(VIO3);
     curplr->pause_due = 1;
-    curplr->state = 0x2B;
+    curplr->state = 43;
     return (1);
   peck_result:
     /* the answer to the peck: the figure decides */
@@ -2336,7 +2336,7 @@ int violet_flirt_menu(void) /* Violet's flirt menu (state 0x13B)    */
     prf("\n");
     prfmsg(VIO4);
     curplr->pause_due = 1;
-    curplr->state = 0x2C;
+    curplr->state = 44;
     return (1);
   lap_result:
     /* the answer to the sitting in the lap: the figure decides */
@@ -2370,7 +2370,7 @@ int violet_flirt_menu(void) /* Violet's flirt menu (state 0x13B)    */
     prf("\n");
     prfmsg(VIO5);
     curplr->pause_due = 1;
-    curplr->state = 0x2D;
+    curplr->state = 45;
     return (1);
   grab_result:
     /* the answer to the grab: the figure decides */
@@ -2397,7 +2397,7 @@ int violet_flirt_menu(void) /* Violet's flirt menu (state 0x13B)    */
     prf("\n");
     prfmsg(VIO6);
     curplr->pause_due = 1;
-    curplr->state = 0x2E;
+    curplr->state = 46;
     return (1);
   upstairs_result:
     if (chan_a->charm > 31) {
@@ -2405,13 +2405,13 @@ int violet_flirt_menu(void) /* Violet's flirt menu (state 0x13B)    */
 #ifdef GCWINNT
       pick = random(3) + 1;
 #else
-      pick = (int)(rand() * 3L / 0x8000L) + 1;
+      pick = (int)(rand() * 3L / 32768L) + 1;
 #endif
       if (pick == 1) {
 #ifdef GCWINNT
         if (random(2) + 1 == 1) {
 #else
-        if ((int)(rand() * 2L / 0x8000L) + 1 == 1) {
+        if ((int)(rand() * 2L / 32768L) + 1 == 1) {
 #endif
           prf(colour_to_ansi_buf1("  `2She tells you she has a headache!\n"));
           prf(
@@ -2430,7 +2430,7 @@ int violet_flirt_menu(void) /* Violet's flirt menu (state 0x13B)    */
 #ifdef GCWINNT
         if (random(2) + 1 == 1) {
 #else
-        if ((int)(rand() * 2L / 0x8000L) + 1 == 1) {
+        if ((int)(rand() * 2L / 32768L) + 1 == 1) {
 #endif
           prf(colour_to_ansi_buf1("  `2She tells you she is just too busy!\n"));
           prf(
@@ -2499,7 +2499,7 @@ int violet_flirt_menu(void) /* Violet's flirt menu (state 0x13B)    */
 #endif
     }
     curplr->pause_due = 1;
-    curplr->state = 0x2F;
+    curplr->state = 47;
     return (1);
   proposal_answer:
     /* the refusal depends on the figure */
@@ -2580,7 +2580,7 @@ int violet_flirt_menu(void) /* Violet's flirt menu (state 0x13B)    */
   else if (buf9c12[0] == 'N') {
     prf(colour_to_ansi_buf1(
         "\n\n  `2You decide to try later - she looks pretty busy.\n"));
-    usrptr->substt = 0xCF;
+    usrptr->substt = 207;
     set_menu_keys_for_state();
     show_prompt_with_figures(usrnum);
 #ifdef GCWINNT
@@ -2659,24 +2659,24 @@ int bard_flirt_menu(void) /* bard's flirt menu (state 0x155)      */
   char text[200]; /* log line, message argument    */
 
   /* the state of the flirt menu */
-  usrptr->substt = 0x155;
+  usrptr->substt = 341;
   set_menu_keys_for_state();
   /* a flirt is under way: go to the answer for it */
-  if (curplr->state == 0x29) {
+  if (curplr->state == 41) {
 #ifdef GCWINNT
     goto wink_result; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (wink_result). */
 #else
     goto wink_result;
 #endif
   }
-  if (curplr->state == 0x2A) {
+  if (curplr->state == 42) {
 #ifdef GCWINNT
     goto flutter_result; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (flutter_result). */
 #else
     goto flutter_result;
 #endif
   }
-  if (curplr->state == 0x2B) {
+  if (curplr->state == 43) {
 #ifdef GCWINNT
     goto hanky_result; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (hanky_result). */
 #else
@@ -2684,28 +2684,28 @@ int bard_flirt_menu(void) /* bard's flirt menu (state 0x155)      */
 #endif
   }
   /* the state number says which flirt is being answered */
-  if (curplr->state == 0x2C) {
+  if (curplr->state == 44) {
 #ifdef GCWINNT
     goto drink_result; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (drink_result). */
 #else
     goto drink_result;
 #endif
   }
-  if (curplr->state == 0x2D) {
+  if (curplr->state == 45) {
 #ifdef GCWINNT
     goto kiss_result; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (kiss_result). */
 #else
     goto kiss_result;
 #endif
   }
-  if (curplr->state == 0x2E) {
+  if (curplr->state == 46) {
 #ifdef GCWINNT
     goto upstairs_result; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (upstairs_result). */
 #else
     goto upstairs_result;
 #endif
   }
-  if (curplr->state == 0x2F) {
+  if (curplr->state == 47) {
 #ifdef GCWINNT
     goto proposal_answer; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (proposal_answer). */
 #else
@@ -2733,7 +2733,7 @@ int bard_flirt_menu(void) /* bard's flirt menu (state 0x155)      */
       /* the wink itself; the answer comes next */
       prfmsg(SETH1);
       curplr->pause_due = 1;
-      curplr->state = 0x29;
+      curplr->state = 41;
       return (1);
     wink_result:
       /* the answer to the wink: good news needs a figure above 0 */
@@ -2746,7 +2746,7 @@ int bard_flirt_menu(void) /* bard's flirt menu (state 0x155)      */
       /* flirted today, back to the bar */
       chan_a->flirted = 5;
     back_to_bar:
-      usrptr->substt = 0x16E;
+      usrptr->substt = 366;
       set_menu_keys_for_state();
       curplr->pause_due = 1;
       /* the state is cleared where the menu was shown */
@@ -2761,7 +2761,7 @@ int bard_flirt_menu(void) /* bard's flirt menu (state 0x155)      */
     /* the wink itself; the answer comes next */
     prfmsg(SETH1);
     curplr->pause_due = 1;
-    curplr->state = 0x29;
+    curplr->state = 41;
     return (1);
   wink_result:
     /* the answer to the wink: good news needs a figure above 0 */
@@ -2774,7 +2774,7 @@ int bard_flirt_menu(void) /* bard's flirt menu (state 0x155)      */
     /* flirted today, back to the bar */
     chan_a->flirted = 5;
   back_to_bar:
-    usrptr->substt = 0x16E;
+    usrptr->substt = 366;
     set_menu_keys_for_state();
     curplr->pause_due = 1;
     /* the state is cleared where the menu was shown */
@@ -2794,7 +2794,7 @@ int bard_flirt_menu(void) /* bard's flirt menu (state 0x155)      */
     prf("\n");
     prfmsg(SETH2);
     curplr->pause_due = 1;
-    curplr->state = 0x2A;
+    curplr->state = 42;
     return (1);
   flutter_result:
     /* the answer to the eyelashes: the figure decides */
@@ -2821,7 +2821,7 @@ int bard_flirt_menu(void) /* bard's flirt menu (state 0x155)      */
     prf("\n");
     prfmsg(SETH3);
     curplr->pause_due = 1;
-    curplr->state = 0x2B;
+    curplr->state = 43;
     return (1);
   hanky_result:
     /* the answer to the hanky: the figure decides */
@@ -2848,7 +2848,7 @@ int bard_flirt_menu(void) /* bard's flirt menu (state 0x155)      */
     prf("\n");
     prfmsg(SETH4);
     curplr->pause_due = 1;
-    curplr->state = 0x2C;
+    curplr->state = 44;
     return (1);
   drink_result:
     /* the answer to the drink: the figure decides */
@@ -2875,7 +2875,7 @@ int bard_flirt_menu(void) /* bard's flirt menu (state 0x155)      */
     prf("\n");
     prfmsg(SETH5);
     curplr->pause_due = 1;
-    curplr->state = 0x2D;
+    curplr->state = 45;
     return (1);
   kiss_result:
     /* the answer to the kiss: the figure decides */
@@ -2918,7 +2918,7 @@ int bard_flirt_menu(void) /* bard's flirt menu (state 0x155)      */
     prf("\n");
     prfmsg(SETH6);
     curplr->pause_due = 1;
-    curplr->state = 0x2E;
+    curplr->state = 46;
     return (1);
   upstairs_result:
     if (chan_a->charm > 31) {
@@ -2926,13 +2926,13 @@ int bard_flirt_menu(void) /* bard's flirt menu (state 0x155)      */
 #ifdef GCWINNT
       pick = random(3) + 1;
 #else
-      pick = (int)(rand() * 3L / 0x8000L) + 1;
+      pick = (int)(rand() * 3L / 32768L) + 1;
 #endif
       if (pick == 1) {
 #ifdef GCWINNT
         if (random(2) + 1 == 1) {
 #else
-        if ((int)(rand() * 2L / 0x8000L) + 1 == 1) {
+        if ((int)(rand() * 2L / 32768L) + 1 == 1) {
 #endif
           prf(colour_to_ansi_buf1("  `2He tells you he has a headache!\n"));
           prf(colour_to_ansi_buf1("\n  `2You are very disappointed.\n"));
@@ -2948,7 +2948,7 @@ int bard_flirt_menu(void) /* bard's flirt menu (state 0x155)      */
 #ifdef GCWINNT
         if (random(2) + 1 == 1) {
 #else
-        if ((int)(rand() * 2L / 0x8000L) + 1 == 1) {
+        if ((int)(rand() * 2L / 32768L) + 1 == 1) {
 #endif
           prf(
               colour_to_ansi_buf1("  `2He tells you he is just too exhausted"
@@ -3012,7 +3012,7 @@ int bard_flirt_menu(void) /* bard's flirt menu (state 0x155)      */
     prf("\n");
     prfmsg(SETH7);
     curplr->pause_due = 1;
-    curplr->state = 0x2F;
+    curplr->state = 47;
     return (1);
   proposal_answer:
     /* the refusal depends on the figure */
@@ -3099,7 +3099,7 @@ int bard_flirt_menu(void) /* bard's flirt menu (state 0x155)      */
     prf(colour_to_ansi_buf1(
         "\n\n  `2He looks tired.  So tired.  Maybe you'll come back"
         " later.\n"));
-    usrptr->substt = 0x16E;
+    usrptr->substt = 366;
     set_menu_keys_for_state();
     show_prompt_with_figures(usrnum);
     return (1);
@@ -3151,7 +3151,7 @@ int ask_new_game_name(void) /* ask for a new game name (state 0x98) */
   char entry[100]; /* an account's name, stripped   */
   char typed[100]; /* the typed name again          */
 
-  usrptr->substt = 0x98;
+  usrptr->substt = 152;
   set_menu_keys_for_state();
   /* first call: the question for the name */
   if (curplr->draw_screen == 1) {
@@ -3163,7 +3163,7 @@ int ask_new_game_name(void) /* ask for a new game name (state 0x98) */
     curplr->typed_text[0] = 0;
     curplr->menu_keys[0] = 0;
     curplr->prompt_msg = GETNAM;
-    btumil(usrnum, 0x13);
+    btumil(usrnum, 19);
     return (1);
   } else {
     /* read the typed line and filter it */
@@ -3181,7 +3181,7 @@ int ask_new_game_name(void) /* ask for a new game name (state 0x98) */
       prf(colour_to_ansi_buf1(
           "\n\n  `5\"Fine!  Keep your silly little name!\"\n"));
       btumil(usrnum, 300);
-      usrptr->substt = 0x8F;
+      usrptr->substt = 143;
       set_menu_keys_for_state();
       curplr->input_mode = 1;
       show_prompt_with_figures(usrnum);
@@ -3249,7 +3249,7 @@ int pay_for_name_change(void) /* pay for a new game name (state 0x96) */
   char text[200]; /* the current name             */
   char cost[20];  /* the price with commas        */
 
-  usrptr->substt = 0x96;
+  usrptr->substt = 150;
   set_menu_keys_for_state();
   /* first call: the price and the question */
   if (curplr->draw_screen == 1) {
@@ -3301,14 +3301,14 @@ int pay_for_name_change(void) /* pay for a new game name (state 0x96) */
       btumil(usrnum, 300);
 #ifdef GCWINNT
     done:
-      usrptr->substt = 0x8F;
+      usrptr->substt = 143;
       set_menu_keys_for_state();
       show_prompt_with_figures(usrnum);
       return 1;
 #endif
     }
 #ifndef GCWINNT
-    usrptr->substt = 0x8F;
+    usrptr->substt = 143;
     set_menu_keys_for_state();
     show_prompt_with_figures(usrnum);
 #endif
@@ -3435,19 +3435,19 @@ int ask_player_sex(void) /* sex question for a new player        */
     curplr->draw_screen = 0;
     curplr->input_mode = 1;
     strcpy(curplr->menu_keys, "MF");
-    curplr->prompt_msg = 0x28;
+    curplr->prompt_msg = 40;
     return (1);
   }
   /* the answer: M for a man (the sex byte at +0xA2 is 0) */
   if (buf9c12[0] == 'M') {
     chan_a->sex = 0;
     curplr->draw_screen = 1;
-    usrptr->substt = 0x29;
+    usrptr->substt = 41;
     /* a random remark, one to five */
 #ifdef GCWINNT
     pick = random(5) + 1;
 #else
-    pick = (int)(rand() * 5L / 0x8000L) + 1;
+    pick = (int)(rand() * 5L / 32768L) + 1;
 #endif
     prf(colour_to_ansi_buf1("\n\n`0  "));
     strcpy(name, colour_to_ansi_buf1(curplr->name));
@@ -3483,12 +3483,12 @@ int ask_player_sex(void) /* sex question for a new player        */
   if (buf9c12[0] == 'F') {
     chan_a->sex = 5;
     curplr->draw_screen = 1;
-    usrptr->substt = 0x29;
+    usrptr->substt = 41;
     /* a random remark, one to five */
 #ifdef GCWINNT
     pick = random(5) + 1;
 #else
-    pick = (int)(rand() * 5L / 0x8000L) + 1;
+    pick = (int)(rand() * 5L / 32768L) + 1;
 #endif
     prf(colour_to_ansi_buf1("\n\n`0  "));
     if (pick == 1) {
@@ -3559,7 +3559,7 @@ int confirm_inn_attack(void) /* confirm an attack at the inn         */
   char pron[10]; /* "he" or "she", never used     */
 
   /* the state of the confirmation */
-  usrptr->substt = 0x9C;
+  usrptr->substt = 156;
   set_menu_keys_for_state();
   /* the first call: put the prompt */
   if (curplr->draw_screen == 1) {
@@ -3601,9 +3601,9 @@ int confirm_inn_attack(void) /* confirm an attack at the inn         */
     curplr->foe_exp = chan_b->experience;
     curplr->foe_hp = chan_b->max_hit_points;
     curplr->foe_defense = chan_b->defense;
-    curplr->state = 0x4B;
+    curplr->state = 75;
     prfmsg(FIGHT, colour_to_ansi_buf1(curplr->foe_name));
-    usrptr->substt = 0xEE;
+    usrptr->substt = 238;
     curplr->draw_screen = 1;
     flush_output(usrnum);
     /* one player fight used up */
@@ -3638,7 +3638,7 @@ int confirm_inn_attack(void) /* confirm an attack at the inn         */
   if (buf9c12[0] == 'N') {
     prf(colour_to_ansi_buf1("\n\n  `2You sneak out of the room, shivering.\n"));
   back_to_inn:
-    usrptr->substt = 0x9A;
+    usrptr->substt = 154;
     set_menu_keys_for_state();
     show_prompt_with_figures(usrnum);
 #ifdef GCWINNT
@@ -3733,7 +3733,7 @@ int sysop_config_editor(void) /* sysop configuration editor           */
   /* step 2: the sysop has typed a value */
   if (curplr->input_mode == 2) {
     /* the answer to "reset the game?" */
-    if (curplr->state == 0x1C2) {
+    if (curplr->state == 450) {
       if (sameas(margv[0], "RESET")) {
         prf(colour_to_ansi_buf1("\n  GAME RESET!\n"));
         /* delete the player file and the daily screens */
@@ -3883,7 +3883,7 @@ int sysop_config_editor(void) /* sysop configuration editor           */
         " EVERYONE and"));
     prf(colour_to_ansi_buf1(
         "\n  start a new game.  Type `0RESET`2 to do it. : `%"));
-    curplr->state = 0x1C2;
+    curplr->state = 450;
     curplr->input_mode = 2;
     curplr->editor_key = buf9c12[0];
     return (1);
@@ -3958,7 +3958,7 @@ void read_player_record(void) /* read the player record               */
 #ifdef GCWINNT
         memcpy(chan_b, oth_chan, sizeof(struct chan));
 #else
-        memcpy(chan_b, oth_chan, 0xEC);
+        memcpy(chan_b, oth_chan, 236);
 #endif
         select_current_user();
         othplr = ptrblok(plrblock, othusn);
@@ -3978,8 +3978,8 @@ void read_player_record(void) /* read the player record               */
     recsz = sizeof(struct chan);
     pos = (long)curplr->acct_b * recsz;
 #else
-    recsz = 0xEC;
-    pos = (long)curplr->acct_b * 0xEC;
+    recsz = 236;
+    pos = (long)curplr->acct_b * 236;
 #endif
     fseek(fp, pos, 0);
     chan_b = chan_base_b + usrnum;
@@ -4026,7 +4026,7 @@ int sysop_swear_editor(void) /* sysop swear options                   */
 {
   /* the first call: show the editor's menu */
   if (curplr->draw_screen == 1) {
-    usrptr->substt = 0x100;
+    usrptr->substt = 256;
     set_menu_keys_for_state();
     curplr->draw_screen = 0;
     show_prompt_with_figures(usrnum);
@@ -4135,7 +4135,7 @@ int sysop_keys_editor(void) /* sysop key options                     */
 
   /* the first call: show the editor's menu */
   if (curplr->draw_screen == 1) {
-    usrptr->substt = 0x101;
+    usrptr->substt = 257;
     set_menu_keys_for_state();
     curplr->draw_screen = 0;
     show_prompt_with_figures(usrnum);
@@ -4246,10 +4246,10 @@ int sysop_player_editor(void) /* sysop player editor                  */
   /* the first call: show the player editor */
   if (curplr->draw_screen == 1) {
     curplr->editor_key = 0;
-    curplr->prompt_msg = 0x104;
+    curplr->prompt_msg = 260;
     show_sysop_player_edit();
     curplr->draw_screen = 0;
-    usrptr->substt = 0x103;
+    usrptr->substt = 259;
     curplr->input_mode = 1;
     strcpy(curplr->menu_keys, "QXABCDEFGHIJKL#MNOPRSTUVWYZ![]12345");
     show_prompt_with_figures(usrnum);
@@ -4640,7 +4640,7 @@ int inn_look_for_warrior(void) {
   cost = chan_a->level * chan_a->level;
   cost = 400L * cost;
   cost = cost * (chan_a->level / 2);
-  usrptr->substt = 0x9A;
+  usrptr->substt = 154;
   set_menu_keys_for_state();
   /* the first call: show the inn message and the prompt */
   if (curplr->draw_screen == 1) {
@@ -4753,7 +4753,7 @@ int inn_look_for_warrior(void) {
   }
   /* Q or R: back out, get half of the price back */
   if ((buf9c12[0] == 'Q') | (buf9c12[0] == 'R')) {
-    usrptr->substt = 0x8F;
+    usrptr->substt = 143;
     set_menu_keys_for_state();
     prf("\n");
     chan_a->gold = chan_a->gold + cost;
@@ -4767,8 +4767,8 @@ int inn_look_for_warrior(void) {
   }
   /* L: the list of players */
   if (buf9c12[0] == 'L') {
-    usrptr->substt = 0x17;
-    curplr->pause_substt = 0x9A;
+    usrptr->substt = 23;
+    curplr->pause_substt = 154;
     strcpy(curplr->saved_keys, curplr->menu_keys);
     show_inn_people_list();
 #ifdef GCWINNT
@@ -4778,7 +4778,7 @@ int inn_look_for_warrior(void) {
   /* S: ask who to attack */
   else if (buf9c12[0] == 'S') {
     prf(colour_to_ansi_buf1("\n\n`%  Who would you like to attack?\n"));
-    curplr->state = 0x14;
+    curplr->state = 20;
     prompt_for_player_name();
 #ifdef GCWINNT
     return 1;
@@ -4819,7 +4819,7 @@ int confirm_new_character(void) {
     curplr->draw_screen = 0;
     curplr->input_mode = 1;
     strcpy(curplr->menu_keys, "YN");
-    curplr->prompt_msg = 0x27;
+    curplr->prompt_msg = 39;
 #ifdef GCWINNT
 
     return 1;
@@ -4831,7 +4831,7 @@ int confirm_new_character(void) {
     prfmsg(GETNAM);
     echon();
     curplr->input_mode = 2;
-    usrptr->substt = 0x24;
+    usrptr->substt = 36;
 #ifdef GCWINNT
 
     return 1;
@@ -4849,7 +4849,7 @@ int confirm_new_character(void) {
     if (file_exists(path)) {
       unlink(path);
     }
-    usrptr->substt = 0x28;
+    usrptr->substt = 40;
     curplr->draw_screen = 1;
     return (ask_player_sex());
   }
@@ -4885,7 +4885,7 @@ int inn_creep_upstairs_offer(void) {
   cost = chan_a->level * chan_a->level;
   cost = 800L * cost;
   cost = cost * (chan_a->level / 2);
-  usrptr->substt = 0x99;
+  usrptr->substt = 153;
   set_menu_keys_for_state();
   /* the first call: show the prompt */
   if (curplr->draw_screen == 1) {
@@ -4905,7 +4905,7 @@ int inn_creep_upstairs_offer(void) {
 #ifdef GCWINNT
       goto done; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (done). */
 #else
-      usrptr->substt = 0x8F;
+      usrptr->substt = 143;
       set_menu_keys_for_state();
       show_prompt_with_figures(usrnum);
       return (1);
@@ -4930,7 +4930,7 @@ int inn_creep_upstairs_offer(void) {
 #ifdef GCWINNT
   done:
 #endif
-    usrptr->substt = 0x8F;
+    usrptr->substt = 143;
     set_menu_keys_for_state();
     show_prompt_with_figures(usrnum);
 #ifdef GCWINNT
@@ -4964,7 +4964,7 @@ Original address: 3:7E0C.
 int old_man_inn_event(void) {
   char amount[20]; /* the gold, with commas         */
 
-  usrptr->substt = 0x125;
+  usrptr->substt = 293;
   set_menu_keys_for_state();
   /* the first call: show the offer */
   if (curplr->draw_screen == 1) {
@@ -4993,7 +4993,7 @@ int old_man_inn_event(void) {
     }
   back_to_inn:
     /* back to the inn */
-    usrptr->substt = 0xD2;
+    usrptr->substt = 210;
     set_menu_keys_for_state();
     prfmsg(PAUSE);
     curplr->skip_forest = 1;
@@ -5054,7 +5054,7 @@ int death_knight_court_event(void) {
   char word[20];  /* WISELY or POORLY              */
   char title[20]; /* Lord or Lady                  */
 
-  usrptr->substt = 0x12A;
+  usrptr->substt = 298;
   set_menu_keys_for_state();
   /* the title from the sex byte */
   if (chan_a->sex == 0) {
@@ -5063,11 +5063,11 @@ int death_knight_court_event(void) {
     strcpy(title, "Lady");
   }
   /* the player has just arrived */
-  if (curplr->state == 0x21) {
+  if (curplr->state == 33) {
     curplr->state = 0;
     prfmsg(EVE7);
     /* the value at +0xD6 decides the outcome */
-    if ((unsigned char)chan_a->dk_skill > 0x27) {
+    if ((unsigned char)chan_a->dk_skill > 39) {
       prfmsg(EVE7A, title, colour_to_ansi_buf1(curplr->name));
       chan_a->hit_points = chan_a->max_hit_points;
       chan_a->dk_uses++;
@@ -5076,7 +5076,7 @@ int death_knight_court_event(void) {
 #else
       goto back_to_inn;
 #endif
-    } else if ((unsigned char)chan_a->dk_skill > 0x13) {
+    } else if ((unsigned char)chan_a->dk_skill > 19) {
       prfmsg(EVE7B, title, colour_to_ansi_buf1(curplr->name));
     } else {
       prfmsg(EVE7C, title, colour_to_ansi_buf1(curplr->name));
@@ -5086,7 +5086,7 @@ int death_knight_court_event(void) {
         colour_to_ansi_buf1("  `2THEY LEAD YOU TO THE DEATH KNIGHT"
                             " DUNGEON.\n"));
     prfmsg(JABP2);
-    curplr->prompt_msg = 0x7D;
+    curplr->prompt_msg = 125;
     return (1);
   }
   /* the first call in the court: show the question */
@@ -5099,7 +5099,7 @@ int death_knight_court_event(void) {
 #ifdef GCWINNT
   good = random(2);
 #else
-  good = rand() * 2L / 0x8000L;
+  good = rand() * 2L / 32768L;
 #endif
   if (good) {
     strcpy(word, "WISELY");
@@ -5132,7 +5132,7 @@ int death_knight_court_event(void) {
     }
   back_to_inn:
     /* back to the inn menu */
-    usrptr->substt = 0xD2;
+    usrptr->substt = 210;
     set_menu_keys_for_state();
     prfmsg(PAUSE);
     curplr->skip_forest = 1;
@@ -5221,19 +5221,19 @@ int old_man_number_test(void) {
 #endif
 
 #ifdef GCWINNT
-    usrptr->substt = 0x130;
+    usrptr->substt = 304;
 #else
-  usrptr->substt = 0x130;
+  usrptr->substt = 304;
   set_menu_keys_for_state();
   /* the first call: the old man asks for guesses */
-  if (curplr->state == 0x62) {
-    curplr->state = 0x63;
+  if (curplr->state == 98) {
+    curplr->state = 99;
 #endif
     set_menu_keys_for_state();
 #ifdef GCWINNT
     /* the first call: the old man asks for guesses */
-    if (curplr->state == 0x62) {
-      curplr->state = 0x63;
+    if (curplr->state == 98) {
+      curplr->state = 99;
       set_menu_keys_for_state();
       curplr->guess_count = 1;
       prfmsg(EVE8A);
@@ -5242,7 +5242,7 @@ int old_man_number_test(void) {
       return (1);
     }
     /* a guess has been typed */
-    if (curplr->state == 0x63) {
+    if (curplr->state == 99) {
       guess = atol(margv[0]);
       /* the right number */
       if ((long)curplr->riddle_number == guess) {
@@ -5323,8 +5323,8 @@ int old_man_number_test(void) {
     prf(colour_to_ansi_buf1("  give ya six guesses.\"\n"));
     /* wait for a key; the guessing starts at the next call */
     prfmsg(PAUSE);
-    curplr->prompt_msg = 0x7D;
-    curplr->state = 0x62;
+    curplr->prompt_msg = 125;
+    curplr->state = 98;
 #else
     curplr->guess_count = 1;
     prfmsg(EVE8A);
@@ -5338,10 +5338,10 @@ int old_man_number_test(void) {
   } while (0);
 
   while (1) {
-    usrptr->substt = 0xD2;
+    usrptr->substt = 210;
     set_menu_keys_for_state();
     prfmsg(PAUSE);
-    curplr->prompt_msg = 0x7D;
+    curplr->prompt_msg = 125;
     curplr->skip_forest = 1;
     curplr->draw_screen = 1;
     return (1);
@@ -5360,7 +5360,7 @@ int old_man_number_test(void) {
   }
 #ifndef GCWINNT
   /* a guess has been typed */
-  if (curplr->state == 0x63) {
+  if (curplr->state == 99) {
     guess = atol(margv[0]);
     /* the right number */
     if ((long)curplr->riddle_number == guess) {
@@ -5422,7 +5422,7 @@ int old_man_number_test(void) {
     goto test_l;
   }
   /* one time in four the old man is out */
-  if ((int)(rand() * 4L / 0x8000L) + 1 == 2) {
+  if ((int)(rand() * 4L / 32768L) + 1 == 2) {
     prf(
         colour_to_ansi_buf1("\n  `2You wait a while but no one is home."
                             "  Maybe next time.\n"));
@@ -5441,15 +5441,15 @@ int old_man_number_test(void) {
   prf(colour_to_ansi_buf1("  give ya six guesses.\"\n"));
   /* wait for a key; the guessing starts at the next call */
   prfmsg(PAUSE);
-  curplr->prompt_msg = 0x7D;
-  curplr->state = 0x62;
+  curplr->prompt_msg = 125;
+  curplr->state = 98;
   return (1);
   /* every way out of the riddle ends here */
 leave:
-  usrptr->substt = 0xD2;
+  usrptr->substt = 210;
   set_menu_keys_for_state();
   prfmsg(PAUSE);
-  curplr->prompt_msg = 0x7D;
+  curplr->prompt_msg = 125;
   curplr->skip_forest = 1;
   curplr->draw_screen = 1;
   return (1);
@@ -5497,7 +5497,7 @@ int thieves_guild_entrance(void) {
   char word[20]; /* "boy" or "girl"               */
 #endif
 
-  usrptr->substt = 0x134;
+  usrptr->substt = 308;
   set_menu_keys_for_state();
   /* the word for the player's sex */
   if (chan_a->sex == 0) {
@@ -5507,7 +5507,7 @@ int thieves_guild_entrance(void) {
   }
   /* the first call: check the figure at +0xD8 */
   if (curplr->draw_screen == 1) {
-    if (chan_a->thief_skill > 0x27) {
+    if (chan_a->thief_skill > 39) {
       prfmsg(EVE9A, curplr->name);
       chan_a->thief_uses++;
 #ifdef GCWINNT
@@ -5516,7 +5516,7 @@ int thieves_guild_entrance(void) {
       goto leave;
 #endif
     }
-    if (chan_a->thief_skill < 0x14) {
+    if (chan_a->thief_skill < 20) {
       prfmsg(EVE9, colour_to_ansi_buf1(curplr->name));
     } else {
       prfmsg(EVE9B, colour_to_ansi_buf1(curplr->name));
@@ -5551,7 +5551,7 @@ int thieves_guild_entrance(void) {
     raise_class_skill();
     /* every way out of the Guild returns to state 0xD2 */
   leave:
-    usrptr->substt = 0xD2;
+    usrptr->substt = 210;
     set_menu_keys_for_state();
     prfmsg(PAUSE);
     curplr->skip_forest = 1;
@@ -5620,7 +5620,7 @@ int choose_childhood_class(void) {
     curplr->draw_screen = 0;
     curplr->input_mode = 1;
     strcpy(curplr->menu_keys, "KDL");
-    curplr->prompt_msg = 0x2A;
+    curplr->prompt_msg = 42;
 #ifdef GCWINNT
 
     return 1;
@@ -5631,9 +5631,9 @@ int choose_childhood_class(void) {
     chan_a->skill_class = 1;
     prfmsg(DEATHKN);
     prfmsg(SYSMES);
-    usrptr->substt = 0x7D0;
+    usrptr->substt = 2000;
     curplr->pause_due = 1;
-    curplr->state = 0xC8;
+    curplr->state = 200;
     return (1);
   }
   /* D: second kind */
@@ -5641,9 +5641,9 @@ int choose_childhood_class(void) {
     chan_a->skill_class = 2;
     prfmsg(DABBLE);
     prfmsg(SYSMES);
-    usrptr->substt = 0x7D0;
+    usrptr->substt = 2000;
     curplr->pause_due = 1;
-    curplr->state = 0xC8;
+    curplr->state = 200;
     return (1);
   }
   /* L: third kind */
@@ -5651,9 +5651,9 @@ int choose_childhood_class(void) {
     chan_a->skill_class = 3;
     prfmsg(THIEF);
     prfmsg(SYSMES);
-    usrptr->substt = 0x7D0;
+    usrptr->substt = 2000;
     curplr->pause_due = 1;
-    curplr->state = 0xC8;
+    curplr->state = 200;
     return (1);
   }
   return (1);
@@ -5706,7 +5706,7 @@ int armour_shop(void) /* armour shop                          */
   char name[30];
   char gold[16];
 
-  if (curplr->state == 0x32) {
+  if (curplr->state == 50) {
     /* selling: waiting for the answer to the girl's offer */
     if (curplr->draw_screen == 1) {
       show_prompt_with_figures(usrnum);
@@ -5739,7 +5739,7 @@ int armour_shop(void) /* armour shop                          */
       show_prompt_with_figures(usrnum);
       return (1);
     }
-  } else if (curplr->state == 0x46) {
+  } else if (curplr->state == 70) {
     /* buying: waiting for the answer to the girl's price */
     if (curplr->draw_screen == 1) {
       show_prompt_with_figures(usrnum);
@@ -5780,7 +5780,7 @@ int armour_shop(void) /* armour shop                          */
           chan_a->armour_len = copy_text_return_len(chan_a->armour, name);
           chan_a->defense = chan_a->defense + curplr->item_power;
           chan_a->armour_num = curplr->item_num;
-          usrptr->substt = 0x11A;
+          usrptr->substt = 282;
           set_menu_keys_for_state();
           show_prompt_with_figures(usrnum);
           return (1);
@@ -5820,8 +5820,8 @@ int armour_shop(void) /* armour shop                          */
         prf(colour_to_ansi_buf1("  `$\"Hmmm...I will sell you a nice`% %s`$"
                                 " for %s.\n  Agreed, friend?\"\n"),
             name, gold);
-        curplr->state = 0x46;
-        curplr->prompt_msg = 0x67;
+        curplr->state = 70;
+        curplr->prompt_msg = 103;
         show_prompt_with_figures(usrnum);
         curplr->input_mode = 1;
         strcpy(curplr->menu_keys, "NY");
@@ -5831,7 +5831,7 @@ int armour_shop(void) /* armour shop                          */
   } else {
     /* the shop menu */
     /* the menu: show it, then act on the letter typed */
-    usrptr->substt = 0x62;
+    usrptr->substt = 98;
     set_menu_keys_for_state();
     if (curplr->draw_screen == 1) {
       prfmsg(ABDUL, colour_to_ansi_buf1(curplr->name));
@@ -5842,7 +5842,7 @@ int armour_shop(void) /* armour shop                          */
       /* "Q" or "R": leave the shop */
       if ((buf9c12[0] == 'Q') | (buf9c12[0] == 'R')) {
         if (chan_a->expert_mode != 0) {
-          usrptr->substt = 0x11A;
+          usrptr->substt = 282;
           curplr->draw_screen = 0;
           set_menu_keys_for_state();
           prf("\n");
@@ -5872,8 +5872,8 @@ int armour_shop(void) /* armour shop                          */
           prf(colour_to_ansi_buf1("  `$\"I will buy that`% %s`$ for %s."
                                   "  Sound ok?\"\n"),
               name, gold);
-          curplr->state = 0x32;
-          curplr->prompt_msg = 0x68;
+          curplr->state = 50;
+          curplr->prompt_msg = 104;
           show_prompt_with_figures(usrnum);
           strcpy(curplr->menu_keys, "NY");
           return (1);
@@ -5882,7 +5882,7 @@ int armour_shop(void) /* armour shop                          */
       /* "B": ask which armour he wants to buy */
       else if (buf9c12[0] == 'B') {
         prfmsg(ABBUY);
-        curplr->prompt_msg = 0x65;
+        curplr->prompt_msg = 101;
         show_prompt_with_figures(usrnum);
         curplr->input_mode = 2;
         return (1);
@@ -5996,7 +5996,7 @@ int answer_romantic_mail(void) /* answer a piece of romantic mail     */
 
   save_acct = curplr->acct_b;
   curplr->acct_b = curplr->mail_acct;
-  curplr->prompt_msg = 0x53;
+  curplr->prompt_msg = 83;
   strcpy(curplr->menu_keys, "AB");
   if (curplr->draw_screen == 1) {
     /* first call: show the other player and ask for the answer */
@@ -6016,21 +6016,21 @@ int answer_romantic_mail(void) /* answer a piece of romantic mail     */
       strcpy(who, "She");
     }
     /* the prompt of the act that was asked about */
-    if (curplr->state == 0x3E9) {
-      prfmsg(0x54, pron, pron);
+    if (curplr->state == 1001) {
+      prfmsg(FLIRT1, pron, pron);
     }
-    if (curplr->state == 0x3EA) {
-      prfmsg(0x55, pron, pron);
+    if (curplr->state == 1002) {
+      prfmsg(FLIRT2, pron, pron);
     }
     /* the reply text depends on the kind of mail received */
-    if (curplr->state == 0x3EB) {
-      prfmsg(0x56, pron, pron);
+    if (curplr->state == 1003) {
+      prfmsg(FLIRT3, pron, pron);
     }
-    if (curplr->state == 0x3EC) {
-      prfmsg(0x57, pron, pron);
+    if (curplr->state == 1004) {
+      prfmsg(FLIRT4, pron, pron);
     }
-    if (curplr->state == 0x3ED) {
-      prfmsg(0x58, pron, pron);
+    if (curplr->state == 1005) {
+      prfmsg(FLIRT5, pron, pron);
     }
     show_prompt_with_figures(usrnum);
     curplr->draw_screen = 0;
@@ -6053,7 +6053,7 @@ int answer_romantic_mail(void) /* answer a piece of romantic mail     */
         "-=-=-=-=-=-=-=-=-\n",
         path);
     /* one snub for each act: the text, the points, the log */
-    if (curplr->state == 0x3E9) {
+    if (curplr->state == 1001) {
       /* flirt refused: tell the player, write the sender's mail */
       if (lordlist[curplr->mail_acct].sex == 0) {
         strcpy(pron, "he");
@@ -6067,7 +6067,7 @@ int answer_romantic_mail(void) /* answer a piece of romantic mail     */
               curplr->name);
       xp = 5L;
     }
-    if (curplr->state == 0x3EA) {
+    if (curplr->state == 1002) {
       /* kiss refused */
       if (lordlist[curplr->mail_acct].sex == 0) {
         strcpy(pron, "he");
@@ -6083,7 +6083,7 @@ int answer_romantic_mail(void) /* answer a piece of romantic mail     */
               curplr->name);
       xp = 10L;
     }
-    if (curplr->state == 0x3EB) {
+    if (curplr->state == 1003) {
       /* dinner refused: also logged for the sysop */
       if (lordlist[curplr->mail_acct].sex == 0) {
         strcpy(pron, "boy");
@@ -6104,7 +6104,7 @@ int answer_romantic_mail(void) /* answer a piece of romantic mail     */
       append_to_lognow_file(logtxt);
       log_separator_line();
     }
-    if (curplr->state == 0x3EC) {
+    if (curplr->state == 1004) {
       /* night at the inn refused: two mail lines, then the log */
       if (lordlist[curplr->mail_acct].sex == 0) {
         strcpy(pron, "guy");
@@ -6129,7 +6129,7 @@ int answer_romantic_mail(void) /* answer a piece of romantic mail     */
       append_to_lognow_file(logtxt);
       log_separator_line();
     }
-    if (curplr->state == 0x3ED) {
+    if (curplr->state == 1005) {
       /* proposal refused: logged for the sysop */
       if (lordlist[curplr->mail_acct].sex == 0) {
         strcpy(pron, "he");
@@ -6174,8 +6174,8 @@ int answer_romantic_mail(void) /* answer a piece of romantic mail     */
     save_player_from_chan_b();
   announce:
     /* tell the player and leave the reply state */
-    prfmsg(0x7D);
-    curplr->prompt_msg = 0x7D;
+    prfmsg(JABP2);
+    curplr->prompt_msg = 125;
     strcpy(curplr->menu_keys, "\n");
     curplr->state = 0;
 #ifdef GCWINNT
@@ -6197,7 +6197,7 @@ int answer_romantic_mail(void) /* answer a piece of romantic mail     */
         "-=-=-=-=-=-=-=-=-\n",
         path);
     /* one friendly reply for each act */
-    if (curplr->state == 0x3E9) {
+    if (curplr->state == 1001) {
       /* flirt returned */
       if (lordlist[curplr->mail_acct].sex == 0) {
         strcpy(pron, "he");
@@ -6208,7 +6208,7 @@ int answer_romantic_mail(void) /* answer a piece of romantic mail     */
       sprintf(text, "  `0%s `2smiles back, encouragingly!\n\n", curplr->name);
       xp = 5L;
     }
-    if (curplr->state == 0x3EA) {
+    if (curplr->state == 1002) {
       /* kiss returned */
       if (lordlist[curplr->mail_acct].sex == 0) {
         strcpy(pron, "he");
@@ -6219,7 +6219,7 @@ int answer_romantic_mail(void) /* answer a piece of romantic mail     */
       sprintf(text, "  `0%s `2gives you a big wet kiss!\n\n", curplr->name);
       xp = 10L;
     }
-    if (curplr->state == 0x3EB) {
+    if (curplr->state == 1003) {
       /* dinner accepted: mail lines, then the log */
       if (lordlist[curplr->mail_acct].sex == 0) {
         strcpy(pron, "his");
@@ -6245,14 +6245,14 @@ int answer_romantic_mail(void) /* answer a piece of romantic mail     */
       append_to_lognow_file(logtxt);
       log_separator_line();
     }
-    if (curplr->state == 0x3EC) {
+    if (curplr->state == 1004) {
       /* night at the inn accepted: the game text for both players */
       if (lordlist[curplr->mail_acct].sex == 0) {
         strcpy(pron, "he");
       } else {
         strcpy(pron, "she");
       }
-      prfmsg(0x61, colour_to_ansi_buf1(lordlist[curplr->mail_acct].name),
+      prfmsg(ROMLAID1, colour_to_ansi_buf1(lordlist[curplr->mail_acct].name),
              colour_to_ansi_buf2(lordlist[curplr->mail_acct].name), pron, pron);
       /* tell the sender by mail */
       sprintf(text, "  `0%s `2agrees to sleep with you!\n", curplr->name);
@@ -6276,7 +6276,7 @@ int answer_romantic_mail(void) /* answer a piece of romantic mail     */
       log_separator_line();
     }
     /* a proposal is answered with a wedding or a complaint */
-    if (curplr->state == 0x3ED) {
+    if (curplr->state == 1005) {
       /* the sender is married already: no wedding */
       if (lordlist[curplr->acct_b].spouse != -1) {
         if (lordlist[curplr->mail_acct].sex == 0) {
@@ -6324,11 +6324,11 @@ int answer_romantic_mail(void) /* answer a piece of romantic mail     */
           strcpy(pron, "she");
         }
         if (chan_a->sex == 0) {
-          prfmsg(0x5A, colour_to_ansi_buf1(lordlist[curplr->mail_acct].name),
+          prfmsg(ROMMARM, colour_to_ansi_buf1(lordlist[curplr->mail_acct].name),
                  colour_to_ansi_buf2(lordlist[curplr->mail_acct].name), pron,
                  pron);
         } else {
-          prfmsg(0x5B, colour_to_ansi_buf1(lordlist[curplr->mail_acct].name),
+          prfmsg(ROMMARF, colour_to_ansi_buf1(lordlist[curplr->mail_acct].name),
                  colour_to_ansi_buf2(lordlist[curplr->mail_acct].name), pron,
                  pron);
         }
@@ -6456,7 +6456,7 @@ int send_romantic_mail(void) /* mail the romantic act to the target  */
   char path[100]; /* the target's mail file        */
   char pron[20];  /* "him", "her" or "his"         */
 
-  usrptr->substt = 0x52;
+  usrptr->substt = 82;
   set_menu_keys_for_state();
   if (curplr->draw_screen == 1) {
     /* first call: show the prompt and wait for the words */
@@ -6476,7 +6476,7 @@ int send_romantic_mail(void) /* mail the romantic act to the target  */
                               " that is gonna work.  Maybe late"
                               "r.\n"));
     join:
-      usrptr->substt = 0x11A;
+      usrptr->substt = 282;
       curplr->input_mode = 1;
       set_menu_keys_for_state();
       show_prompt_with_figures(usrnum);
@@ -6484,7 +6484,7 @@ int send_romantic_mail(void) /* mail the romantic act to the target  */
       return 1;
 #endif
     } else {
-      if (curplr->state == 0x12D) {
+      if (curplr->state == 301) {
         /* F: the flirt */
         /* mail file, header, dashed line */
 #ifdef GCWINNT
@@ -6523,7 +6523,7 @@ int send_romantic_mail(void) /* mail the romantic act to the target  */
 #else
         goto join;
 #endif
-      } else if (curplr->state == 0x12E) {
+      } else if (curplr->state == 302) {
         /* A: the kiss */
         /* mail file, header, dashed line */
 #ifdef GCWINNT
@@ -6564,7 +6564,7 @@ int send_romantic_mail(void) /* mail the romantic act to the target  */
         prf("\n");
         goto join;
 #endif
-      } else if (curplr->state == 0x12F) {
+      } else if (curplr->state == 303) {
         /* B: dinner */
         /* mail file, header, dashed line */
 #ifdef GCWINNT
@@ -6606,7 +6606,7 @@ int send_romantic_mail(void) /* mail the romantic act to the target  */
         prf("\n");
         goto join;
 #endif
-      } else if (curplr->state == 0x130) {
+      } else if (curplr->state == 304) {
         /* I: a night at the inn */
         /* mail file, header, dashed line */
 #ifdef GCWINNT
@@ -6660,7 +6660,7 @@ int send_romantic_mail(void) /* mail the romantic act to the target  */
         prf("\n");
         goto join;
 #endif
-      } else if (curplr->state == 0x131) {
+      } else if (curplr->state == 305) {
         /* P: the proposal */
         /* mail file, header, dashed line */
 #ifdef GCWINNT
@@ -6753,7 +6753,7 @@ int romance_action_menu(void) /* romance menu for the chosen person   */
   char pron[20]; /* pronoun, text of the sex      */
   char buf[200]; /* the charm description         */
 
-  usrptr->substt = 0x4C;
+  usrptr->substt = 76;
   set_menu_keys_for_state();
   if (curplr->draw_screen == 1) {
     /* first call: tell the player about the person he picked */
@@ -6803,22 +6803,22 @@ int romance_action_menu(void) /* romance menu for the chosen person   */
     prf(
         colour_to_ansi_buf1("\n\n  `2You decide to save your lovin'"
                             " for later.\n"));
-    usrptr->substt = 0x11A;
+    usrptr->substt = 282;
     set_menu_keys_for_state();
     show_prompt_with_figures(usrnum);
   }
   /* "F", "A", "B": flirt, kiss, dinner */
   if (buf9c12[0] == 'F') {
     curplr->draw_screen = 1;
-    curplr->state = 0x12D;
+    curplr->state = 301;
     return (send_romantic_mail());
   } else if (buf9c12[0] == 'A') {
     curplr->draw_screen = 1;
-    curplr->state = 0x12E;
+    curplr->state = 302;
     return (send_romantic_mail());
   } else if (buf9c12[0] == 'B') {
     curplr->draw_screen = 1;
-    curplr->state = 0x12F;
+    curplr->state = 303;
     return (send_romantic_mail());
   }
   /* "I": a night at the inn, not for kids */
@@ -6832,7 +6832,7 @@ int romance_action_menu(void) /* romance menu for the chosen person   */
       return (1);
     } else {
       curplr->draw_screen = 1;
-      curplr->state = 0x130;
+      curplr->state = 304;
       return (send_romantic_mail());
     }
   }
@@ -6846,7 +6846,7 @@ int romance_action_menu(void) /* romance menu for the chosen person   */
       return (1);
     } else {
       curplr->draw_screen = 1;
-      curplr->state = 0x131;
+      curplr->state = 305;
       return (send_romantic_mail());
     }
 #ifdef GCWINNT
@@ -6941,7 +6941,7 @@ void show_status_with_skills(void) /* show the status with skills          */
     /* the level as a padded number, MASTERED or NONE */
     strcpy(skill,
            pad_colored_text(l2as((long)(unsigned char)chan_a->dk_skill), 8));
-    if ((unsigned char)chan_a->dk_skill > 0x27) {
+    if ((unsigned char)chan_a->dk_skill > 39) {
       strcpy(skill, pad_colored_text("MASTERED", 8));
     }
     if ((unsigned char)chan_a->dk_skill < 1) {
@@ -6956,7 +6956,7 @@ void show_status_with_skills(void) /* show the status with skills          */
     /* the level as a padded number, MASTERED or NONE */
     strcpy(skill, pad_colored_text(
                       l2as((long)(unsigned char)chan_a->mystic_skill), 8));
-    if ((unsigned char)chan_a->mystic_skill > 0x27) {
+    if ((unsigned char)chan_a->mystic_skill > 39) {
       strcpy(skill, pad_colored_text("MASTERED", 8));
     }
     if ((unsigned char)chan_a->mystic_skill < 1) {
@@ -6971,7 +6971,7 @@ void show_status_with_skills(void) /* show the status with skills          */
     /* the level as a padded number, MASTERED or NONE */
     strcpy(skill,
            pad_colored_text(l2as((long)(unsigned char)chan_a->thief_skill), 8));
-    if ((unsigned char)chan_a->thief_skill > 0x27) {
+    if ((unsigned char)chan_a->thief_skill > 39) {
       strcpy(skill, pad_colored_text("MASTERED", 8));
     }
     if ((unsigned char)chan_a->thief_skill < 1) {
@@ -6989,7 +6989,7 @@ void show_status_with_skills(void) /* show the status with skills          */
   }
   /* a horse */
   if (chan_a->horse != 0) {
-    if (curplr->state == 0xC3) {
+    if (curplr->state == 195) {
       prf(
           colour_to_ansi_buf1("\n  `2You have a `0horse`2"
                               " tethered outside.\n"));
@@ -7062,9 +7062,9 @@ int fairy_glade_blessing(void) /* the fairy glade                      */
   int roll;     /* the die: 1 to 4 or 1 to 2     */
   char exp[20]; /* the experience, with commas   */
 
-  usrptr->substt = 0x127;
+  usrptr->substt = 295;
   set_menu_keys_for_state();
-  if (curplr->state == 0x1BC) {
+  if (curplr->state == 444) {
     prfmsg(EVE6);
     curplr->state = 0;
 #ifdef GCWINNT
@@ -7091,7 +7091,7 @@ int fairy_glade_blessing(void) /* the fairy glade                      */
 #ifdef GCWINNT
     roll = random(4) + 1;
 #else
-    roll = (int)(rand() * 4L / 0x8000L) + 1;
+    roll = (int)(rand() * 4L / 32768L) + 1;
 #endif
     if (roll == 1) {
       /* a horse: the day grows longer */
@@ -7101,7 +7101,7 @@ int fairy_glade_blessing(void) /* the fairy glade                      */
 #ifdef GCWINNT
       if (random(2) + 1 == 1) {
 #else
-      if ((int)(rand() * 2L / 0x8000L) + 1 == 1) {
+      if ((int)(rand() * 2L / 32768L) + 1 == 1) {
 #endif
         prf(
             colour_to_ansi_buf1("`2  A shiny black stallion"
@@ -7173,7 +7173,7 @@ int fairy_glade_blessing(void) /* the fairy glade                      */
     }
     /* every blessing ends in the inn menu */
   back_to_inn:
-    usrptr->substt = 0xD2;
+    usrptr->substt = 210;
     set_menu_keys_for_state();
     prfmsg(PAUSE);
     curplr->skip_forest = 1;
@@ -7194,7 +7194,7 @@ int fairy_glade_blessing(void) /* the fairy glade                      */
 #ifdef GCWINNT
     if (random(2) + 1 == 1) {
 #else
-    if ((int)(rand() * 2L / 0x8000L) + 1 == 1) {
+    if ((int)(rand() * 2L / 32768L) + 1 == 1) {
 #endif
       chan_a->hit_points = 1;
       prf(colour_to_ansi_buf1("`4a thornberry bush!\n"));
@@ -7249,7 +7249,7 @@ Original address: 3:BE4C.
 int brew_menu(void) /* the brew seller                      */
 {
   if (curplr->draw_screen == 1) {
-    usrptr->substt = 0x92;
+    usrptr->substt = 146;
     set_menu_keys_for_state();
     show_prompt_with_figures(usrnum);
     curplr->draw_screen = 0;
@@ -7278,7 +7278,7 @@ int brew_menu(void) /* the brew seller                      */
                               " YOUR SOUL REJOICES!\n"));
       chan_a->defense += curplr->brew_amount;
     }
-    usrptr->substt = 0x8F;
+    usrptr->substt = 143;
     set_menu_keys_for_state();
     show_prompt_with_figures(usrnum);
   }
@@ -7315,8 +7315,8 @@ int ask_gems_for_brew(void) /* ask for the amount of gems           */
 #endif
   /* first call: ask for the amount */
   if (curplr->draw_screen == 1) {
-    usrptr->substt = 0x91;
-    curplr->prompt_msg = 0x91;
+    usrptr->substt = 145;
+    curplr->prompt_msg = 145;
     curplr->input_mode = 2;
     show_prompt_with_figures(usrnum);
     curplr->draw_screen = 0;
@@ -7340,7 +7340,7 @@ int ask_gems_for_brew(void) /* ask for the amount of gems           */
         colour_to_ansi_buf1("\n  `5\"Then why did you ask me about"
                             " them, jackass?!\"\n"));
   back_to_menu:
-    usrptr->substt = 0x8F;
+    usrptr->substt = 143;
     curplr->input_mode = 1;
     set_menu_keys_for_state();
     show_prompt_with_figures(usrnum);
@@ -7418,7 +7418,7 @@ Original address: 3:C153.
 int red_dragon_lair_menu(void) /* the Red Dragon's lair                */
 {
   /* the lair is sub-state 0xFA */
-  usrptr->substt = 0xFA;
+  usrptr->substt = 250;
   set_menu_keys_for_state();
   if (curplr->draw_screen == 1) {
     /* first call: show the lair prompt */
@@ -7442,14 +7442,14 @@ int red_dragon_lair_menu(void) /* the Red Dragon's lair                */
     /* greet the player and start the fight */
     prfmsg(DRAGHI);
     chan_a->dragon_fought = 1;
-    usrptr->substt = 0xEE;
+    usrptr->substt = 238;
     curplr->draw_screen = 1;
     flush_output(usrnum);
     /* one time in ten the dragon strikes first */
 #ifdef GCWINNT
     if (random(10) == 1) {
 #else
-    if ((int)(rand() * 10L / 0x8000L) == 1) {
+    if ((int)(rand() * 10L / 32768L) == 1) {
 #endif
       prf(colour_to_ansi_buf1("  `0%s `2surprises you!\r\r"), curplr->foe_name);
       monster_hits_back();
@@ -7465,7 +7465,7 @@ int red_dragon_lair_menu(void) /* the Red Dragon's lair                */
     /* retreat: say so and go back to the main menu state */
     prf(colour_to_ansi_buf1(
         "\n\n  `2You deem it wise to depart this wicked place.\n"));
-    usrptr->substt = 0xD2;
+    usrptr->substt = 210;
     set_menu_keys_for_state();
     show_prompt_with_figures(usrnum);
     return (1);
@@ -7502,7 +7502,7 @@ int ask_make_announcement(void) /* ask whether to make an announcement  */
   char path[200]; /* the temporary file name       */
   char text[200]; /* the first line of the file    */
 
-  usrptr->substt = 0x70;
+  usrptr->substt = 112;
   if (curplr->draw_screen == 1) {
     /* first call: show the prompt */
     prfmsg(MAKEANN);
@@ -7572,9 +7572,9 @@ Original address: 3:C522.
 int ending_story_pages(void) /* the ending story, page by page       */
 {
   /* the story is sub-state 0xDA; the page is kept in +0x27B */
-  usrptr->substt = 0xDA;
+  usrptr->substt = 218;
   set_menu_keys_for_state();
-  if (curplr->state == 0x320) {
+  if (curplr->state == 800) {
     /* first page: one of three, by class */
     if (chan_a->skill_class == 1) {
       if (chan_a->sex == 0) {
@@ -7597,12 +7597,12 @@ int ending_story_pages(void) /* the ending story, page by page       */
     }
     /* wait for a key, then go on to the second page */
     prfmsg(PAUSE);
-    curplr->state = 0x321;
+    curplr->state = 801;
 #ifdef GCWINNT
 
     return 1;
 #endif
-  } else if (curplr->state == 0x321) {
+  } else if (curplr->state == 801) {
     /* second page: again by class, with the other name */
     if (chan_a->skill_class == 1) {
       if (chan_a->sex == 0) {
@@ -7629,25 +7629,25 @@ int ending_story_pages(void) /* the ending story, page by page       */
     }
     /* wait for a key, then go on to the third page */
     prfmsg(PAUSE);
-    curplr->state = 0x322;
+    curplr->state = 802;
 #ifdef GCWINNT
 
     return 1;
 #endif
-  } else if (curplr->state == 0x322) {
+  } else if (curplr->state == 802) {
     /* third page */
     prfmsg(END2);
     /* wait for a key, then go on to the last page */
     prfmsg(PAUSE);
-    curplr->state = 0x323;
+    curplr->state = 803;
 #ifdef GCWINNT
 
     return 1;
 #endif
-  } else if (curplr->state == 0x323) {
+  } else if (curplr->state == 803) {
     /* last page: back to the main menu */
     prfmsg(END3);
-    usrptr->substt = 0xD2;
+    usrptr->substt = 210;
     set_menu_keys_for_state();
     show_prompt_with_figures(usrnum);
     curplr->state = 0;
@@ -7661,14 +7661,14 @@ int ending_story_pages(void) /* the ending story, page by page       */
     /* ask for a key and start the story at the first page */
     show_prompt_with_figures(usrnum);
     curplr->draw_screen = 0;
-    curplr->state = 0x320;
+    curplr->state = 800;
 #ifdef GCWINNT
 
     return 1;
 #endif
   } else {
     /* any later call: back to the main menu state */
-    usrptr->substt = 0xD2;
+    usrptr->substt = 210;
     set_menu_keys_for_state();
     show_prompt_with_figures(usrnum);
   }
@@ -7745,7 +7745,7 @@ void show_heroes_list(void) /* show the list of heroes              */
     page = 20;
     btutsw(usrnum, 0);
     strcpy(curplr->menu_keys, "MQ");
-    curplr->prompt_msg = 0x2F;
+    curplr->prompt_msg = 47;
     curplr->last_key = 0xFF;
     if (curplr->list_pos == -1) {
       /* first page: clear the table and rank the players */
@@ -7791,7 +7791,7 @@ void show_heroes_list(void) /* show the list of heroes              */
   page[1] = 20;
   btutsw(usrnum, 0);
   strcpy(curplr->menu_keys, "MQ");
-  curplr->prompt_msg = 0x2F;
+  curplr->prompt_msg = 47;
   curplr->last_key = 0xFF;
   if (curplr->list_pos == -1) {
     /* first page: clear the table and rank the players */
@@ -7876,25 +7876,25 @@ void show_heroes_list(void) /* show the list of heroes              */
         /* the levels reached in each class, padded to 7 */
         strcpy(rank_txt, "");
         /* a mark for each skill: bright from 40, normal from 20 */
-        if ((unsigned char)lordlist[i].dk_skill > 0x27) {
+        if ((unsigned char)lordlist[i].dk_skill > 39) {
           strcat(rank_txt, "`%D");
         }
         if ((unsigned char)lordlist[i].dk_skill > 0x13 &&
-            (unsigned char)lordlist[i].dk_skill < 0x28) {
+            (unsigned char)lordlist[i].dk_skill < 40) {
           strcat(rank_txt, "`0D");
         }
-        if ((unsigned char)lordlist[i].mystic_skill > 0x27) {
+        if ((unsigned char)lordlist[i].mystic_skill > 39) {
           strcat(rank_txt, "`%M");
         }
         if ((unsigned char)lordlist[i].mystic_skill > 0x13 &&
-            (unsigned char)lordlist[i].mystic_skill < 0x28) {
+            (unsigned char)lordlist[i].mystic_skill < 40) {
           strcat(rank_txt, "`5M");
         }
-        if ((unsigned char)lordlist[i].thief_skill > 0x27) {
+        if ((unsigned char)lordlist[i].thief_skill > 39) {
           strcat(rank_txt, "`%T");
         }
         if ((unsigned char)lordlist[i].thief_skill > 0x13 &&
-            (unsigned char)lordlist[i].thief_skill < 0x28) {
+            (unsigned char)lordlist[i].thief_skill < 40) {
           strcat(rank_txt, "`1T");
         }
         strcpy(rank_txt, pad_colored_text(rank_txt, 7));
@@ -7914,7 +7914,7 @@ void show_heroes_list(void) /* show the list of heroes              */
       /* step to the next page */
       curplr->list_pos = curplr->list_pos + page;
       curplr->list_pos++;
-      if (acct_cnt >= 0x12) {
+      if (acct_cnt >= 18) {
         break;
       }
 #else
@@ -7991,25 +7991,25 @@ void show_heroes_list(void) /* show the list of heroes              */
       /* the levels reached in each class, padded to 7 */
       strcpy(rank_txt, "");
       /* a mark for each skill: bright from 40, normal from 20 */
-      if ((unsigned char)lordlist[i].dk_skill > 0x27) {
+      if ((unsigned char)lordlist[i].dk_skill > 39) {
         strcat(rank_txt, "`%D");
       }
       if ((unsigned char)lordlist[i].dk_skill > 0x13 &&
-          (unsigned char)lordlist[i].dk_skill < 0x28) {
+          (unsigned char)lordlist[i].dk_skill < 40) {
         strcat(rank_txt, "`0D");
       }
-      if ((unsigned char)lordlist[i].mystic_skill > 0x27) {
+      if ((unsigned char)lordlist[i].mystic_skill > 39) {
         strcat(rank_txt, "`%M");
       }
       if ((unsigned char)lordlist[i].mystic_skill > 0x13 &&
-          (unsigned char)lordlist[i].mystic_skill < 0x28) {
+          (unsigned char)lordlist[i].mystic_skill < 40) {
         strcat(rank_txt, "`5M");
       }
-      if ((unsigned char)lordlist[i].thief_skill > 0x27) {
+      if ((unsigned char)lordlist[i].thief_skill > 39) {
         strcat(rank_txt, "`%T");
       }
       if ((unsigned char)lordlist[i].thief_skill > 0x13 &&
-          (unsigned char)lordlist[i].thief_skill < 0x28) {
+          (unsigned char)lordlist[i].thief_skill < 40) {
         strcat(rank_txt, "`1T");
       }
       strcpy(rank_txt, pad_colored_text(rank_txt, 7));
@@ -8027,7 +8027,7 @@ void show_heroes_list(void) /* show the list of heroes              */
     /* step to the next page */
     curplr->list_pos = curplr->list_pos + page[1];
     curplr->list_pos++;
-    if (acct_cnt >= 0x12) {
+    if (acct_cnt >= 18) {
       goto more;
     }
   }
@@ -8078,7 +8078,7 @@ int tavern_talk_menu(void) /* tavern talk menu                     */
   char who[200];
 
   /* the talk menu is sub-state 0x8F */
-  usrptr->substt = 0x8F;
+  usrptr->substt = 143;
   set_menu_keys_for_state();
   curplr->state = 0;
   if (curplr->draw_screen == 1) {
@@ -8156,7 +8156,7 @@ int tavern_talk_menu(void) /* tavern talk menu                     */
   } else if ((buf9c12[0] == 'Q') | (buf9c12[0] == 'R')) {
     /* leave the talk menu */
     prf("\n");
-    usrptr->substt = 0xCF;
+    usrptr->substt = 207;
     set_menu_keys_for_state();
     show_prompt_with_figures(usrnum);
 #ifdef GCWINNT
@@ -8244,7 +8244,7 @@ char* random_greeting(void) /* a random greeting                    */
 #ifdef GCWINNT
   roll = random(5) + 1;
 #else
-  roll = (int)(rand() * 5L / 0x8000L) + 1;
+  roll = (int)(rand() * 5L / 32768L) + 1;
 #endif
   if (roll == 1) {
     return ("`0  Greetings.  How fare you, traveler?\n");
@@ -8546,7 +8546,7 @@ void read_random_text_line(            /* read a random text line             */
 #ifdef GCWINNT
   count = random(count);
 #else
-  count = (int)(count * rand() / 0x8000L);
+  count = (int)(count * rand() / 32768L);
 #endif
   for (i = 0; i < count + 1; i++) {
     if (fgets(line_buf, 500, fp) == NULL) {
@@ -8591,7 +8591,7 @@ void raise_class_skill(void) {
   /* all three classes at the top: nothing left to raise */
   if ((unsigned char)chan_a->dk_skill > 0x27 &&
       (unsigned char)chan_a->mystic_skill > 0x27 &&
-      (unsigned char)chan_a->thief_skill > 0x27) {
+      (unsigned char)chan_a->thief_skill > 39) {
     prf(
         colour_to_ansi_buf1("  `%** `0YOU HAVE ALREADY MASTERED ALL"
                             " SKILLS `%**\n"));
@@ -8638,7 +8638,7 @@ void raise_class_skill(void) {
       chan_a->dk_uses++;
     }
     /* mastered: say so and send the player to new skills */
-    if ((unsigned char)chan_a->dk_skill > 0x27) {
+    if ((unsigned char)chan_a->dk_skill > 39) {
       prf(colour_to_ansi_buf1("\n  `2You have `%Mastered `2the `0Death"
                               " Knight Skills `2completely.\n\n"),
           l2as((unsigned char)chan_a->dk_skill / 4));
@@ -8763,7 +8763,7 @@ void raise_class_skill(void) {
         l2as((unsigned char)chan_a->mystic_skill));
     chan_a->mystic_uses++;
     /* the Mystical class is mastered */
-    if ((unsigned char)chan_a->mystic_skill > 0x27) {
+    if ((unsigned char)chan_a->mystic_skill > 39) {
       prf(
           colour_to_ansi_buf1("\n  `2You have `%Mastered `2the `5Mystical"
                               " Skills `2completely.\n\n"));
@@ -8773,7 +8773,7 @@ void raise_class_skill(void) {
       return;
     }
     /* lessons left before the next new skill */
-    if ((unsigned char)chan_a->mystic_skill < 0x14) {
+    if ((unsigned char)chan_a->mystic_skill < 20) {
       if (left == 1) {
         prf(
             colour_to_ansi_buf1("\n  `2You need one more lesson to learn"
@@ -8812,7 +8812,7 @@ void raise_class_skill(void) {
       chan_a->thief_uses++;
     }
     /* mastered: say so and send the player to new skills */
-    if ((unsigned char)chan_a->thief_skill > 0x27) {
+    if ((unsigned char)chan_a->thief_skill > 39) {
       prf(colour_to_ansi_buf1("\n  `2You have `%Mastered `2the `0Thieving"
                               " Skills `2completely.\n\n"),
           l2as((unsigned char)chan_a->thief_skill / 4));
@@ -9022,7 +9022,7 @@ void random_forest_event(void) /* random event in the forest            */
 #ifdef GCWINNT
   roll = random(10) + 1;
 #else
-  roll = (int)(rand() * 10L / 0x8000L) + 1;
+  roll = (int)(rand() * 10L / 32768L) + 1;
 #endif
   /* event 1: one counter takes the value of another */
   if (roll == 1) {
@@ -9045,7 +9045,7 @@ void random_forest_event(void) /* random event in the forest            */
 #ifdef GCWINNT
     amount = random(500) + 250;
 #else
-    amount = (int)(rand() * 500L / 0x8000L) + 250;
+    amount = (int)(rand() * 500L / 32768L) + 250;
 #endif
     amount = amount * chan_a->level;
     amount = amount * chan_a->level;
@@ -9059,14 +9059,14 @@ void random_forest_event(void) /* random event in the forest            */
     old_man_inn_event();
   } else if (roll == 6) {
     curplr->draw_screen = 1;
-    curplr->state = 0x1BC;
+    curplr->state = 444;
     fairy_glade_blessing();
   } else {
     if (roll == 7) {
       /* the flag picks the scene: court, number test, guild */
       if (chan_a->skill_class == 1) {
         curplr->draw_screen = 1;
-        curplr->state = 0x21;
+        curplr->state = 33;
         death_knight_court_event();
         return;
       }
@@ -9077,7 +9077,7 @@ void random_forest_event(void) /* random event in the forest            */
 #ifdef GCWINNT
         curplr->riddle_number = random(100) + 1;
 #else
-        curplr->riddle_number = (int)(rand() * 100L / 0x8000L) + 1;
+        curplr->riddle_number = (int)(rand() * 100L / 32768L) + 1;
 #endif
         curplr->state = 0;
         old_man_number_test();
@@ -9104,9 +9104,9 @@ void random_forest_event(void) /* random event in the forest            */
     }
     if (roll == 10) {
       prfmsg(EVE12);
-      usrptr->substt = 0x2E;
+      usrptr->substt = 46;
       set_menu_keys_for_state();
-      usrptr->substt = 0x10B;
+      usrptr->substt = 267;
       prfmsg(PAUSE);
 #ifdef GCWINNT
       curplr->draw_screen = 1;
@@ -9390,7 +9390,7 @@ void show_gory_finishing_blow(/* player's winning move, in words      */
 #ifdef GCWINNT
   roll = random(7) + 1;
 #else
-  roll = rand() * 7L / 0x8000L + 1;
+  roll = rand() * 7L / 32768L + 1;
 #endif
   prf(colour_to_ansi_buf1("\n\n`2"));
   /* blow 1: the neck and the pressure */
@@ -9503,7 +9503,7 @@ void show_cunning_finishing_move(/* player's winning move, in words      */
 #ifdef GCWINNT
   roll = random(5) + 1;
 #else
-  roll = rand() * 5L / 0x8000L + 1;
+  roll = rand() * 5L / 32768L + 1;
 #endif
   prf(colour_to_ansi_buf1("\n\n`2"));
   /* move 1: pointing behind the enemy */

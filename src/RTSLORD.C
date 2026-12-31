@@ -427,7 +427,7 @@ void load_player_file(void) /* load PLAYER.DAT into the list        */
     return;
   }
   /* one record per account, 0xEC bytes each, read until end of file */
-  recsz = 0xEC;
+  recsz = 236;
   last_acct = 0;
   while (fread(&rec, (unsigned)recsz, 1, fp)) {
     if ((rec.level < 1) | (rec.level > 12)) {
@@ -446,7 +446,7 @@ void load_player_file(void) /* load PLAYER.DAT into the list        */
          records into PLAYER.BAK */
       fp = fopen(path, "rb");
       bakfp = fopen(bakpath, "wb");
-      recsz = 0xEC;
+      recsz = 236;
       cnt = 0; /* records copied; never read (sic) */
       goto copy;
     } else {
@@ -868,7 +868,7 @@ void add_player_account(void) /* add the current account              */
       recsz = sizeof(struct chan);
       pos = (long)last_acct * recsz;
 #else
-      recsz = 0xEC;
+      recsz = 236;
       pos = (long)last_acct * sizeof(struct chan);
 #endif
       fseek(fp, pos, 0);
@@ -931,7 +931,7 @@ STATIC void save_player_record(void) /* save the current account             */
       recsz = sizeof(struct chan);
       pos = (long)curplr->acct * recsz;
 #else
-      recsz = 0xEC;
+      recsz = 236;
       pos = (long)curplr->acct * sizeof(struct chan);
 #endif
       fseek(fp, pos, 0);
@@ -1018,7 +1018,7 @@ STATIC void load_config_file(void) /* load or create LORDCFG.DAT           */
     lordcfg.swear_mail = 0;
     lordcfg.kid_age = 12;
     /* the long text field (it ends the record) starts empty */
-    stzcpy(lordcfg.unused_long_text, "\0", 0xEC9);
+    stzcpy(lordcfg.unused_long_text, "\0", 3785);
     lordcfg.reg_code = 0L;
 #ifdef GCWINNT
     fwrite(&lordcfg, sizeof(struct cfg), 1, fp);
@@ -1130,7 +1130,7 @@ void EXPORT init__rtslord(void) {
 #ifdef GCWINNT
   pick = random(5) + 1;
 #else
-  pick = (int)(rand() * 5L / 0x8000L) + 1;
+  pick = (int)(rand() * 5L / 32768L) + 1;
 #endif
   if (pick == 1) {
 #ifdef GCWINNT
@@ -1199,10 +1199,10 @@ void EXPORT init__rtslord(void) {
   chan_base_b = (struct chan *)alczer(nterms * sizeof(struct chan));
   setmem(lordlist, sizeof(lordlist), 0);
 #else
-  plrblock = alcblok(nterms, 0x4B0);
-  chan_base_a = (struct chan*)alczer(nterms * 0xEC);
-  chan_base_b = (struct chan*)alczer(nterms * 0xEC);
-  setmem(lordlist, 0x73A0, 0);
+  plrblock = alcblok(nterms, 1200);
+  chan_base_a = (struct chan*)alczer(nterms * 236);
+  chan_base_b = (struct chan*)alczer(nterms * 236);
+  setmem(lordlist, 29600, 0);
 #endif
   /* read the saved players and the sysop configuration */
   last_acct = -1;
@@ -1284,7 +1284,7 @@ int game_logon_routine(void) /* logon routine (lonrou)               */
   curplr->acct = -1;
   strcpy(curplr->name, "");
   /* returning from an add-on game: let the user straight through */
-  if (curplr->state == 0x2D) {
+  if (curplr->state == 45) {
     rstmbk();
     curplr->state = 0;
     return (0);
@@ -1321,15 +1321,15 @@ int game_logon_routine(void) /* logon routine (lonrou)               */
       sprintf(text, "`2Game is `0%s`2 days old with`0 %s `2players.", days,
               plrs);
     }
-    strcpy(text, pad_colored_text(text, 0x31));
+    strcpy(text, pad_colored_text(text, 49));
     strcpy(text, colour_to_ansi_buf1(text));
     /* show it, wait for ENTER and mark the user as in the title */
-    prfmsg(9, text);
+    prfmsg(LOGON, text);
     flush_output(usrnum);
     prf(colour_to_ansi_buf1("`2(`0Press `%ENTER`0 to continue`2)"));
-    curplr->prompt_msg = 0x7D;
+    curplr->prompt_msg = 125;
     flush_output(usrnum);
-    curplr->state = 0x2D;
+    curplr->state = 45;
     return (1);
   }
   /* title screen 2: the top-player bar (the second time limit) */
@@ -1340,14 +1340,14 @@ int game_logon_routine(void) /* logon routine (lonrou)               */
       /* same ending, with the top-player bar as the message */
       setmbk(msgfp);
       find_king_or_queen(bar);
-      strcpy(bar, pad_colored_text(bar, 0x16));
-      prfmsg(10, colour_to_ansi_buf2(bar),
+      strcpy(bar, pad_colored_text(bar, 22));
+      prfmsg(RTSTOR3, colour_to_ansi_buf2(bar),
              colour_to_ansi_buf1(lordcfg.tourney_prize));
       flush_output(usrnum);
       prf(colour_to_ansi_buf1("`2(`0Press `%ENTER`0 to continue`2)"));
-      curplr->prompt_msg = 0x7D;
+      curplr->prompt_msg = 125;
       flush_output(usrnum);
-      curplr->state = 0x2D;
+      curplr->state = 45;
       return (1);
     }
 #else
@@ -1356,14 +1356,14 @@ int game_logon_routine(void) /* logon routine (lonrou)               */
     /* same ending, with the top-player bar as the message */
     setmbk(msgfp);
     find_king_or_queen(bar);
-    strcpy(bar, pad_colored_text(bar, 0x16));
-    prfmsg(10, colour_to_ansi_buf2(bar),
+    strcpy(bar, pad_colored_text(bar, 22));
+    prfmsg(RTSTOR3, colour_to_ansi_buf2(bar),
            colour_to_ansi_buf1(lordcfg.tourney_prize));
     flush_output(usrnum);
     prf(colour_to_ansi_buf1("`2(`0Press `%ENTER`0 to continue`2)"));
-    curplr->prompt_msg = 0x7D;
+    curplr->prompt_msg = 125;
     flush_output(usrnum);
-    curplr->state = 0x2D;
+    curplr->state = 45;
     return (1);
 #endif
   }
@@ -1455,13 +1455,13 @@ char filter_keystroke(          /* keystroke filter                     */
 
   /* keep seven bits; escape, form feed and ^T become '*' */
   c = c & 0x7F;
-  if (c == 0x1B) {
+  if (c == 27) {
     c = '*';
   }
-  if (c == 0x0C) {
+  if (c == 12) {
     c = '*';
   }
-  if (c == 0x14) {
+  if (c == 20) {
     c = '*';
   }
   /* the input mode of this channel's player decides what is kept */
@@ -1471,12 +1471,12 @@ char filter_keystroke(          /* keystroke filter                     */
     case 0:
 #ifdef GCWINNT
       p->last_key = c;
-      c = 0x0D;
+      c = 13;
       break;
 #endif
     case 1:
       p->last_key = c;
-      c = 0x0D;
+      c = 13;
 #ifdef GCWINNT
       break;
     case 2:
@@ -1484,8 +1484,8 @@ char filter_keystroke(          /* keystroke filter                     */
       break;
     /* mode 3: only a carriage return is remembered */
     case 3:
-      if (c == 0x0D) {
-        p->last_key = 0x0D;
+      if (c == 13) {
+        p->last_key = 13;
 #ifdef GCWINNT
         return c;
 #endif
@@ -1785,8 +1785,8 @@ int show_text_file_page(             /* show a text file page by page        */
     strcpy(curplr->page_file, fname);
     btutsw(usrnum, 0);
     strcpy(curplr->menu_keys, "MQ");
-    prfmsg(0x2F);
-    curplr->prompt_msg = 0x2F;
+    prfmsg(PAUSE1);
+    curplr->prompt_msg = 47;
     flush_output(usrnum);
   }
   /* first page of the file: show up to 21 lines */
@@ -1831,7 +1831,7 @@ int show_text_file_page(             /* show a text file page by page        */
     btutsw(usrnum, 0);
     strcpy(curplr->menu_keys, "MQ");
     flush_output(usrnum);
-    prfmsg(0x2F);
+    prfmsg(PAUSE1);
     flush_output(usrnum);
     flush_output(usrnum);
   }
@@ -1977,7 +1977,7 @@ STATIC int show_question_page(/* show a page of a question file       */
         curplr->collecting_reply = 0;
         curplr->question_lines = file_line;
         fclose(fp);
-        curplr->prompt_msg = 0x72;
+        curplr->prompt_msg = 114;
         strcpy(curplr->menu_keys, "YN");
         show_prompt_with_figures(usrnum);
         curplr->mail_step = 1;
@@ -1986,7 +1986,7 @@ STATIC int show_question_page(/* show a page of a question file       */
       /* "@T", "@Y", "@U", "@I", "@O": each sets its own state
          word, then all hand over the same way */
       else if (sameas("@T", margv[0])) {
-        curplr->state = 0x3E9;
+        curplr->state = 1001;
       command_done:
         curplr->mail_acct = (int)atol(margv[1]);
         curplr->collecting_reply = 0;
@@ -1997,28 +1997,28 @@ STATIC int show_question_page(/* show a page of a question file       */
       } else if (sameas("@Y", margv[0])) {
         /* @Y, @U, @I and @O set their own state word and use the
            same hand-over */
-        curplr->state = 0x3EA;
+        curplr->state = 1002;
 #ifdef GCWINNT
         goto command_done; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (command_done). */
 #else
         goto command_done;
 #endif
       } else if (sameas("@U", margv[0])) {
-        curplr->state = 0x3EB;
+        curplr->state = 1003;
 #ifdef GCWINNT
         goto command_done; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (command_done). */
 #else
         goto command_done;
 #endif
       } else if (sameas("@I", margv[0])) {
-        curplr->state = 0x3EC;
+        curplr->state = 1004;
 #ifdef GCWINNT
         goto command_done; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (command_done). */
 #else
         goto command_done;
 #endif
       } else if (sameas("@O", margv[0])) {
-        curplr->state = 0x3ED;
+        curplr->state = 1005;
 #ifdef GCWINNT
         goto command_done; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (command_done). */
 #else
@@ -2297,7 +2297,7 @@ STATIC void new_day_rotation(void) /* rotate the logs and the player file  */
 #ifdef GCWINNT
   pick = random(11) + 1;
 #else
-  pick = (int)(rand() * 11L / 0x8000L) + 1;
+  pick = (int)(rand() * 11L / 32768L) + 1;
 #endif
   if (pick == 1) {
     append_to_lognow_file("`4  Little Sarah is declared missing today.\n");
@@ -2370,7 +2370,7 @@ STATIC void new_day_rotation(void) /* rotate the logs and the player file  */
   recsz = sizeof(struct chan);
 #else
   /* the records are 0xEC bytes long */
-  recsz = 0xECL;
+  recsz = 236L;
 #endif
   for (i = 0; fread(chan_b, recsz, 1, fin); i++) {
     if ((chan_b->level < 1) | (chan_b->level > 12)) {
@@ -2474,17 +2474,17 @@ Original address: 2:2A10.
 STATIC int turn_notice(void) /* handle the partner's turn            */
 {
   /* sub-state of the scene, then look for the partner */
-  usrptr->substt = 0xE6;
+  usrptr->substt = 230;
   set_menu_keys_for_state();
   if (!find_player_by_account(curplr->acct_b)) {
     /* the partner has left: say so, show the status, go back */
-    usrptr->substt = 0xEE;
+    usrptr->substt = 238;
     set_menu_keys_for_state();
     prf(colour_to_ansi_buf1("\n\n  `2Damn!  `0%s `2has hung up.  "
                             "But why not kick his ass anyway?\n\n"),
         curplr->foe_name);
     show_own_fight_status();
-    curplr->state = 0xC5;
+    curplr->state = 197;
     read_player_record();
     return (1);
   } else if (curplr->draw_screen == 1) {
@@ -3003,10 +3003,10 @@ int resolve_fight_outcome(void) {
     chan_a->level++;
     prf(colour_to_ansi_buf1("  `%YOU ARE NOW LEVEL %d.\n"), chan_a->level);
     /* ask for a key, then back to the menu */
-    usrptr->substt = 0xA8;
+    usrptr->substt = 168;
     curplr->draw_screen = 1;
     strcpy(curplr->menu_keys, " ABCDEFGHIJKLMNOPQRSTUVWXYZ");
-    curplr->prompt_msg = 0x2E;
+    curplr->prompt_msg = 46;
     chan_a->master_tired = 0;
     chan_a->hit_points = chan_a->max_hit_points;
     /* write the win to the log */
@@ -3026,11 +3026,11 @@ int resolve_fight_outcome(void) {
       prfmsg(TURGLOST, curplr->foe_name, curplr->foe_attack);
     }
     /* wait for a key, then the hit points are restored */
-    usrptr->substt = 0xA8;
+    usrptr->substt = 168;
     curplr->draw_screen = 1;
     strcpy(curplr->menu_keys, " ABCDEFGHIJKLMNOPQRSTUVWXYZ");
     prfmsg(PAUSE);
-    curplr->prompt_msg = 0x2E;
+    curplr->prompt_msg = 46;
     chan_a->master_tired = 5;
     chan_a->hit_points = chan_a->max_hit_points;
 #ifdef GCWINNT
@@ -3048,7 +3048,7 @@ int resolve_fight_outcome(void) {
 #ifdef GCWINNT
       which = random(3) + 1;
 #else
-      which = (int)(rand() * 3L / 0x8000L) + 1;
+      which = (int)(rand() * 3L / 32768L) + 1;
 #endif
       if (which == 1) {
         chan_a->gold += curplr->foe_gold;
@@ -3113,7 +3113,7 @@ int resolve_fight_outcome(void) {
       chan_a->mail_sent = 0;
       chan_a->tip_due = 1;
       chan_a->dragon_kills = chan_a->dragon_kills + 1;
-      usrptr->substt = 0xDA;
+      usrptr->substt = 218;
       curplr->state = 0;
       curplr->draw_screen = 1;
       set_menu_keys_for_state();
@@ -3122,7 +3122,7 @@ int resolve_fight_outcome(void) {
     } else {
       /* end of fight message, then the town menu */
       prfmsg(ENDFIGHT, colour_to_ansi_buf1(curplr->foe_name), comma_a, comma_b);
-      usrptr->substt = 0xD2;
+      usrptr->substt = 210;
       curplr->draw_screen = 0;
       set_menu_keys_for_state();
       curplr->pause_due = 1;
@@ -3161,12 +3161,12 @@ int resolve_fight_outcome(void) {
     strcpy(comma_b, format_with_commas(curplr->foe_exp / 2L));
     prfmsg(ENDFIGHT, colour_to_ansi_buf1(curplr->foe_name), comma_a, comma_b);
     flush_output(usrnum);
-    if (curplr->state != 0xC4) {
+    if (curplr->state != 196) {
       save_player_from_chan_b();
     }
     curplr->in_fight = 0;
     curplr->draw_screen = 1;
-    if (curplr->state != 0xC4) {
+    if (curplr->state != 196) {
       /* the other player is offline: leave a mail */
       sprintf(text, "  `0%s`2 has killed `5%s`2!\n", curplr->name,
               curplr->foe_name);
@@ -3206,17 +3206,17 @@ int resolve_fight_outcome(void) {
       othplr = ptrblok(plrblock, curplr->foe_chan);
       chan_b = chan_base_a + curplr->foe_chan;
       prfmsg(JABKILL, curplr->name);
-      othplr->prompt_msg = 0x7D;
+      othplr->prompt_msg = 125;
       outprf(curplr->foe_chan);
       clrprf();
-      othplr->state = 0xC6;
+      othplr->state = 198;
       othplr->foe_chan = -1;
       strcpy(othplr->menu_keys, " ");
       /* back to the winner and its channel */
       curplr = ptrblok(plrblock, usrnum);
       chan_a = chan_base_a + usrnum;
       curplr->draw_screen = 0;
-      usrptr->substt = 0x75;
+      usrptr->substt = 117;
       set_menu_keys_for_state();
       curplr->input_mode = 2;
       pascal_to_c_string(text, chan_a->weapon_len, chan_a->weapon);
@@ -3224,7 +3224,7 @@ int resolve_fight_outcome(void) {
       show_jabber_room_members();
       curplr->foe_chan = -1;
       curplr->acct_b = -1;
-      curplr->state = 0xC3;
+      curplr->state = 195;
       return (1);
     }
     return (press_statement_entry());
@@ -3378,7 +3378,7 @@ void monster_hits_back(void) {
 #ifdef GCWINNT
   gold = random(half);
 #else
-  gold = (int)((long)rand() * half / 0x8000L);
+  gold = (int)((long)rand() * half / 32768L);
 #endif
   gold += curplr->foe_strength / 2L;
 
@@ -3387,7 +3387,7 @@ void monster_hits_back(void) {
 #ifdef GCWINNT
     which = random(4) + 1;
 #else
-    which = (int)(rand() * 4L / 0x8000L) + 1;
+    which = (int)(rand() * 4L / 32768L) + 1;
 #endif
     if (which == 1) {
       strcpy(curplr->foe_attack, "Huge Claw");
@@ -3557,7 +3557,7 @@ int fight_round_key_command(void) /* fight round: key of a fighter        */
   /* the opponent left the realm meanwhile: the duel goes on against the
      saved record of the opponent (state 0xC5) */
   if (curplr->state == 0xC4 && !find_player_by_account(curplr->acct_b)) {
-    curplr->state = 0xC5;
+    curplr->state = 197;
     read_player_record();
   }
   /* no finishing move has been shown yet in this round */
@@ -3609,7 +3609,7 @@ int fight_round_key_command(void) /* fight round: key of a fighter        */
     /* running from an online duel loses it: the room hears the plea,
        the opponent wins (JABWIN) and the runner is sent back to the
        jabber room (JABLOSE) */
-    if (curplr->state == 0xC4) {
+    if (curplr->state == 196) {
       sprintf(text, "`0\"Spare me!\", %s `2screams in terror.", curplr->name,
               curplr->foe_name);
       send_action_to_others(text);
@@ -3627,8 +3627,8 @@ int fight_round_key_command(void) /* fight round: key of a fighter        */
       prfmsg(JABWIN, colour_to_ansi_buf1(curplr->name));
       outprf(curplr->foe_chan);
       clrprf();
-      othplr->prompt_msg = 0x7D;
-      othplr->state = 0xD3;
+      othplr->prompt_msg = 125;
+      othplr->state = 211;
       othplr->foe_chan = -1;
       othplr->acct_b = -1;
       strcpy(othplr->menu_keys, " ");
@@ -3638,14 +3638,14 @@ int fight_round_key_command(void) /* fight round: key of a fighter        */
       curplr->draw_screen = 0;
       curplr = ptrblok(plrblock, usrnum);
       chan_a = chan_base_a + usrnum;
-      usrptr->substt = 0x75;
+      usrptr->substt = 117;
       set_menu_keys_for_state();
       curplr->input_mode = 2;
       pascal_to_c_string(text, chan_a->weapon_len, chan_a->weapon);
       prfmsg(JABLOSE, text, colour_to_ansi_buf1(curplr->foe_name));
       show_jabber_room_members();
       curplr->foe_chan = -1;
-      curplr->state = 0xC3;
+      curplr->state = 195;
       curplr->acct_b = -1;
       return (1);
     }
@@ -3667,7 +3667,7 @@ int fight_round_key_command(void) /* fight round: key of a fighter        */
 #ifdef GCWINNT
       if (random(9) == 0) {
 #else
-      if ((int)(rand() * 9L / 0x8000L) == 0) {
+      if ((int)(rand() * 9L / 32768L) == 0) {
 #endif
         prf(colour_to_ansi_buf1("\n\n  `0%s `2sees you!\n\n"),
             colour_to_ansi_buf2(curplr->foe_name));
@@ -3715,7 +3715,7 @@ int fight_round_key_command(void) /* fight round: key of a fighter        */
         }
         append_text_to_file(text, path);
         /* the player goes back to the menu state 0x11A */
-        usrptr->substt = 0x11A;
+        usrptr->substt = 282;
         set_menu_keys_for_state();
         if (buf9c12[0] != '2') {
           prf(
@@ -3751,7 +3751,7 @@ int fight_round_key_command(void) /* fight round: key of a fighter        */
         }
         append_text_to_file(text, path);
         /* the player goes to the screen of state 0x3B */
-        usrptr->substt = 0x3B;
+        usrptr->substt = 59;
         set_menu_keys_for_state();
         if (buf9c12[0] != '2') {
           prf(colour_to_ansi_buf1(
@@ -3767,7 +3767,7 @@ int fight_round_key_command(void) /* fight round: key of a fighter        */
       /* Disappear against an ordinary fight: pause, then back to
          the menu */
       else if (buf9c12[0] == '2') {
-        usrptr->substt = 0xD2;
+        usrptr->substt = 210;
         curplr->draw_screen = 1;
         prfmsg(PAUSE);
         return (1);
@@ -3782,14 +3782,14 @@ int fight_round_key_command(void) /* fight round: key of a fighter        */
             "You run towards\n"));
         prf(colour_to_ansi_buf1("  the forest, screaming all the way!\n"));
         curplr->pause_due = 1;
-        usrptr->substt = 0xD2;
+        usrptr->substt = 210;
         set_menu_keys_for_state();
         curplr->draw_screen = 0;
         return (1);
       }
       /* a plain escape from a monster */
       else {
-        usrptr->substt = 0xD2;
+        usrptr->substt = 210;
         curplr->draw_screen = 1;
         return (town_square_extra_commands());
       }
@@ -3820,7 +3820,7 @@ int fight_round_key_command(void) /* fight round: key of a fighter        */
 #ifdef GCWINNT
     strike = random(half);
 #else
-    strike = (int)((long)rand() * half / 0x8000L);
+    strike = (int)((long)rand() * half / 32768L);
 #endif
     strike = chan_a->strength / 2 + strike;
     strike = strike * 3L;
@@ -3833,7 +3833,7 @@ int fight_round_key_command(void) /* fight round: key of a fighter        */
     /* a finishing move has been shown in this round */
     finish_shown = 1;
     /* an online opponent sees the move too; then the strike lands */
-    if (curplr->state != 0xC4) {
+    if (curplr->state != 196) {
 #ifdef GCWINNT
       goto strike_lands; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (strike_lands). */
 #else
@@ -3895,7 +3895,7 @@ int fight_round_key_command(void) /* fight round: key of a fighter        */
 #ifdef GCWINNT
     strike = random(half);
 #else
-    strike = (int)((long)rand() * half / 0x8000L);
+    strike = (int)((long)rand() * half / 32768L);
 #endif
     strike = chan_a->strength / 2 + strike;
     strike = strike * 3L;
@@ -3905,7 +3905,7 @@ int fight_round_key_command(void) /* fight round: key of a fighter        */
     pascal_to_c_string(path, chan_a->weapon_len, chan_a->weapon);
     show_gory_finishing_blow(text, path);
     finish_shown = 1;
-    if (curplr->state != 0xC4) {
+    if (curplr->state != 196) {
 #ifdef GCWINNT
       goto strike_lands; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (strike_lands). */
 #else
@@ -3943,12 +3943,12 @@ int fight_round_key_command(void) /* fight round: key of a fighter        */
 #ifdef GCWINNT
     strike = random(half);
 #else
-    strike = (int)((long)rand() * half / 0x8000L);
+    strike = (int)((long)rand() * half / 32768L);
 #endif
     strike = chan_a->strength / 2 + strike;
     strike = strike * 2L + strike * 2L / 4L;
     chan_a->mystic_uses -= 8;
-    if (curplr->state != 0xC4) {
+    if (curplr->state != 196) {
 #ifdef GCWINNT
       goto strike_lands; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (strike_lands). */
 #else
@@ -3987,12 +3987,12 @@ int fight_round_key_command(void) /* fight round: key of a fighter        */
 #ifdef GCWINNT
     strike = random(half);
 #else
-    strike = (int)((long)rand() * half / 0x8000L);
+    strike = (int)((long)rand() * half / 32768L);
 #endif
     strike = chan_a->strength / 2 + strike;
     strike = strike * 4L + strike * 2L / 4L;
     chan_a->mystic_uses -= 16;
-    if (curplr->state != 0xC4) {
+    if (curplr->state != 196) {
 #ifdef GCWINNT
       goto strike_lands; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (strike_lands). */
 #else
@@ -4034,7 +4034,7 @@ int fight_round_key_command(void) /* fight round: key of a fighter        */
       othplr->challenger = 1;
     }
     /* against a monster the monster strikes back at once */
-    if (curplr->state != 0xC4) {
+    if (curplr->state != 196) {
 #ifdef GCWINNT
       goto monsters_turn; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (monsters_turn). */
 #else
@@ -4076,7 +4076,7 @@ int fight_round_key_command(void) /* fight round: key of a fighter        */
       curplr->challenger = 0;
       othplr->challenger = 1;
     }
-    if (curplr->state != 0xC4) {
+    if (curplr->state != 196) {
 #ifdef GCWINNT
       goto monsters_turn; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (monsters_turn). */
 #else
@@ -4114,12 +4114,12 @@ int fight_round_key_command(void) /* fight round: key of a fighter        */
 #ifdef GCWINNT
     strike = random(half);
 #else
-    strike = (int)((long)rand() * half / 0x8000L);
+    strike = (int)((long)rand() * half / 32768L);
 #endif
     strike = chan_a->strength / 2 + strike;
     strike = strike * 2L - strike * 2L / 4L;
     chan_a->mystic_uses -= 1;
-    if (curplr->state != 0xC4) {
+    if (curplr->state != 196) {
 #ifdef GCWINNT
       goto strike_lands; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (strike_lands). */
 #else
@@ -4178,7 +4178,7 @@ int fight_round_key_command(void) /* fight round: key of a fighter        */
 #ifdef GCWINNT
     strike = random(half);
 #else
-    strike = (int)((long)rand() * half / 0x8000L);
+    strike = (int)((long)rand() * half / 32768L);
 #endif
     strike = chan_a->strength / 2 + strike;
     /* a one in ten chance of a power move: the strike is tripled */
@@ -4191,7 +4191,7 @@ int fight_round_key_command(void) /* fight round: key of a fighter        */
       flush_output(usrnum);
       /* in an online duel the opponent is told about the power
          move */
-      if (curplr->state == 0xC4) {
+      if (curplr->state == 196) {
         sprintf(text, "`0%s `2gets a`% ** POWER MOVE **`2", curplr->name);
         send_action_to_others(text);
         clrprf();
@@ -4234,9 +4234,9 @@ int fight_round_key_command(void) /* fight round: key of a fighter        */
     flush_output(usrnum);
     /* online duel: the opponent loses the hit points and is shown the
        fight */
-    if (curplr->state == 0xC4) {
+    if (curplr->state == 196) {
       /* state 0xEE: the opponent's own fight screen */
-      othplr->prompt_msg = 0xEE;
+      othplr->prompt_msg = 238;
       chan_b->hit_points = chan_b->hit_points - damage;
       curplr->foe_hp = curplr->foe_hp - strike;
       /* the attacker's name and attack text, his or her pronoun
@@ -4284,7 +4284,7 @@ int fight_round_key_command(void) /* fight round: key of a fighter        */
       clrprf();
       /* it is the opponent's turn now (state 0xE6 for this
          fighter) */
-      usrptr->substt = 0xE6;
+      usrptr->substt = 230;
       set_menu_keys_for_state();
       strcpy(othplr->menu_keys, "AMDTMSRYP");
       /* the opponent's screen is redrawn unless the fight is over */
@@ -4302,7 +4302,7 @@ int fight_round_key_command(void) /* fight round: key of a fighter        */
 #ifdef GCWINNT
           random(25) + 1 == 1) {
 #else
-          (int)(rand() * 25L / 0x8000L) + 1 == 1) {
+          (int)(rand() * 25L / 32768L) + 1 == 1) {
 #endif
         prf(
             colour_to_ansi_buf1("  `2Pleased by your attack, you are surprised "
@@ -4326,7 +4326,7 @@ int fight_round_key_command(void) /* fight round: key of a fighter        */
 #ifdef GCWINNT
           random(200) + 1 <= chan_a->children) {
 #else
-          (int)(rand() * 200L / 0x8000L) + 1 <= chan_a->children) {
+          (int)(rand() * 200L / 32768L) + 1 <= chan_a->children) {
 #endif
         if (chan_a->sex == 0) {
           strcpy(kin, "Father");
@@ -4340,7 +4340,7 @@ int fight_round_key_command(void) /* fight round: key of a fighter        */
 #ifdef GCWINNT
         if (random(2) + 1 == 1) {
 #else
-        if ((int)(rand() * 2L / 0x8000L) + 1 == 1) {
+        if ((int)(rand() * 2L / 32768L) + 1 == 1) {
 #endif
           strcpy(kin, "son");
           strcpy(pron, "he");
@@ -4393,7 +4393,7 @@ Original address: 2:659E.
 void prompt_for_player_name(void) /* ask for a player name                */
 {
   prfmsg(GNAME);
-  curplr->prompt_msg = 0x49;
+  curplr->prompt_msg = 73;
   curplr->name_search = 5;
   curplr->input_mode = 2;
   curplr->acct_b = -1;
@@ -4446,7 +4446,7 @@ STATIC int town_square_extra_commands(void) /* Town Square key commands */
   curplr->state = 0;
   /* back from a second screen: return to the forest state */
   if (curplr->draw_screen == 1) {
-    usrptr->substt = 0xD2;
+    usrptr->substt = 210;
     if (curplr->skip_forest == 0) {
       prfmsg(FOREST);
     } else {
@@ -4460,7 +4460,7 @@ STATIC int town_square_extra_commands(void) /* Town Square key commands */
   }
   /* Q or R: open the screen unless the channel flag forbids it */
   if ((buf9c12[0] == 'Q') | (buf9c12[0] == 'R')) {
-    usrptr->substt = 0x11A;
+    usrptr->substt = 282;
     if (chan_a->expert_mode != 0) {
       prf("\n");
       set_menu_keys_for_state();
@@ -4472,7 +4472,7 @@ STATIC int town_square_extra_commands(void) /* Town Square key commands */
   }
   /* H: state 0x3E and the second screen */
   if (buf9c12[0] == 'H') {
-    usrptr->substt = 0x3E;
+    usrptr->substt = 62;
     curplr->state = 1;
     curplr->draw_screen = 1;
     return (healer_menu());
@@ -4486,9 +4486,9 @@ STATIC int town_square_extra_commands(void) /* Town Square key commands */
       show_prompt_with_figures(usrnum);
       return (1);
     }
-    usrptr->substt = 0x2E;
+    usrptr->substt = 46;
     set_menu_keys_for_state();
-    usrptr->substt = 0x10B;
+    usrptr->substt = 267;
     prfmsg(EVE12);
     prfmsg(PAUSE);
     curplr->state = 0;
@@ -4506,7 +4506,7 @@ STATIC int town_square_extra_commands(void) /* Town Square key commands */
 #ifdef GCWINNT
       pick = random(10) + 1;
 #else
-      pick = (int)(rand() * 10L / 0x8000L) + 1;
+      pick = (int)(rand() * 10L / 32768L) + 1;
 #endif
       /* hints 1 to 6: words to type in the jabber room */
       if (pick == 1) {
@@ -4613,7 +4613,7 @@ STATIC int town_square_extra_commands(void) /* Town Square key commands */
 #ifdef GCWINNT
       if (random(7) == 1) {
 #else
-      if ((int)(rand() * 7L / 0x8000L) == 1) {
+      if ((int)(rand() * 7L / 32768L) == 1) {
 #endif
         random_forest_event();
         return (1);
@@ -4656,7 +4656,7 @@ STATIC int quit_to_fields_answer(void) /* answer to the quit-to-fields prompt */
   /* N */
   if (buf9c12[0] == 'N') {
     strcpy(curplr->menu_keys, "NY");
-    usrptr->substt = 0x11A;
+    usrptr->substt = 282;
     set_menu_keys_for_state();
     prf("\n");
     prfmsg(COMMAND, colour_to_ansi_buf1(curplr->name));
@@ -4868,7 +4868,7 @@ int message_text_input(void) /* announcement and mail input          */
 #endif
 
 #ifdef GCWINNT
-    usrptr->substt = 0x71;
+    usrptr->substt = 113;
     /* second screen: finish the input session */
     if (curplr->draw_screen == 1) {
       if (curplr->message_kind != 3) {
@@ -4937,7 +4937,7 @@ int message_text_input(void) /* announcement and mail input          */
     }
     /* put the colour code in front of the line, append it to the file */
 #else
-  usrptr->substt = 0x71;
+  usrptr->substt = 113;
   /* second screen: finish the input session */
   if (curplr->draw_screen == 1) {
 #endif
@@ -5097,7 +5097,7 @@ int igm_manager_command(void) {
 #endif
 
   /* the IGM manager substate, then the hot-key menu reader */
-  usrptr->substt = 0xFC;
+  usrptr->substt = 252;
   set_menu_keys_for_state();
   if (curplr->draw_screen == 1) {
     /* the screen: heading, then the activated IGMs */
@@ -5446,11 +5446,11 @@ int main_menu_command(void) {
 #endif
 
   /* the player is on the main menu (Town Square message) */
-  usrptr->substt = 0x11A;
+  usrptr->substt = 282;
   /* state 0x65: answer to the pending yes/no question */
-  if (curplr->state == 0x65) {
+  if (curplr->state == 101) {
     if (curplr->draw_screen != 0) {
-      curplr->prompt_msg = 0x4B;
+      curplr->prompt_msg = 75;
       strcpy(curplr->menu_keys, "NY");
       show_prompt_with_figures(usrnum);
       curplr->draw_screen = 0;
@@ -5464,13 +5464,13 @@ int main_menu_command(void) {
     }
     /* any other key: flush the output and go on to the message state */
     flush_output(usrnum);
-    curplr->state = 0x68;
+    curplr->state = 104;
   }
   /* waiting on a message to another player (state 0x14) */
   if ((curplr->name_search == 5) && (curplr->state == 0x14)) {
     if ((lordlist[curplr->acct_b].sex == chan_a->sex) |
         (chan_a->mail_sent == 5)) {
-      curplr->state = 0x68;
+      curplr->state = 104;
       /* the message state follows at once */
 #ifdef GCWINNT
       goto start_player_message; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (start_player_message). */
@@ -5481,22 +5481,22 @@ int main_menu_command(void) {
     /* refused: back to state 0x65 with the "NY" answer set */
     else {
       curplr->name_search = 0;
-      curplr->prompt_msg = 0x4B;
+      curplr->prompt_msg = 75;
       show_prompt_with_figures(usrnum);
-      curplr->state = 0x65;
+      curplr->state = 101;
       strcpy(curplr->menu_keys, "NY");
       return (1);
     }
   }
   /* state 0x68, also reached from state 0x14: start a message */
-  if (curplr->state == 0x68) {
+  if (curplr->state == 104) {
 #ifdef GCWINNT
   start_player_message:
 #else
   state68:
 #endif
     curplr->state = 0;
-    curplr->message_substt = 0x11A;
+    curplr->message_substt = 282;
     curplr->name_search = 0;
     /* start a new temporary message file */
 #ifdef GCWINNT
@@ -5543,9 +5543,9 @@ int main_menu_command(void) {
   }
   /* Q or X: ask whether to quit */
   if ((buf9c12[0] == 'Q') | (buf9c12[0] == 'X')) {
-    usrptr->substt = 0x31;
+    usrptr->substt = 49;
     prfmsg(QUIT);
-    curplr->prompt_msg = 0x31;
+    curplr->prompt_msg = 49;
     strcpy(curplr->menu_keys, "YN");
     return (1);
   }
@@ -5622,8 +5622,8 @@ int main_menu_command(void) {
   }
   /* L: copy the text field (+0x192 to +0x1B0) and hand over */
   if (buf9c12[0] == 'L') {
-    usrptr->substt = 0x15;
-    curplr->pause_substt = 0x11A;
+    usrptr->substt = 21;
+    curplr->pause_substt = 282;
     strcpy(curplr->saved_keys, curplr->menu_keys);
     show_warrior_list();
     return (1);
@@ -5673,7 +5673,7 @@ int main_menu_command(void) {
   }
   /* M: hand over to the M screen routine */
   if (buf9c12[0] == 'M') {
-    curplr->message_substt = 0x11A;
+    curplr->message_substt = 282;
     curplr->draw_screen = 1;
     ask_make_announcement();
     return (1);
@@ -5695,7 +5695,7 @@ int main_menu_command(void) {
     curplr->draw_screen = 1;
     curplr->state = 0;
     if (chan_a->expert_mode != 0) {
-      usrptr->substt = 0x62;
+      usrptr->substt = 98;
       curplr->draw_screen = 0;
       set_menu_keys_for_state();
       prf("\n");
@@ -5707,7 +5707,7 @@ int main_menu_command(void) {
   /* K: weapon shop unless the flag at +0xE9 is set */
   if (buf9c12[0] == 'K') {
     if (chan_a->expert_mode != 0) {
-      usrptr->substt = 0x69;
+      usrptr->substt = 105;
       curplr->draw_screen = 0;
       set_menu_keys_for_state();
       prf("\n");
@@ -5721,20 +5721,20 @@ int main_menu_command(void) {
   /* F: refused while expert mode is on, else the Town Square keys */
   if (buf9c12[0] == 'F') {
     if (chan_a->expert_mode != 0) {
-      usrptr->substt = 0xD2;
+      usrptr->substt = 210;
       curplr->draw_screen = 0;
       set_menu_keys_for_state();
       prf("\n");
       show_prompt_with_figures(usrnum);
       return (1);
     }
-    usrptr->substt = 0xD2;
+    usrptr->substt = 210;
     curplr->draw_screen = 1;
     return (town_square_extra_commands());
   }
   /* H: hand over to the H screen routine (substt 0x3E) */
   if (buf9c12[0] == 'H') {
-    usrptr->substt = 0x3E;
+    usrptr->substt = 62;
     curplr->draw_screen = 1;
     return (healer_menu());
   }
@@ -5750,7 +5750,7 @@ int main_menu_command(void) {
   /* I: hand over to the I routine unless the flag at +0xE9 is set */
   if (buf9c12[0] == 'I') {
     if (chan_a->expert_mode != 0) {
-      usrptr->substt = 0xCF;
+      usrptr->substt = 207;
       curplr->draw_screen = 0;
       set_menu_keys_for_state();
       prf("\n");
@@ -6024,7 +6024,7 @@ STATIC int daily_entry_to_realm(void) {
 #ifdef GCWINNT
             if (random(2) + 1 == 1) {
 #else
-            if ((int)(rand() * 2L / 0x8000L) + 1 == 1) {
+            if ((int)(rand() * 2L / 32768L) + 1 == 1) {
 #endif
               strcpy(baby, "boy");
             } else {
@@ -6211,7 +6211,7 @@ STATIC int new_player_name_entry(void) {
     chan_a->userid_len = copy_text_return_len(chan_a->userid, usaptr->userid);
     /* go on to the next screen (state 0x27) */
     curplr->draw_screen = 1;
-    usrptr->substt = 0x27;
+    usrptr->substt = 39;
     return (confirm_new_character());
   }
 }
@@ -6264,7 +6264,7 @@ STATIC int join_game_question(void) {
 #endif
       btumil(usrnum, EVE7A);
       prfmsg(GAMEFULL);
-      usrptr->substt = 0x11B;
+      usrptr->substt = 283;
       prfmsg(PAUSE);
       curplr->draw_screen = 1;
 #ifdef GCWINNT
@@ -6274,7 +6274,7 @@ STATIC int join_game_question(void) {
       /* room left: go on to the name prompt */
       buf9c12[0] = 0;
       curplr->draw_screen = 1;
-      usrptr->substt = 0x24;
+      usrptr->substt = 36;
       return (new_player_name_entry());
     }
   }
@@ -6337,29 +6337,29 @@ STATIC int resume_saved_state(void) {
   if ((usrptr->substt == 0xD2) && (curplr->state == 1)) {
     set_menu_keys_for_state();
     prfmsg(CLEAR);
-    curplr->prompt_msg = 0xD5;
+    curplr->prompt_msg = 213;
     show_prompt_with_figures(usrnum);
     curplr->draw_screen = 0;
 #ifdef GCWINNT
     return 1;
 #endif
   } else {
-    if (usrptr->substt == 0xD2) {
+    if (usrptr->substt == 210) {
       prfmsg(CLEAR);
     }
     /* state 0xEE shows the status screens */
-    if (usrptr->substt == 0xEE) {
+    if (usrptr->substt == 238) {
       show_own_fight_status();
 #ifdef GCWINNT
       return 1;
 #endif
-    } else if (curplr->state != 0xC8) {
+    } else if (curplr->state != 200) {
       show_prompt_with_figures(usrnum);
     }
     /* flag 0xC8: back to the menu (state 0x11B) or to 2:ED58 */
     else {
       curplr->state = 0;
-      if (usrptr->substt == 0x11B) {
+      if (usrptr->substt == 283) {
         return (intro_menu_command());
       }
       return (dispatch_screen_by_state());
@@ -6423,7 +6423,7 @@ STATIC char find_player_by_userid(void) {
 #ifdef GCWINNT
     size = sizeof(struct chan);
 #else
-    size = 0xEC;
+    size = 236;
 #endif
     for (i = 0; i <= last_acct; i++) {
       fread(chan_a, size, 1, fp);
@@ -6496,7 +6496,7 @@ void send_jabber_message(            /* one chat line to all listeners       */
     othplr = ptrblok(plrblock, othusn);
     /* a listener has a real name and is in the listening state */
     if (strlen(strip_color_codes(othplr->name)) > 2) {
-      if (othplr->state == 0xC3) {
+      if (othplr->state == 195) {
         /* who was spoken to */
         if (to_index == -1) {
           strcpy(to_text, "");
@@ -6584,7 +6584,7 @@ void send_action_to_others(/* action line to the other listeners   */
       /* the player record of that user */
       p = ptrblok(plrblock, othusn);
       if (strlen(strip_color_codes(p->name)) > 2) {
-        if (p->state == 0xC3) {
+        if (p->state == 195) {
           if (p->acct != curplr->acct) {
             prfmsg(BATMES, text);
             outprf(othusn);
@@ -6651,14 +6651,14 @@ void send_action_to_everyone(/* action line to all in the room      */
       /* the player record of that user */
       p = ptrblok(plrblock, othusn);
       if (strlen(strip_color_codes(p->name)) > 2) {
-        if (p->state == 0xC3) {
+        if (p->state == 195) {
           prfmsg(BATMES, text);
           outprf(othusn);
           clrprf();
         }
       }
       /* a fighter gets the fighting format */
-      if (p->state == 0xC4) {
+      if (p->state == 196) {
         prfmsg(BATMESF, text);
         outprf(othusn);
         injoth();
@@ -6726,7 +6726,7 @@ void show_jabber_room_members(void) {
         othplr->acct != curplr->acct) {
       strcpy(names, colour_to_ansi_buf1(othplr->name));
       /* notes for a fighter and for a dead player */
-      if (othplr->state == 0xC4) {
+      if (othplr->state == 196) {
         strcat(names, colour_to_ansi_buf1("`2 (`bin battle`2)"));
       }
       if ((unsigned char)lordlist[othplr->acct].dead > 0) {
@@ -6830,7 +6830,7 @@ int start_jabber_challenge(void) {
   outprf(curplr->foe_chan);
   prfmsg(FIGHT, colour_to_ansi_buf1(curplr->foe_name));
   flush_output(usrnum);
-  usrptr->substt = 0xEE;
+  usrptr->substt = 238;
   set_menu_keys_for_state();
   curplr->draw_screen = 1;
   flush_output(usrnum);
@@ -6848,7 +6848,7 @@ int start_jabber_challenge(void) {
       /* the opponent surprises the challenger */
       prf(colour_to_ansi_buf1("  `0%s `2surprises you!\r\r"),
           colour_to_ansi_buf2(curplr->foe_name));
-      usrptr->substt = 0xE6;
+      usrptr->substt = 230;
       set_menu_keys_for_state();
       show_prompt_with_figures(usrnum);
       outprf(usrnum);
@@ -6859,11 +6859,11 @@ int start_jabber_challenge(void) {
       clrprf();
       /* the opponent answers with the stored keys */
       strcpy(othplr->menu_keys, "AMDTRYSP");
-      othplr->prompt_msg = 0xEE;
+      othplr->prompt_msg = 238;
       othplr->challenger = 1;
       curplr->challenger = 0;
       curplr->draw_screen = 0;
-      curplr->prompt_msg = 0xE6;
+      curplr->prompt_msg = 230;
       return (1);
 
     } while (0);
@@ -6871,11 +6871,11 @@ int start_jabber_challenge(void) {
 #else
   if (lordlist[curplr->foe_chan].level > chan_a->level ||
       lordlist[curplr->foe_chan].level >= chan_a->level &&
-          (int)(rand() * 2L / 0x8000L) == 1) {
+          (int)(rand() * 2L / 32768L) == 1) {
     /* the opponent surprises the challenger */
     prf(colour_to_ansi_buf1("  `0%s `2surprises you!\r\r"),
         colour_to_ansi_buf2(curplr->foe_name));
-    usrptr->substt = 0xE6;
+    usrptr->substt = 230;
     set_menu_keys_for_state();
     show_prompt_with_figures(usrnum);
     outprf(usrnum);
@@ -6886,11 +6886,11 @@ int start_jabber_challenge(void) {
     clrprf();
     /* the opponent answers with the stored keys */
     strcpy(othplr->menu_keys, "AMDTRYSP");
-    othplr->prompt_msg = 0xEE;
+    othplr->prompt_msg = 238;
     othplr->challenger = 1;
     curplr->challenger = 0;
     curplr->draw_screen = 0;
-    curplr->prompt_msg = 0xE6;
+    curplr->prompt_msg = 230;
     return (1);
 #endif
   }
@@ -6911,7 +6911,7 @@ int start_jabber_challenge(void) {
   prfmsg(NOTYET, hp_a, name_text, hp_b);
   outprf(curplr->foe_chan);
   /* the challenged player's screen and keys are switched to the fight */
-  othplr->prompt_msg = 0xE6;
+  othplr->prompt_msg = 230;
   clrprf();
   othplr->challenger = 0;
   strcpy(othplr->menu_keys, "AYPV");
@@ -6961,7 +6961,7 @@ STATIC int jabber_attack_answer(void) {
   char unused[12];
 #endif
   /* back to the answer screen, then look at the key pressed */
-  usrptr->substt = 0xE5;
+  usrptr->substt = 229;
   set_menu_keys_for_state();
   if (curplr->draw_screen == 1) {
     show_prompt_with_figures(usrnum);
@@ -7002,7 +7002,7 @@ STATIC int jabber_attack_answer(void) {
       curplr->foe_defense = chan_b->defense;
       /* the fight screen, and one turn is spent */
       prfmsg(FIGHT, colour_to_ansi_buf1(curplr->foe_name));
-      usrptr->substt = 0xEE;
+      usrptr->substt = 238;
       curplr->draw_screen = 1;
       flush_output(usrnum);
       chan_a->player_fights--;
@@ -7012,7 +7012,7 @@ STATIC int jabber_attack_answer(void) {
 #ifdef GCWINNT
            random(2) == 1)) {
 #else
-           (int)(rand() * 2L / 0x8000L) == 1)) {
+           (int)(rand() * 2L / 32768L) == 1)) {
 #endif
         prf(colour_to_ansi_buf1("  `0%s `2surprises you!\r\r"),
             colour_to_ansi_buf2(curplr->foe_name));
@@ -7042,7 +7042,7 @@ STATIC int jabber_attack_answer(void) {
                             "harm.\n"));
     /* every way out of the question ends in the same three calls */
   answer_done:
-    usrptr->substt = 0x3B;
+    usrptr->substt = 59;
     set_menu_keys_for_state();
     show_prompt_with_figures(usrnum);
 #ifdef GCWINNT
@@ -7133,7 +7133,7 @@ STATIC int slaughter_menu_command(void) /* slaughter menu key commands */
   }
 #endif
 
-  usrptr->substt = 0x3B;
+  usrptr->substt = 59;
   set_menu_keys_for_state();
   /* a sub-screen has finished: show the menu again */
   if (curplr->draw_screen == 1) {
@@ -7246,8 +7246,8 @@ STATIC int slaughter_menu_command(void) /* slaughter menu key commands */
     }
     /* L: list the warriors in the field */
     if (buf9c12[0] == 'L') {
-      usrptr->substt = 0x16;
-      curplr->pause_substt = 0x3B;
+      usrptr->substt = 22;
+      curplr->pause_substt = 59;
       strcpy(curplr->saved_keys, curplr->menu_keys);
       show_field_people_list();
       return (1);
@@ -7261,7 +7261,7 @@ STATIC int slaughter_menu_command(void) /* slaughter menu key commands */
     /* S: ask whom to slaughter */
     else if (buf9c12[0] == 'S') {
       prf(colour_to_ansi_buf1("\n\n`%  Who would you like to attack?\n"));
-      curplr->state = 0x14;
+      curplr->state = 20;
       prompt_for_player_name();
       return (1);
     }
@@ -7304,7 +7304,7 @@ STATIC int slaughter_menu_command(void) /* slaughter menu key commands */
         sprintf(text, " `0 %s `2scribed the following.\n\n", curplr->name);
         append_text_to_file(text, tmppath);
         strcpy(curplr->work_file, tmppath);
-        curplr->message_substt = 0x3B;
+        curplr->message_substt = 59;
         curplr->message_kind = 3;
         curplr->draw_screen = 1;
         prfmsg(DIRTW);
@@ -7386,7 +7386,7 @@ STATIC int other_places_command(void) /* other places menu and IGM launcher   */
     /* the menu is drawn: number and print every IGM in the list */
     if (curplr->draw_screen == 1) {
       curplr->igm_count = 0;
-      usrptr->substt = 0xFD;
+      usrptr->substt = 253;
       set_menu_keys_for_state();
       prfmsg(IGMTOP);
       sprintf(path, "RTSLORD%s\\IGMLIST.TXT", LORD_INSTANCE);
@@ -7421,7 +7421,7 @@ STATIC int other_places_command(void) /* other places menu and IGM launcher   */
   /* the menu is drawn: number and print every IGM in the list */
   if (curplr->draw_screen == 1) {
     curplr->igm_count = 0;
-    usrptr->substt = 0xFD;
+    usrptr->substt = 253;
     set_menu_keys_for_state();
     prfmsg(IGMTOP);
     sprintf(path, "RTSLORD%s\\IGMLIST.TXT", GAME_NO);
@@ -7478,11 +7478,11 @@ STATIC int other_places_command(void) /* other places menu and IGM launcher   */
                      IGM's module (2:B07F) */
                     usrptr->substt = 0;
                     usrptr->state = (int)pick;
-                    btupbc(usrnum, 0x14);
+                    btupbc(usrnum, 20);
                     btuche(usrnum, 0);
                     btuchi(usrnum, 0L);
                     btuclc(usrnum);
-                    btutru(usrnum, 0xF);
+                    btutru(usrnum, 15);
                     echon();
                     curplr->input_mode = 2;
                     /* leave the hand-over file
@@ -7596,11 +7596,11 @@ STATIC int other_places_command(void) /* other places menu and IGM launcher   */
                      IGM's module (2:B07F) */
                   usrptr->substt = 0;
                   usrptr->state = (int)pick;
-                  btupbc(usrnum, 0x14);
+                  btupbc(usrnum, 20);
                   btuche(usrnum, 0);
                   btuchi(usrnum, 0L);
                   btuclc(usrnum);
-                  btutru(usrnum, 0xF);
+                  btutru(usrnum, 15);
                   echon();
                   curplr->input_mode = 2;
                   /* leave the hand-over file
@@ -7861,7 +7861,7 @@ int intro_menu_command(void) /* title screen key commands            */
 
   /* the screen is drawn: registration status, then the title text */
   if (curplr->draw_screen == 1) {
-    usrptr->substt = 0x11B;
+    usrptr->substt = 283;
 #ifdef GCWINNT
     /* the second game does not show the 4-node license.  Compiler note:
        BCC32 -Od keeps the body and jumps over it, as the original does. */
@@ -7937,7 +7937,7 @@ int intro_menu_command(void) /* title screen key commands            */
         return (1);
       } else {
         /* underworld screen: the place is "hell " */
-        usrptr->substt = 0x75;
+        usrptr->substt = 117;
         set_menu_keys_for_state();
         curplr->draw_screen = 1;
         prfmsg(DEAD);
@@ -7963,7 +7963,7 @@ int intro_menu_command(void) /* title screen key commands            */
         (unsigned)lordcfg.game_days > lordcfg.tourney_days) {
 #endif
       find_king_or_queen(text);
-      strcpy(text, pad_colored_text(text, 0x16));
+      strcpy(text, pad_colored_text(text, 22));
       prfmsg(RTSTOR3, colour_to_ansi_buf2(text),
              colour_to_ansi_buf1(lordcfg.tourney_prize));
       curplr->pause_due = 1;
@@ -8016,7 +8016,7 @@ int intro_menu_command(void) /* title screen key commands            */
       return (1);
     } else {
       /* a new player: ask whether to join */
-      usrptr->substt = 0x1F;
+      usrptr->substt = 31;
       curplr->draw_screen = 1;
       return (join_game_question());
     }
@@ -8071,8 +8071,8 @@ int intro_menu_command(void) /* title screen key commands            */
   /* L: hand over to the list screen; it returns to this menu */
   if (buf9c12[0] == 'L') {
     buf9c12[0] = 0;
-    usrptr->substt = 0x15;
-    curplr->pause_substt = 0x11B;
+    usrptr->substt = 21;
+    curplr->pause_substt = 283;
     strcpy(curplr->saved_keys, curplr->menu_keys);
     show_warrior_list();
   }
@@ -8117,7 +8117,7 @@ int game_hangup_routine(void) /* line dropped: the player leaves      */
   outprf(usrnum);
   /* reset the channel's input mode */
   btuchi(usrnum, 0L);
-  btutru(usrnum, 0xF);
+  btutru(usrnum, 15);
   echon();
   return (0);
 }
@@ -8166,7 +8166,7 @@ void bellow_to_everyone(void) /* shout the typed line to everyone     */
     clean_player_text(input);
   }
   /* tell the sender that the shout has gone out */
-  if (curplr->state == 0xC3) {
+  if (curplr->state == 195) {
     prfmsg(LORDISEN);
   } else {
     prfmsg(LORDMSEN);
@@ -8196,7 +8196,7 @@ void bellow_to_everyone(void) /* shout the typed line to everyone     */
       /* tell every other player whose name is longer than two
          letters */
       if (strlen(strip_color_codes(othplr->name)) > 2 && othplr->acct != acct) {
-        if (othplr->state == 0xC3) {
+        if (othplr->state == 195) {
           prfmsg(LORDIMES, text, colour_to_ansi_buf1(input));
         } else {
           prfmsg(LORDGMES, text, colour_to_ansi_buf1(input));
@@ -8262,7 +8262,7 @@ STATIC void announce_to_other_players(/* text to all the other players        */
 #ifdef GCWINNT
       if (strlen(strip_color_codes(p->name)) > 2) {
         if (p->acct != curplr->acct) {
-          if (p->state != 0xC3) {
+          if (p->state != 195) {
             prf("\n\n  ");
           }
           prf(colour_to_ansi_buf1(text));
@@ -8271,7 +8271,7 @@ STATIC void announce_to_other_players(/* text to all the other players        */
           clrprf();
 #else
       if (strlen(strip_color_codes(p->name)) > 2 && p->acct != curplr->acct) {
-        if (p->state != 0xC3) {
+        if (p->state != 195) {
           prf("\n\n  ");
 #endif
         }
@@ -8357,7 +8357,7 @@ STATIC void find_next_matching_name(
   show_prompt_with_figures(usrnum);
   flush_output(usrnum);
   curplr->name_search = 0;
-  curplr->state = 0x14;
+  curplr->state = 20;
   curplr->search_acct = -1;
   curplr->acct_b = -1;
   curplr->mail_acct = -1;
@@ -8542,12 +8542,12 @@ int game_input_routine(void) /* input routine (sttrou)               */
     btuclc(usrnum);
     btucls(usrnum);
 #ifndef GCWINNT
-    btutru(usrnum, 0x20);
+    btutru(usrnum, 32);
 #endif
     /* the title screen is the first prompt, nothing is pending */
-    curplr->prompt_msg = 0x11F;
+    curplr->prompt_msg = 287;
     strcpy(curplr->typed_text, "");
-    usrptr->substt = 0x11B;
+    usrptr->substt = 283;
     curplr->last_key = 0xFF;
     curplr->input_mode = 1;
     curplr->draw_screen = 1;
@@ -8595,7 +8595,7 @@ int game_input_routine(void) /* input routine (sttrou)               */
 #ifdef GCWINNT
     n = random(7);
 #else
-    n = (int)(rand() * 7L / 0x8000L);
+    n = (int)(rand() * 7L / 32768L);
 #endif
     prfmsg(RESET);
     prfmsg(CLEAR);
@@ -8642,11 +8642,11 @@ int game_input_routine(void) /* input routine (sttrou)               */
 #endif
     prfmsg(PAUSE);
     flush_output(usrnum);
-    usrptr->substt = 0x11B;
+    usrptr->substt = 283;
     curplr->draw_screen = 1;
     curplr->input_mode = 1;
     strcpy(curplr->menu_keys, " EQXJLISU");
-    curplr->prompt_msg = 0x11F;
+    curplr->prompt_msg = 287;
     curplr->state = 200;
     curplr->pause_due = 0;
     curplr->at_pause = 0;
@@ -8768,7 +8768,7 @@ int game_input_routine(void) /* input routine (sttrou)               */
           if (buf9c12[0] == 'Y') {
             prf("%c\n", buf9c12[0]);
             flush_output(usrnum);
-            curplr->prompt_msg = 0x73;
+            curplr->prompt_msg = 115;
             show_prompt_with_figures(usrnum);
             curplr->mail_step = 2;
             return (1);
@@ -8821,7 +8821,7 @@ int game_input_routine(void) /* input routine (sttrou)               */
           curplr->mail_step = 3;
           /* the text entry starts: line mode, message prompts */
           prfmsg(MESSTART);
-          btumil(usrnum, 0x4B);
+          btumil(usrnum, 75);
           /* copy the quoted message, each line marked with '>' */
           if (file_exists(path)) {
             fp = fopen(path, "r");
@@ -8844,9 +8844,9 @@ int game_input_routine(void) /* input routine (sttrou)               */
           }
           /* line mode, with the text entry prompt */
           curplr->input_mode = 2;
-          curplr->prompt_msg = 0x71;
+          curplr->prompt_msg = 113;
 #else
-          curplr->prompt_msg = 0x73;
+          curplr->prompt_msg = 115;
 #endif
           show_prompt_with_figures(usrnum);
 #ifndef GCWINNT
@@ -8917,10 +8917,10 @@ int game_input_routine(void) /* input routine (sttrou)               */
           if (curplr->state > 1000) {
             prf("\n");
           }
-          if (curplr->prompt_msg == 0xEE) {
+          if (curplr->prompt_msg == 238) {
             prf("\n\n");
           }
-          if (curplr->prompt_msg == 0xE6) {
+          if (curplr->prompt_msg == 230) {
             prf("\n\n");
           }
           x = 1;
@@ -8976,7 +8976,7 @@ int game_input_routine(void) /* input routine (sttrou)               */
         curplr->mail_step = 3;
         /* the text entry starts: line mode, message prompts */
         prfmsg(MESSTART);
-        btumil(usrnum, 0x4B);
+        btumil(usrnum, 75);
         /* copy the quoted message, each line marked with '>' */
         if (file_exists(path)) {
           fp = fopen(path, "r");
@@ -8999,7 +8999,7 @@ int game_input_routine(void) /* input routine (sttrou)               */
         }
         /* line mode, with the text entry prompt */
         curplr->input_mode = 2;
-        curplr->prompt_msg = 0x71;
+        curplr->prompt_msg = 113;
         show_prompt_with_figures(usrnum);
         return (1);
       }
@@ -9065,10 +9065,10 @@ int game_input_routine(void) /* input routine (sttrou)               */
         if (curplr->state > 1000) {
           prf("\n");
         }
-        if (curplr->prompt_msg == 0xEE) {
+        if (curplr->prompt_msg == 238) {
           prf("\n\n");
         }
-        if (curplr->prompt_msg == 0xE6) {
+        if (curplr->prompt_msg == 230) {
           prf("\n\n");
         }
         x = 1;
@@ -9117,7 +9117,7 @@ int game_input_routine(void) /* input routine (sttrou)               */
       /* single keys again, echo off, the key filter back on */
       btuchi(usrnum, filter_keystroke);
       btuech(usrnum, 0);
-      curplr->last_key = 0x2A;
+      curplr->last_key = 42;
       flush_output(usrnum);
       /* read the typed line and clean it */
       rstrin();
@@ -9149,7 +9149,7 @@ int game_input_routine(void) /* input routine (sttrou)               */
         /* Y: this is the player: remember the account */
         curplr->acct_b = curplr->search_acct;
         curplr->mail_acct = curplr->search_acct;
-        curplr->state = 0x14;
+        curplr->state = 20;
       }
       if (buf9c12[0] == 'N') {
         /* N: look for the next name that matches */
@@ -9212,24 +9212,24 @@ int game_input_routine(void) /* input routine (sttrou)               */
   if (curplr->reread_record != 0) {
     /* the player record is read again; the menu comes back */
     read_player_record();
-    usrptr->substt = 0xEE;
+    usrptr->substt = 238;
     set_menu_keys_for_state();
     curplr->reread_record = 0;
   }
   /* +0x27B = 0xD3: go on at the screen 0xC3 */
-  if (curplr->state == 0xD3) {
-    usrptr->substt = 0x75;
+  if (curplr->state == 211) {
+    usrptr->substt = 117;
     set_menu_keys_for_state();
-    curplr->state = 0xC3;
+    curplr->state = 195;
     curplr->draw_screen = 1;
   }
   /* +0x27B = 0xC4: the status screen follows (once, then the menu) */
-  if (curplr->state == 0xC4) {
+  if (curplr->state == 196) {
     if (curplr->at_pause != 0) {
       if (curplr->challenger == 0) {
-        curplr->user_substt = 0xE6;
+        curplr->user_substt = 230;
       } else {
-        usrptr->substt = 0xEE;
+        usrptr->substt = 238;
       }
       set_menu_keys_for_state();
       curplr->pause_due = 0;
@@ -9242,16 +9242,16 @@ int game_input_routine(void) /* input routine (sttrou)               */
     /* the fight screen: state 0xE6 for the challenged player, 0xEE for
        the challenger */
     if (curplr->challenger == 0) {
-      usrptr->substt = 0xE6;
-    } else if (usrptr->substt != 0xD4) {
-      usrptr->substt = 0xEE;
+      usrptr->substt = 230;
+    } else if (usrptr->substt != 212) {
+      usrptr->substt = 238;
     }
     set_menu_keys_for_state();
   }
   /* run the screen of the user's substate (0xC6 leaves the game) */
-  if (curplr->state == 0xC6) {
+  if (curplr->state == 198) {
     rc = 0;
-  } else if (curplr->state > 0x3E8) {
+  } else if (curplr->state > 1000) {
     rc = answer_romantic_mail();
   } else {
     rc = dispatch_screen_by_state();
@@ -9272,11 +9272,11 @@ check_result:
     clrprf();
     /* save the player and tell the others */
     player_leaves_realm();
-    btupbc(usrnum, 0x14);
+    btupbc(usrnum, 20);
     btuche(usrnum, 0);
     btuchi(usrnum, 0);
     btuclc(usrnum);
-    btutru(usrnum, 0xF);
+    btutru(usrnum, 15);
     echon();
     return (0);
   }
@@ -9284,7 +9284,7 @@ check_result:
   if (curplr->input_mode == 1) {
     /* single keys: no echo */
     btuech(usrnum, 0);
-    curplr->last_key = 0x2A;
+    curplr->last_key = 42;
   }
   if (curplr->input_mode == 2) {
     echon();
@@ -9325,7 +9325,7 @@ check_result:
 #endif
     }
     curplr->pause_substt = usrptr->substt;
-    usrptr->substt = 0x2E;
+    usrptr->substt = 46;
     strcpy(curplr->saved_keys, curplr->menu_keys);
     curplr->pause_due = 0;
     prf(colour_to_ansi_buf1("`0"));
@@ -9452,8 +9452,8 @@ STATIC void read_record_from_file(/* read record number N of a file       */
     recsz = sizeof(struct chan);
     pos = recsz * (long)recno;
 #else
-    recsz = 0xEC;
-    pos = (long)recno * 0xEC;
+    recsz = 236;
+    pos = (long)recno * 236;
 #endif
     fseek(fp, pos, 0);
     fread(rec_buf, (unsigned)recsz, 1, fp);
@@ -9837,19 +9837,19 @@ void set_menu_keys_for_state(void) {
   char digits[100];
   int i;
 
-  if (usrptr->substt == 0x11B) {
+  if (usrptr->substt == 283) {
     /* screen RTSINTRO: keys "EJQXLIDSUP"; prompt INTROPRM */
     strcpy(curplr->menu_keys, "EJQXLIDSUP");
-    curplr->prompt_msg = 0x11F;
-  } else if (usrptr->substt == 0xEE) {
+    curplr->prompt_msg = 287;
+  } else if (usrptr->substt == 238) {
     /* screen FIGHTPMT: keys "ARMDTSYVP"; prompt FIGHTPMT */
     strcpy(curplr->menu_keys, "ARMDTSYVP");
-    curplr->prompt_msg = 0xEE;
-  } else if (usrptr->substt == 0xE6) {
+    curplr->prompt_msg = 238;
+  } else if (usrptr->substt == 230) {
     /* screen NOTYET: keys "AYVP"; prompt NOTYET */
     strcpy(curplr->menu_keys, "AYVP");
-    curplr->prompt_msg = 0xE6;
-  } else if (usrptr->substt == 0xD2) {
+    curplr->prompt_msg = 230;
+  } else if (usrptr->substt == 210) {
     /* screen FOREST: keys "RSVLHQTBJ" or "RLVHQTBJ"; prompt FORPRMT */
     curplr->input_mode = 1;
     if (chan_a->level > 11) {
@@ -9857,249 +9857,249 @@ void set_menu_keys_for_state(void) {
     } else {
       strcpy(curplr->menu_keys, "RLVHQTBJ");
     }
-    curplr->prompt_msg = 0xD5;
-  } else if (usrptr->substt == 0x3E) {
+    curplr->prompt_msg = 213;
+  } else if (usrptr->substt == 62) {
     /* screen HEALPMT: keys "RCH3"; prompt HEALPMT */
-    curplr->prompt_msg = 0x3E;
+    curplr->prompt_msg = 62;
     strcpy(curplr->menu_keys, "RCH3");
-  } else if (usrptr->substt == 0x11A) {
+  } else if (usrptr->substt == 282) {
     /* screen TOWNSQ: keys " QHMWODXE1ACKGTLYVFPISU"; prompt COMMAND */
     curplr->input_mode = 1;
     strcpy(curplr->menu_keys, " QHMWODXE1ACKGTLYVFPISU");
-    curplr->prompt_msg = 0x2C;
-  } else if (usrptr->substt == 0xCF) {
+    curplr->prompt_msg = 44;
+  } else if (usrptr->substt == 207) {
     /* screen INNM: keys "QRJDGHVFPTC"; prompt INNPRMT */
     curplr->input_mode = 1;
     strcpy(curplr->menu_keys, "QRJDGHVFPTC");
-    curplr->prompt_msg = 0xD1;
-  } else if (usrptr->substt == 0x3B) {
+    curplr->prompt_msg = 209;
+  } else if (usrptr->substt == 59) {
     /* screen SLAUT: keys "RQSLWEV"; prompt SLAUTP */
     curplr->input_mode = 1;
     strcpy(curplr->menu_keys, "RQSLWEV");
-    curplr->prompt_msg = 0x3C;
-  } else if (usrptr->substt == 0x9A) {
+    curplr->prompt_msg = 60;
+  } else if (usrptr->substt == 154) {
     /* screen INNFIGHT: keys "LRQS"; prompt INNFPMT */
     curplr->input_mode = 1;
     strcpy(curplr->menu_keys, "LRQS");
-    curplr->prompt_msg = 0x9B;
-  } else if (usrptr->substt == 0x14) {
+    curplr->prompt_msg = 155;
+  } else if (usrptr->substt == 20) {
     /* screen LOGPRMT: keys "CQTY"; prompt LOGPRMT */
     strcpy(curplr->menu_keys, "CQTY");
-    curplr->prompt_msg = 0x14;
-  } else if (usrptr->substt == 0x75) {
+    curplr->prompt_msg = 20;
+  } else if (usrptr->substt == 117) {
     /* screen JABBER: keys "QJHWEP1LVFP"; prompt JABPRMT */
     curplr->input_mode = 2;
     strcpy(curplr->menu_keys, "QJHWEP1LVFP");
-    curplr->prompt_msg = 0x76;
-  } else if (usrptr->substt == 0x44) {
+    curplr->prompt_msg = 118;
+  } else if (usrptr->substt == 68) {
     /* screen BANK: keys "RQTDW"; prompt BANKPRMT */
     strcpy(curplr->menu_keys, "RQTDW");
-    curplr->prompt_msg = 0x47;
-  } else if (usrptr->substt == 0x8F) {
+    curplr->prompt_msg = 71;
+  } else if (usrptr->substt == 143) {
     /* screen TALK: keys "RQVGBCSD"; prompt TALKPMT */
     strcpy(curplr->menu_keys, "RQVGBCSD");
-    curplr->prompt_msg = 0x90;
-  } else if (usrptr->substt == 0xE8) {
+    curplr->prompt_msg = 144;
+  } else if (usrptr->substt == 232) {
     /* screen PRESSF: keys "YN"; prompt PRESSF */
     strcpy(curplr->menu_keys, "YN");
-    curplr->prompt_msg = 0xE8;
-  } else if (usrptr->substt == 0x70) {
+    curplr->prompt_msg = 232;
+  } else if (usrptr->substt == 112) {
     /* screen MAKEANN: keys "YN"; prompt MAKEANN */
     strcpy(curplr->menu_keys, "YN");
-    curplr->prompt_msg = 0x70;
-  } else if (usrptr->substt == 0xE5) {
+    curplr->prompt_msg = 112;
+  } else if (usrptr->substt == 229) {
     /* screen ATTACK: keys "YN"; prompt ATTACK */
     strcpy(curplr->menu_keys, "YN");
-    curplr->prompt_msg = 0xE5;
-  } else if (usrptr->substt == 0x9C) {
+    curplr->prompt_msg = 229;
+  } else if (usrptr->substt == 156) {
     /* screen ATTACKI: keys "YN"; prompt ATTACKI */
     strcpy(curplr->menu_keys, "YN");
-    curplr->prompt_msg = 0x9C;
-  } else if (usrptr->substt == 0x72) {
+    curplr->prompt_msg = 156;
+  } else if (usrptr->substt == 114) {
     /* screen ANSWER: keys "YN"; prompt ANSWER */
     strcpy(curplr->menu_keys, "YN");
-    curplr->prompt_msg = 0x72;
-  } else if (usrptr->substt == 0xE7) {
+    curplr->prompt_msg = 114;
+  } else if (usrptr->substt == 231) {
     /* screen PRESS: keys "NY"; prompt PRESS */
     strcpy(curplr->menu_keys, "NY");
-    curplr->prompt_msg = 0xE7;
-  } else if (usrptr->substt == 0x62) {
+    curplr->prompt_msg = 231;
+  } else if (usrptr->substt == 98) {
     /* state 0x62: keys "RQBSYV"; prompt message 0x63 */
     strcpy(curplr->menu_keys, "RQBSYV");
-    curplr->prompt_msg = 0x63;
-  } else if (usrptr->substt == 0x69) {
+    curplr->prompt_msg = 99;
+  } else if (usrptr->substt == 105) {
     /* state 0x69: keys "RQBSYV"; prompt message 0x6A */
     strcpy(curplr->menu_keys, "RQBSYV");
-    curplr->prompt_msg = 0x6A;
-  } else if (usrptr->substt == 0x102) {
+    curplr->prompt_msg = 106;
+  } else if (usrptr->substt == 258) {
     /* screen SYSOPU: keys "QTX12"; prompt SYSOPU */
     strcpy(curplr->menu_keys, "QTX12");
-    curplr->prompt_msg = 0x102;
-  } else if (usrptr->substt == 0x88) {
+    curplr->prompt_msg = 258;
+  } else if (usrptr->substt == 136) {
     /* screen ROOM: keys "YN"; prompt ROOMPMT */
     strcpy(curplr->menu_keys, "YN");
-    curplr->prompt_msg = 0x89;
-  } else if (usrptr->substt == 0xE9) {
+    curplr->prompt_msg = 137;
+  } else if (usrptr->substt == 233) {
     /* screen PRESSE: keys "HSMCE"; prompt PRESPRMT */
     strcpy(curplr->menu_keys, "HSMCE");
-    curplr->prompt_msg = 0xEB;
-  } else if (usrptr->substt == 0xA8) {
+    curplr->prompt_msg = 235;
+  } else if (usrptr->substt == 168) {
     /* state 0xA8: keys "RQAV"; prompt message 0xA9 */
     strcpy(curplr->menu_keys, "RQAV");
-    curplr->prompt_msg = 0xA9;
-  } else if (usrptr->substt == 0x96) {
+    curplr->prompt_msg = 169;
+  } else if (usrptr->substt == 150) {
     /* screen NAME: keys "NY"; prompt NAME */
     strcpy(curplr->menu_keys, "NY");
-    curplr->prompt_msg = 0x96;
-  } else if (usrptr->substt == 0x98) {
+    curplr->prompt_msg = 150;
+  } else if (usrptr->substt == 152) {
     /* screen TALKNAME: prompt GETNAM */
     curplr->input_mode = 2;
-    curplr->prompt_msg = 0x24;
-  } else if (usrptr->substt == 0xFA) {
+    curplr->prompt_msg = 36;
+  } else if (usrptr->substt == 250) {
     /* screen DRAGON: keys "RA"; prompt DRAGPMT */
     strcpy(curplr->menu_keys, "RA");
-    curplr->prompt_msg = 0xFB;
-  } else if (usrptr->substt == 0x97) {
+    curplr->prompt_msg = 251;
+  } else if (usrptr->substt == 151) {
     /* screen TALKCONF: keys "YN"; prompt CONFNAM */
     curplr->input_mode = 1;
     strcpy(curplr->menu_keys, "YN");
-    curplr->prompt_msg = 0x27;
-  } else if (usrptr->substt == 0x99) {
+    curplr->prompt_msg = 39;
+  } else if (usrptr->substt == 153) {
     /* screen TALKB: keys "NY"; prompt TALKB */
-    curplr->prompt_msg = 0x99;
+    curplr->prompt_msg = 153;
     strcpy(curplr->menu_keys, "NY");
-  } else if (usrptr->substt == 0x71) {
+  } else if (usrptr->substt == 113) {
     /* screen MESINPUT: prompt MESINPUT */
     curplr->input_mode = 2;
-    curplr->prompt_msg = 0x71;
+    curplr->prompt_msg = 113;
   } else if (usrptr->substt == 0xFF) {
     /* screen SYSOPG: keys "QXABCDEGHILMNOR12S"; prompt SYSOPG */
     curplr->prompt_msg = 0xFF;
     strcpy(curplr->menu_keys, "QXABCDEGHILMNOR12S");
-  } else if (usrptr->substt == 0x100) {
+  } else if (usrptr->substt == 256) {
     /* screen SYSOPMO: keys "QX12345AB"; prompt SYSOPMO */
-    curplr->prompt_msg = 0x100;
+    curplr->prompt_msg = 256;
     strcpy(curplr->menu_keys, "QX12345AB");
-  } else if (usrptr->substt == 0x101) {
+  } else if (usrptr->substt == 257) {
     /* screen SYSOPK: keys "QXABCDEFG"; prompt SYSOPK */
-    curplr->prompt_msg = 0x101;
+    curplr->prompt_msg = 257;
     strcpy(curplr->menu_keys, "QXABCDEFG");
-  } else if (usrptr->substt == 0xD4) {
+  } else if (usrptr->substt == 212) {
     /* screen MYSPMT: keys "QPDHLSM"; prompt MYSPMT */
-    curplr->prompt_msg = 0xD4;
+    curplr->prompt_msg = 212;
     strcpy(curplr->menu_keys, "QPDHLSM");
-  } else if (usrptr->substt == 0x52) {
+  } else if (usrptr->substt == 82) {
     /* screen ROMFIN: prompt ROMFIN */
-    curplr->prompt_msg = 0x52;
+    curplr->prompt_msg = 82;
     curplr->input_mode = 2;
-    btumil(usrnum, 0x3C);
-  } else if (usrptr->substt == 0x13B) {
+    btumil(usrnum, 60);
+  } else if (usrptr->substt == 315) {
     /* state 0x13B: keys "NWKPSGCM"; prompt message 0x13C */
-    curplr->prompt_msg = 0x13C;
+    curplr->prompt_msg = 316;
     strcpy(curplr->menu_keys, "NWKPSGCM");
-  } else if (usrptr->substt == 0x16E) {
+  } else if (usrptr->substt == 366) {
     /* state 0x16E: keys "RQAF"; prompt message 0x170 or 0x171 */
     if (curplr->acct == bard_mate) {
-      curplr->prompt_msg = 0x171;
+      curplr->prompt_msg = 369;
     } else {
-      curplr->prompt_msg = 0x170;
+      curplr->prompt_msg = 368;
     }
     strcpy(curplr->menu_keys, "RQAF");
-  } else if (usrptr->substt == 0x155) {
+  } else if (usrptr->substt == 341) {
     /* the bard's flirt menu message: keys "NWFDAKCM"; own prompt */
-    curplr->prompt_msg = 0x156;
+    curplr->prompt_msg = 342;
     strcpy(curplr->menu_keys, "NWFDAKCM");
-  } else if (usrptr->substt == 0x10D) {
+  } else if (usrptr->substt == 269) {
     /* screen CHANCE: keys "RQCTLP"; prompt CHANPMT */
-    curplr->prompt_msg = 0x111;
+    curplr->prompt_msg = 273;
     strcpy(curplr->menu_keys, "RQCTLP");
-  } else if (usrptr->substt == 0x125) {
+  } else if (usrptr->substt == 293) {
     /* screen EVE5: keys "YN"; prompt EVE5P */
-    curplr->prompt_msg = 0x126;
+    curplr->prompt_msg = 294;
     strcpy(curplr->menu_keys, "YN");
-  } else if (usrptr->substt == 0x127) {
+  } else if (usrptr->substt == 295) {
     /* screen EVE6: keys "AT"; prompt EVE6P */
-    curplr->prompt_msg = 0x128;
+    curplr->prompt_msg = 296;
     strcpy(curplr->menu_keys, "AT");
-  } else if (usrptr->substt == 0x12A) {
+  } else if (usrptr->substt == 298) {
     /* screen EVE7: keys "12"; prompt EVE7P */
-    curplr->prompt_msg = 0x12B;
+    curplr->prompt_msg = 299;
     strcpy(curplr->menu_keys, "12");
-  } else if (usrptr->substt == 0x130) {
+  } else if (usrptr->substt == 304) {
     /* screen EVE8: keys "KBL"; prompt EVE8P2 */
-    curplr->prompt_msg = 0x131;
-    if (curplr->state == 0x63) {
-      curplr->prompt_msg = 0x133;
+    curplr->prompt_msg = 305;
+    if (curplr->state == 99) {
+      curplr->prompt_msg = 307;
     }
     strcpy(curplr->menu_keys, "KBL");
-  } else if (usrptr->substt == 0x134) {
+  } else if (usrptr->substt == 308) {
     /* screen EVE9: keys "GSM"; prompt EVE9P */
-    curplr->prompt_msg = 0x135;
+    curplr->prompt_msg = 309;
     strcpy(curplr->menu_keys, "GSM");
-  } else if (usrptr->substt == 0xDA) {
+  } else if (usrptr->substt == 218) {
     /* screen END: a space and A to Z */
-    curplr->prompt_msg = 0x2E;
+    curplr->prompt_msg = 46;
     strcpy(curplr->menu_keys, " ABCDEFGHIJKLMNOPQRSTUVWXWZ");
-  } else if (usrptr->substt == 0x2E) {
+  } else if (usrptr->substt == 46) {
     /* screen PAUSE: a space and A to Z */
-    curplr->prompt_msg = 0x2E;
+    curplr->prompt_msg = 46;
     strcpy(curplr->menu_keys, " ABCDEFGHIJKLMNOPQRSTUVWXWZ");
-  } else if (usrptr->substt == 0x92) {
+  } else if (usrptr->substt == 146) {
     /* screen WISH: keys "HSV"; prompt WISH */
-    curplr->prompt_msg = 0x92;
+    curplr->prompt_msg = 146;
     strcpy(curplr->menu_keys, "HSV");
-  } else if (usrptr->substt == 0x53) {
+  } else if (usrptr->substt == 83) {
     /* screen MROM: keys "QHSV"; prompt MROM */
-    curplr->prompt_msg = 0x53;
+    curplr->prompt_msg = 83;
     strcpy(curplr->menu_keys, "QHSV");
-  } else if (usrptr->substt == 0xFD) {
+  } else if (usrptr->substt == 253) {
     /* screen OTHER: keys "QRV"; prompt OTHER */
-    curplr->prompt_msg = 0xFD;
+    curplr->prompt_msg = 253;
     strcpy(curplr->menu_keys, "QRV");
     /* add the keys "1", "2", ... one for each entry of the list */
     for (i = 1; curplr->igm_count >= i; i++) {
       append_character(curplr->menu_keys, *itoa(i, digits, 10));
     }
-  } else if (usrptr->substt == 0x10B) {
+  } else if (usrptr->substt == 267) {
     /* screen CLOAK: keys "RQCTEVG"; prompt CLOAKPMT */
-    curplr->prompt_msg = 0x10C;
+    curplr->prompt_msg = 268;
     strcpy(curplr->menu_keys, "RQCTEVG");
-  } else if (usrptr->substt == 0x4C) {
+  } else if (usrptr->substt == 76) {
     /* screen ROMANCE: keys "NFABIP"; prompt ROMANCE */
-    curplr->prompt_msg = 0x4C;
+    curplr->prompt_msg = 76;
     strcpy(curplr->menu_keys, "NFABIP");
-  } else if (usrptr->substt == 0x5C) {
+  } else if (usrptr->substt == 92) {
     /* screen MARW: keys "AB"; prompt MARWPMT */
-    curplr->prompt_msg = 0x60;
+    curplr->prompt_msg = 96;
     strcpy(curplr->menu_keys, "AB");
-  } else if (usrptr->substt == 0x107) {
+  } else if (usrptr->substt == 263) {
     /* screen GAMBLE: keys "AB"; prompt GAMPMT */
-    curplr->prompt_msg = 0x108;
+    curplr->prompt_msg = 264;
     strcpy(curplr->menu_keys, "AB");
-  } else if (usrptr->substt == 0x91) {
+  } else if (usrptr->substt == 145) {
     /* screen GEMS: no keys, no prompt change */
   } else if ((usrptr->substt == 5000) | (usrptr->substt == 7000) |
              (usrptr->substt == 2000)) {
     /* screens 5000, 7000 and 2000: a space and A to Z; the END and
        PAUSE arms above hold the same pair and BC merges the copies */
-    curplr->prompt_msg = 0x2E;
+    curplr->prompt_msg = 46;
     strcpy(curplr->menu_keys, " ABCDEFGHIJKLMNOPQRSTUVWXWZ");
-  } else if (usrptr->substt == 0xA7) {
+  } else if (usrptr->substt == 167) {
     /* screen BARPMT: the same keys and prompt as BAR2PMT below */
-    curplr->prompt_msg = 0xA7;
+    curplr->prompt_msg = 167;
     strcpy(curplr->menu_keys, "CA");
-  } else if (usrptr->substt == 0xFC) {
+  } else if (usrptr->substt == 252) {
     /* screen IMAN: keys "Q"; prompt IMAN */
-    curplr->prompt_msg = 0xFC;
+    curplr->prompt_msg = 252;
     curplr->input_mode = 2;
     strcpy(curplr->menu_keys, "Q");
-  } else if (usrptr->substt == 0x110) {
+  } else if (usrptr->substt == 272) {
     /* screen GETINT2: keys "KDL"; prompt CONFINT */
-    curplr->prompt_msg = 0x2A;
+    curplr->prompt_msg = 42;
     strcpy(curplr->menu_keys, "KDL");
-  } else if (usrptr->substt == 0xA5) {
+  } else if (usrptr->substt == 165) {
     /* screen BAR2PMT: keys "CA"; prompt BARPMT (0xA7) */
-    curplr->prompt_msg = 0xA7;
+    curplr->prompt_msg = 167;
     strcpy(curplr->menu_keys, "CA");
   }
 }
@@ -10160,191 +10160,191 @@ STATIC int dispatch_screen_by_state(void) {
   char path[80];
 
   /* the screens, in the order of the original's tests */
-  if (usrptr->substt == 0x11B) {
+  if (usrptr->substt == 283) {
     ret = intro_menu_command();
-  } else if (usrptr->substt == 0x24) {
+  } else if (usrptr->substt == 36) {
     ret = new_player_name_entry();
-  } else if (usrptr->substt == 0x11A) {
+  } else if (usrptr->substt == 282) {
     ret = main_menu_command();
   }
   /* substate 0x1F: join_game_question */
-  else if (usrptr->substt == 0x1F) {
+  else if (usrptr->substt == 31) {
     ret = join_game_question();
-  } else if (usrptr->substt == 0x27) {
+  } else if (usrptr->substt == 39) {
     ret = confirm_new_character();
-  } else if (usrptr->substt == 0x28) {
+  } else if (usrptr->substt == 40) {
     ret = ask_player_sex();
   }
   /* substate 0x29: choose_childhood_class */
-  else if (usrptr->substt == 0x29) {
+  else if (usrptr->substt == 41) {
     ret = choose_childhood_class();
-  } else if (usrptr->substt == 0x110) {
+  } else if (usrptr->substt == 272) {
     ret = chance_pick_career();
-  } else if (usrptr->substt == 0x2E) {
+  } else if (usrptr->substt == 46) {
     ret = resume_saved_state();
   }
   /* substate 0xD2: town_square_extra_commands */
-  else if (usrptr->substt == 0xD2) {
+  else if (usrptr->substt == 210) {
     ret = town_square_extra_commands();
-  } else if (usrptr->substt == 0x15) {
+  } else if (usrptr->substt == 21) {
     show_warrior_list();
-  } else if (usrptr->substt == 0x31) {
+  } else if (usrptr->substt == 49) {
     ret = quit_to_fields_answer();
   }
   /* substate 0xF9: sysop_editor_menu */
-  else if (usrptr->substt == 0xF9) {
+  else if (usrptr->substt == 249) {
     ret = sysop_editor_menu();
-  } else if (usrptr->substt == 0x103) {
+  } else if (usrptr->substt == 259) {
     ret = sysop_player_editor();
-  } else if (usrptr->substt == 0xEE) {
+  } else if (usrptr->substt == 238) {
     ret = fight_round_key_command();
   }
   /* substate 0x3E: healer_menu */
-  else if (usrptr->substt == 0x3E) {
+  else if (usrptr->substt == 62) {
     ret = healer_menu();
   } else if (usrptr->substt == 0xFF) {
     ret = sysop_config_editor();
-  } else if (usrptr->substt == 0xCF) {
+  } else if (usrptr->substt == 207) {
     ret = inn_menu();
   }
   /* substate 0x75: jabber_room_command */
-  else if (usrptr->substt == 0x75) {
+  else if (usrptr->substt == 117) {
     ret = jabber_room_command();
-  } else if (usrptr->substt == 0x14) {
+  } else if (usrptr->substt == 20) {
     ret = daily_log_screens();
-  } else if (usrptr->substt == 0x44) {
+  } else if (usrptr->substt == 68) {
     ret = bank_menu();
   }
   /* substate 0x70: ask_make_announcement */
-  else if (usrptr->substt == 0x70) {
+  else if (usrptr->substt == 112) {
     ret = ask_make_announcement();
-  } else if (usrptr->substt == 0x71) {
+  } else if (usrptr->substt == 113) {
     ret = message_text_input();
-  } else if (usrptr->substt == 0x3B) {
+  } else if (usrptr->substt == 59) {
     ret = slaughter_menu_command();
   }
   /* substate 0xE5: jabber_attack_answer */
-  else if (usrptr->substt == 0xE5) {
+  else if (usrptr->substt == 229) {
     ret = jabber_attack_answer();
-  } else if (usrptr->substt == 0xE7) {
+  } else if (usrptr->substt == 231) {
     ret = press_statement_entry();
-  } else if (usrptr->substt == 0xE9) {
+  } else if (usrptr->substt == 233) {
     ret = build_press_statement();
   }
   /* substate 0xE8: confirm_press_statement */
-  else if (usrptr->substt == 0xE8) {
+  else if (usrptr->substt == 232) {
     ret = confirm_press_statement();
-  } else if (usrptr->substt == 0xE6) {
+  } else if (usrptr->substt == 230) {
     ret = turn_notice();
-  } else if (usrptr->substt == 0xA7) {
+  } else if (usrptr->substt == 167) {
     ret = bar_wisdom_wall();
   }
   /* substate 0xA8: training_master_hall */
-  else if (usrptr->substt == 0xA8) {
+  else if (usrptr->substt == 168) {
     ret = training_master_hall();
-  } else if (usrptr->substt == 0x62) {
+  } else if (usrptr->substt == 98) {
     ret = armour_shop();
-  } else if (usrptr->substt == 0x69) {
+  } else if (usrptr->substt == 105) {
     ret = weapon_shop();
   }
   /* substate 0x102: sysop_cleanup_menu */
-  else if (usrptr->substt == 0x102) {
+  else if (usrptr->substt == 258) {
     ret = sysop_cleanup_menu();
-  } else if (usrptr->substt == 0x88) {
+  } else if (usrptr->substt == 136) {
     ret = rent_room_at_inn();
-  } else if (usrptr->substt == 0x8F) {
+  } else if (usrptr->substt == 143) {
     ret = tavern_talk_menu();
   }
   /* substate 0x96: pay_for_name_change */
-  else if (usrptr->substt == 0x96) {
+  else if (usrptr->substt == 150) {
     ret = pay_for_name_change();
-  } else if (usrptr->substt == 0x98) {
+  } else if (usrptr->substt == 152) {
     ret = ask_new_game_name();
-  } else if (usrptr->substt == 0x97) {
+  } else if (usrptr->substt == 151) {
     ret = confirm_name_change();
   }
   /* substate 0x99: inn_creep_upstairs_offer */
-  else if (usrptr->substt == 0x99) {
+  else if (usrptr->substt == 153) {
     ret = inn_creep_upstairs_offer();
-  } else if (usrptr->substt == 0x9A) {
+  } else if (usrptr->substt == 154) {
     ret = inn_look_for_warrior();
-  } else if (usrptr->substt == 0x9C) {
+  } else if (usrptr->substt == 156) {
     ret = confirm_inn_attack();
   }
   /* substate 0xFA: red_dragon_lair_menu */
-  else if (usrptr->substt == 0xFA) {
+  else if (usrptr->substt == 250) {
     ret = red_dragon_lair_menu();
-  } else if (usrptr->substt == 0xD4) {
+  } else if (usrptr->substt == 212) {
     ret = mystical_skills_menu();
-  } else if (usrptr->substt == 0x13B) {
+  } else if (usrptr->substt == 315) {
     ret = violet_flirt_menu();
   }
   /* substate 0x16E: bard_menu */
-  else if (usrptr->substt == 0x16E) {
+  else if (usrptr->substt == 366) {
     ret = bard_menu();
-  } else if (usrptr->substt == 0x155) {
+  } else if (usrptr->substt == 341) {
     ret = bard_flirt_menu();
-  } else if (usrptr->substt == 0x100) {
+  } else if (usrptr->substt == 256) {
     ret = sysop_swear_editor();
   }
   /* substate 0xFC: igm_manager_command */
-  else if (usrptr->substt == 0xFC) {
+  else if (usrptr->substt == 252) {
     ret = igm_manager_command();
-  } else if (usrptr->substt == 0x101) {
+  } else if (usrptr->substt == 257) {
     ret = sysop_keys_editor();
-  } else if (usrptr->substt == 0x10D) {
+  } else if (usrptr->substt == 269) {
     ret = talk_with_chance();
   }
   /* substate 0xDA: ending_story_pages */
-  else if (usrptr->substt == 0xDA) {
+  else if (usrptr->substt == 218) {
     ret = ending_story_pages();
-  } else if (usrptr->substt == 0x91) {
+  } else if (usrptr->substt == 145) {
     ret = ask_gems_for_brew();
-  } else if (usrptr->substt == 0x92) {
+  } else if (usrptr->substt == 146) {
     ret = brew_menu();
   }
   /* substate 0x18: jump to the 0x18 handler */
-  else if (usrptr->substt == 0x18) {
+  else if (usrptr->substt == 24) {
 #ifdef GCWINNT
     show_heroes_list();
 #else
     goto state_18;
 #endif
-  } else if (usrptr->substt == 0x125) {
+  } else if (usrptr->substt == 293) {
     old_man_inn_event();
-  } else if (usrptr->substt == 0x127) {
+  } else if (usrptr->substt == 295) {
     fairy_glade_blessing();
   }
   /* substate 0x12A: death_knight_court_event */
-  else if (usrptr->substt == 0x12A) {
+  else if (usrptr->substt == 298) {
     death_knight_court_event();
-  } else if (usrptr->substt == 0x130) {
+  } else if (usrptr->substt == 304) {
     old_man_number_test();
-  } else if (usrptr->substt == 0x134) {
+  } else if (usrptr->substt == 308) {
     thieves_guild_entrance();
   }
   /* substate 0x4C: romance_action_menu */
-  else if (usrptr->substt == 0x4C) {
+  else if (usrptr->substt == 76) {
     romance_action_menu();
-  } else if (usrptr->substt == 0xA5) {
+  } else if (usrptr->substt == 165) {
     bar_conversation();
-  } else if (usrptr->substt == 0x52) {
+  } else if (usrptr->substt == 82) {
     send_romantic_mail();
   }
   /* substate 0x53: answer_romantic_mail */
-  else if (usrptr->substt == 0x53) {
+  else if (usrptr->substt == 83) {
     answer_romantic_mail();
-  } else if (usrptr->substt == 0x10B) {
+  } else if (usrptr->substt == 267) {
     darkcloak_tavern();
-  } else if (usrptr->substt == 0x107) {
+  } else if (usrptr->substt == 263) {
     gamble_with_old_man();
   }
   /* substate 0x5C: marriage_bedroom_scene */
-  else if (usrptr->substt == 0x5C) {
+  else if (usrptr->substt == 92) {
     marriage_bedroom_scene();
-  } else if (usrptr->substt == 0x16) {
+  } else if (usrptr->substt == 22) {
     show_field_people_list();
-  } else if (usrptr->substt == 0x18) {
+  } else if (usrptr->substt == 24) {
 #ifdef GCWINNT
 
 #else
@@ -10353,32 +10353,32 @@ STATIC int dispatch_screen_by_state(void) {
     show_heroes_list();
   }
   /* substate 0x17: show_inn_people_list */
-  else if (usrptr->substt == 0x17) {
+  else if (usrptr->substt == 23) {
     show_inn_people_list();
-  } else if (usrptr->substt == 0x1A) {
+  } else if (usrptr->substt == 26) {
     show_old_mans_rankings();
-  } else if (usrptr->substt == 0xFD) {
+  } else if (usrptr->substt == 253) {
     ret = other_places_command();
   }
   /* substate 0x1388: clear_and_show_menu */
-  else if (usrptr->substt == 0x1388) {
+  else if (usrptr->substt == 5000) {
     ret = clear_and_show_menu();
-  } else if (usrptr->substt == 0x1B58) {
+  } else if (usrptr->substt == 7000) {
     ret = start_jabber_challenge();
-  } else if (usrptr->substt == 0x7D0) {
+  } else if (usrptr->substt == 2000) {
     ret = daily_entry_to_realm();
   }
 
   /* substate 0x7D00: back to the Other Places menu (see above) */
-  if (usrptr->substt == 0x7D00) {
-    usrptr->substt = 0xFD;
+  if (usrptr->substt == 32000) {
+    usrptr->substt = 253;
     btuche(usrnum, 0);
     btuchi(usrnum, filter_keystroke);
     btucli(usrnum);
     btuclc(usrnum);
     btucls(usrnum);
 #ifndef GCWINNT
-    btutru(usrnum, 0x20);
+    btutru(usrnum, 32);
 #endif
     curplr->draw_screen = 1;
     curplr->input_mode = 1;

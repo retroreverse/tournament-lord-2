@@ -88,129 +88,129 @@ void show_online_list(void) /* show the online list                 */
       /* where the player is, from the state words */
       strcpy(where, colour_to_ansi_buf1("`2(`0Adventuring`2)"));
       /* the inn chat room is told by the state word at +0x27B */
-      if (othplr->state == 0xC3) {
+      if (othplr->state == 195) {
         strcpy(where, colour_to_ansi_buf1("`2(`0Jabbering in Inn`2)"));
       }
-      if (othplr->state == 0xC4) {
+      if (othplr->state == 196) {
         strcpy(where, colour_to_ansi_buf1("`2(`0Dueling in Inn!`2)"));
       }
       /* then the sub-state (+0x243) names the place: town and inn */
-      if (othplr->user_substt == 0x44) {
+      if (othplr->user_substt == 68) {
         strcpy(where, colour_to_ansi_buf1("`2(`0Banking`2)"));
       }
-      if (othplr->user_substt == 0x3D) {
+      if (othplr->user_substt == 61) {
         strcpy(where, colour_to_ansi_buf1("`2(`0Healers`2)"));
       }
       /* more places, by the screen the player is in */
-      if (othplr->user_substt == 0x11A) {
+      if (othplr->user_substt == 282) {
         strcpy(where, colour_to_ansi_buf1("`2(`0Town Square`2)"));
       }
-      if (othplr->user_substt == 0x14) {
+      if (othplr->user_substt == 20) {
         strcpy(where, colour_to_ansi_buf1("`2(`0Reading Newspaper`2)"));
       }
-      if (othplr->user_substt == 0xCF) {
+      if (othplr->user_substt == 207) {
         strcpy(where, colour_to_ansi_buf1("`2(`0Inn`2)"));
       }
       /* tested again with other colours (sic): the later text wins */
-      if (othplr->user_substt == 0x44) {
+      if (othplr->user_substt == 68) {
         strcpy(where, colour_to_ansi_buf1("`2(`$Banking`2)"));
       }
-      if (othplr->user_substt == 0x3D) {
+      if (othplr->user_substt == 61) {
         strcpy(where, colour_to_ansi_buf1("`2(`0Healers`2)"));
       }
       /* the flirting states */
-      if (othplr->user_substt == 0x53) {
+      if (othplr->user_substt == 83) {
         strcpy(where, colour_to_ansi_buf1("`2(`#Flirting`2)"));
       }
-      if (othplr->user_substt == 0x52) {
+      if (othplr->user_substt == 82) {
         strcpy(where, colour_to_ansi_buf1("`2(`#Flirting`2)"));
       }
       /* waking up and the two shops */
-      if (othplr->user_substt == 0x5C) {
+      if (othplr->user_substt == 92) {
         strcpy(where, colour_to_ansi_buf1("`2(`0Waking Up`2)"));
       }
-      if (othplr->user_substt == 0x62) {
+      if (othplr->user_substt == 98) {
         strcpy(where, colour_to_ansi_buf1("`2(`0Looking At Armour`2)"));
       }
-      if (othplr->user_substt == 0x69) {
+      if (othplr->user_substt == 105) {
         strcpy(where, colour_to_ansi_buf1("`2(`0Looking At Weapons`2)"));
       }
       /* what the player is doing at the inn */
-      if (othplr->user_substt == 0x71) {
+      if (othplr->user_substt == 113) {
         strcpy(where, colour_to_ansi_buf1("`2(`0Writing Something`2)"));
       }
-      if (othplr->user_substt == 0xA7) {
+      if (othplr->user_substt == 167) {
         strcpy(where, colour_to_ansi_buf1("`2(`0Eating At Inn`2)"));
       }
-      if (othplr->user_substt == 0x9A) {
+      if (othplr->user_substt == 154) {
         strcpy(where, colour_to_ansi_buf1("`2(`1Sneaking At Inn`2)"));
       }
-      if (othplr->user_substt == 0xA8) {
+      if (othplr->user_substt == 168) {
         strcpy(where, colour_to_ansi_buf1("`2(`0Training`2)"));
       }
       /* name change, the cave and magic */
-      if (othplr->user_substt == 0x96) {
+      if (othplr->user_substt == 150) {
         strcpy(where, colour_to_ansi_buf1("`2(`0Changing Name`2)"));
       }
-      if (othplr->user_substt == 0xFA) {
+      if (othplr->user_substt == 250) {
         strcpy(where, colour_to_ansi_buf1("`2(`0At Hidden Cave`2)"));
       }
-      if (othplr->user_substt == 0xD4) {
+      if (othplr->user_substt == 212) {
         strcpy(where, colour_to_ansi_buf1("`2(`5Using Magic`2)"));
       }
       /* the bard and the Violet scenes */
-      if (othplr->user_substt == 0x16E) {
+      if (othplr->user_substt == 366) {
         strcpy(where, colour_to_ansi_buf1("`2(`0Listening To Bard`2)"));
       }
-      if (othplr->user_substt == 0x155) {
+      if (othplr->user_substt == 341) {
         strcpy(where, colour_to_ansi_buf1("`2(`0Flirting With Bard`2)"));
       }
-      if (othplr->user_substt == 0x13B) {
+      if (othplr->user_substt == 315) {
         strcpy(where, colour_to_ansi_buf1("`2(`0Talking To Violet`2)"));
       }
       /* the Darkcloak and the hall of honor */
-      if (othplr->user_substt == 0x10D) {
+      if (othplr->user_substt == 269) {
         strcpy(where, colour_to_ansi_buf1("`2(`0At Darkcloak`2)"));
       }
-      if (othplr->user_substt == 0x18) {
+      if (othplr->user_substt == 24) {
         strcpy(where, colour_to_ansi_buf1("`2(`0In Hall Of Honor`2)"));
       }
       /* the forest states share one text */
-      if (othplr->user_substt == 0x125) {
+      if (othplr->user_substt == 293) {
         strcpy(where, colour_to_ansi_buf1("`2(`0In Forest`2)"));
       }
       /* more places, by the screen the player is in */
-      if (othplr->user_substt == 0x127) {
+      if (othplr->user_substt == 295) {
         strcpy(where, colour_to_ansi_buf1("`2(`0In Forest`2)"));
       }
-      if (othplr->user_substt == 0x12A) {
+      if (othplr->user_substt == 298) {
         strcpy(where, colour_to_ansi_buf1("`2(`0In Forest`2)"));
       }
-      if (othplr->user_substt == 0x130) {
+      if (othplr->user_substt == 304) {
         strcpy(where, colour_to_ansi_buf1("`2(`0In Forest`2)"));
       }
-      if (othplr->user_substt == 0x134) {
+      if (othplr->user_substt == 308) {
         strcpy(where, colour_to_ansi_buf1("`2(`0In Forest`2)"));
       }
       /* fighting and the fields */
-      if (othplr->user_substt == 0xE5) {
+      if (othplr->user_substt == 229) {
         strcpy(where, colour_to_ansi_buf1("`2(`0Fighting`2)"));
       }
-      if (othplr->user_substt == 0x3B) {
+      if (othplr->user_substt == 59) {
         strcpy(where, colour_to_ansi_buf1("`2(`0In Fields`2)"));
       }
       /* two more Darkcloak states */
-      if (othplr->user_substt == 0x1A) {
+      if (othplr->user_substt == 26) {
         strcpy(where, colour_to_ansi_buf1("`2(`0At Darkcloak`2)"));
       }
-      if (othplr->user_substt == 0x10B) {
+      if (othplr->user_substt == 267) {
         strcpy(where, colour_to_ansi_buf1("`2(`0At Darkcloak`2)"));
       }
       /* last, the inn again and the standings */
-      if (othplr->user_substt == 0x17) {
+      if (othplr->user_substt == 23) {
         strcpy(where, colour_to_ansi_buf1("`2(`0Sneaking At Inn`2)"));
       }
-      if (othplr->user_substt == 0x15) {
+      if (othplr->user_substt == 21) {
         strcpy(where, colour_to_ansi_buf1("`2(`0Studying Standings`2)"));
       }
 #ifndef GCWINNT
@@ -305,7 +305,7 @@ void show_field_people_list(void) /* list: people in the field            */
     page = 20;
     btutsw(usrnum, 0);
     strcpy(curplr->menu_keys, "MQ");
-    curplr->prompt_msg = 0x2F;
+    curplr->prompt_msg = 47;
     curplr->last_key = 0xFF;
     if (curplr->list_pos == -1) {
       /* first page: clear the table and rank the players */
@@ -347,7 +347,7 @@ void show_field_people_list(void) /* list: people in the field            */
   page[1] = 20;
   btutsw(usrnum, 0);
   strcpy(curplr->menu_keys, "MQ");
-  curplr->prompt_msg = 0x2F;
+  curplr->prompt_msg = 47;
   curplr->last_key = 0xFF;
   if (curplr->list_pos == -1) {
     /* first page: clear the table and rank the players */
@@ -432,34 +432,34 @@ void show_field_people_list(void) /* list: people in the field            */
         strcpy(rank_txt, "");
         /* a mark for each skill: bright from 40, normal from 20, blank
          below */
-        if ((unsigned char)lordlist[i].dk_skill > 0x27) {
+        if ((unsigned char)lordlist[i].dk_skill > 39) {
           strcat(rank_txt, "`%D ");
         }
         if ((unsigned char)lordlist[i].dk_skill > 0x13 &&
-            (unsigned char)lordlist[i].dk_skill < 0x28) {
+            (unsigned char)lordlist[i].dk_skill < 40) {
           strcat(rank_txt, "`0D ");
         }
-        if ((unsigned char)lordlist[i].dk_skill < 0x14) {
+        if ((unsigned char)lordlist[i].dk_skill < 20) {
           strcat(rank_txt, "  ");
         }
-        if ((unsigned char)lordlist[i].mystic_skill > 0x27) {
+        if ((unsigned char)lordlist[i].mystic_skill > 39) {
           strcat(rank_txt, "`%M ");
         }
         if ((unsigned char)lordlist[i].mystic_skill > 0x13 &&
-            (unsigned char)lordlist[i].mystic_skill < 0x28) {
+            (unsigned char)lordlist[i].mystic_skill < 40) {
           strcat(rank_txt, "`5M ");
         }
-        if ((unsigned char)lordlist[i].mystic_skill < 0x14) {
+        if ((unsigned char)lordlist[i].mystic_skill < 20) {
           strcat(rank_txt, "  ");
         }
-        if ((unsigned char)lordlist[i].thief_skill > 0x27) {
+        if ((unsigned char)lordlist[i].thief_skill > 39) {
           strcat(rank_txt, "`%T ");
         }
         if ((unsigned char)lordlist[i].thief_skill > 0x13 &&
-            (unsigned char)lordlist[i].thief_skill < 0x28) {
+            (unsigned char)lordlist[i].thief_skill < 40) {
           strcat(rank_txt, "`1T ");
         }
-        if ((unsigned char)lordlist[i].thief_skill < 0x14) {
+        if ((unsigned char)lordlist[i].thief_skill < 20) {
           strcat(rank_txt, "  ");
         }
         strcpy(rank_txt, pad_colored_text(rank_txt, 7));
@@ -479,7 +479,7 @@ void show_field_people_list(void) /* list: people in the field            */
       /* step to the next page */
       curplr->list_pos = curplr->list_pos + page;
       curplr->list_pos++;
-      if (acct_cnt >= 0x12) {
+      if (acct_cnt >= 18) {
         break;
       }
 #else
@@ -549,34 +549,34 @@ void show_field_people_list(void) /* list: people in the field            */
       strcpy(rank_txt, "");
       /* a mark for each skill: bright from 40, normal from 20, blank
          below */
-      if ((unsigned char)lordlist[i].dk_skill > 0x27) {
+      if ((unsigned char)lordlist[i].dk_skill > 39) {
         strcat(rank_txt, "`%D ");
       }
       if ((unsigned char)lordlist[i].dk_skill > 0x13 &&
-          (unsigned char)lordlist[i].dk_skill < 0x28) {
+          (unsigned char)lordlist[i].dk_skill < 40) {
         strcat(rank_txt, "`0D ");
       }
-      if ((unsigned char)lordlist[i].dk_skill < 0x14) {
+      if ((unsigned char)lordlist[i].dk_skill < 20) {
         strcat(rank_txt, "  ");
       }
-      if ((unsigned char)lordlist[i].mystic_skill > 0x27) {
+      if ((unsigned char)lordlist[i].mystic_skill > 39) {
         strcat(rank_txt, "`%M ");
       }
       if ((unsigned char)lordlist[i].mystic_skill > 0x13 &&
-          (unsigned char)lordlist[i].mystic_skill < 0x28) {
+          (unsigned char)lordlist[i].mystic_skill < 40) {
         strcat(rank_txt, "`5M ");
       }
-      if ((unsigned char)lordlist[i].mystic_skill < 0x14) {
+      if ((unsigned char)lordlist[i].mystic_skill < 20) {
         strcat(rank_txt, "  ");
       }
-      if ((unsigned char)lordlist[i].thief_skill > 0x27) {
+      if ((unsigned char)lordlist[i].thief_skill > 39) {
         strcat(rank_txt, "`%T ");
       }
       if ((unsigned char)lordlist[i].thief_skill > 0x13 &&
-          (unsigned char)lordlist[i].thief_skill < 0x28) {
+          (unsigned char)lordlist[i].thief_skill < 40) {
         strcat(rank_txt, "`1T ");
       }
-      if ((unsigned char)lordlist[i].thief_skill < 0x14) {
+      if ((unsigned char)lordlist[i].thief_skill < 20) {
         strcat(rank_txt, "  ");
       }
       strcpy(rank_txt, pad_colored_text(rank_txt, 7));
@@ -594,7 +594,7 @@ void show_field_people_list(void) /* list: people in the field            */
     /* step to the next page */
     curplr->list_pos = curplr->list_pos + page[1];
     curplr->list_pos++;
-    if (acct_cnt >= 0x12) {
+    if (acct_cnt >= 18) {
       goto more;
     }
   }
@@ -659,7 +659,7 @@ void show_inn_people_list(void) /* list: people in the inn              */
     page = 20;
     btutsw(usrnum, 0);
     strcpy(curplr->menu_keys, "MQ");
-    curplr->prompt_msg = 0x2F;
+    curplr->prompt_msg = 47;
     curplr->last_key = 0xFF;
     if (curplr->list_pos == -1) {
       /* first page: clear the table and rank the players */
@@ -700,7 +700,7 @@ void show_inn_people_list(void) /* list: people in the inn              */
   page[1] = 20;
   btutsw(usrnum, 0);
   strcpy(curplr->menu_keys, "MQ");
-  curplr->prompt_msg = 0x2F;
+  curplr->prompt_msg = 47;
   curplr->last_key = 0xFF;
   if (curplr->list_pos == -1) {
     /* first page: clear the table and rank the players */
@@ -784,34 +784,34 @@ void show_inn_people_list(void) /* list: people in the inn              */
         strcpy(rank_txt, "");
         /* a mark for each skill: bright from 40, normal from 20, blank
          below */
-        if ((unsigned char)lordlist[i].dk_skill > 0x27) {
+        if ((unsigned char)lordlist[i].dk_skill > 39) {
           strcat(rank_txt, "`%D ");
         }
         if ((unsigned char)lordlist[i].dk_skill > 0x13 &&
-            (unsigned char)lordlist[i].dk_skill < 0x28) {
+            (unsigned char)lordlist[i].dk_skill < 40) {
           strcat(rank_txt, "`0D ");
         }
-        if ((unsigned char)lordlist[i].dk_skill < 0x14) {
+        if ((unsigned char)lordlist[i].dk_skill < 20) {
           strcat(rank_txt, "  ");
         }
-        if ((unsigned char)lordlist[i].mystic_skill > 0x27) {
+        if ((unsigned char)lordlist[i].mystic_skill > 39) {
           strcat(rank_txt, "`%M ");
         }
         if ((unsigned char)lordlist[i].mystic_skill > 0x13 &&
-            (unsigned char)lordlist[i].mystic_skill < 0x28) {
+            (unsigned char)lordlist[i].mystic_skill < 40) {
           strcat(rank_txt, "`5M ");
         }
-        if ((unsigned char)lordlist[i].mystic_skill < 0x14) {
+        if ((unsigned char)lordlist[i].mystic_skill < 20) {
           strcat(rank_txt, "  ");
         }
-        if ((unsigned char)lordlist[i].thief_skill > 0x27) {
+        if ((unsigned char)lordlist[i].thief_skill > 39) {
           strcat(rank_txt, "`%T ");
         }
         if ((unsigned char)lordlist[i].thief_skill > 0x13 &&
-            (unsigned char)lordlist[i].thief_skill < 0x28) {
+            (unsigned char)lordlist[i].thief_skill < 40) {
           strcat(rank_txt, "`1T ");
         }
-        if ((unsigned char)lordlist[i].thief_skill < 0x14) {
+        if ((unsigned char)lordlist[i].thief_skill < 20) {
           strcat(rank_txt, "  ");
         }
         strcpy(rank_txt, pad_colored_text(rank_txt, 7));
@@ -831,7 +831,7 @@ void show_inn_people_list(void) /* list: people in the inn              */
       /* step to the next page */
       curplr->list_pos = curplr->list_pos + page;
       curplr->list_pos++;
-      if (acct_cnt >= 0x12) {
+      if (acct_cnt >= 18) {
         break;
       }
 #else
@@ -901,34 +901,34 @@ void show_inn_people_list(void) /* list: people in the inn              */
       strcpy(rank_txt, "");
       /* a mark for each skill: bright from 40, normal from 20, blank
          below */
-      if ((unsigned char)lordlist[i].dk_skill > 0x27) {
+      if ((unsigned char)lordlist[i].dk_skill > 39) {
         strcat(rank_txt, "`%D ");
       }
       if ((unsigned char)lordlist[i].dk_skill > 0x13 &&
-          (unsigned char)lordlist[i].dk_skill < 0x28) {
+          (unsigned char)lordlist[i].dk_skill < 40) {
         strcat(rank_txt, "`0D ");
       }
-      if ((unsigned char)lordlist[i].dk_skill < 0x14) {
+      if ((unsigned char)lordlist[i].dk_skill < 20) {
         strcat(rank_txt, "  ");
       }
-      if ((unsigned char)lordlist[i].mystic_skill > 0x27) {
+      if ((unsigned char)lordlist[i].mystic_skill > 39) {
         strcat(rank_txt, "`%M ");
       }
       if ((unsigned char)lordlist[i].mystic_skill > 0x13 &&
-          (unsigned char)lordlist[i].mystic_skill < 0x28) {
+          (unsigned char)lordlist[i].mystic_skill < 40) {
         strcat(rank_txt, "`5M ");
       }
-      if ((unsigned char)lordlist[i].mystic_skill < 0x14) {
+      if ((unsigned char)lordlist[i].mystic_skill < 20) {
         strcat(rank_txt, "  ");
       }
-      if ((unsigned char)lordlist[i].thief_skill > 0x27) {
+      if ((unsigned char)lordlist[i].thief_skill > 39) {
         strcat(rank_txt, "`%T ");
       }
       if ((unsigned char)lordlist[i].thief_skill > 0x13 &&
-          (unsigned char)lordlist[i].thief_skill < 0x28) {
+          (unsigned char)lordlist[i].thief_skill < 40) {
         strcat(rank_txt, "`1T ");
       }
-      if ((unsigned char)lordlist[i].thief_skill < 0x14) {
+      if ((unsigned char)lordlist[i].thief_skill < 20) {
         strcat(rank_txt, "  ");
       }
       strcpy(rank_txt, pad_colored_text(rank_txt, 7));
@@ -946,7 +946,7 @@ void show_inn_people_list(void) /* list: people in the inn              */
     /* step to the next page */
     curplr->list_pos = curplr->list_pos + page[1];
     curplr->list_pos++;
-    if (acct_cnt >= 0x12) {
+    if (acct_cnt >= 18) {
       goto more;
     }
   }
@@ -1047,9 +1047,9 @@ void write_spouse_news(void) /* daily news about the spouses         */
         "-=-\n",
         path);
     /* a 2 in 10 chance of a divorce or a departure */
-    pick = (int)(rand() * 10L / 0x8000L) + 1;
+    pick = (int)(rand() * 10L / 32768L) + 1;
     if (pick < 3) {
-      if ((int)(rand() * 2L / 0x8000L) + 1 == 1) {
+      if ((int)(rand() * 2L / 32768L) + 1 == 1) {
         /* the first divorce story: the spouse is unfaithful */
         sprintf(text,
                 "  `r4  `r0  `#Violet`2 divorces `0%s`2 for"
@@ -1423,7 +1423,7 @@ void write_spouse_news(void) /* daily news about the spouses         */
 #else
     } else {
       /* one of four happy events, worth experience */
-      roll = (int)(rand() * 4L / 0x8000L) + 1;
+      roll = (int)(rand() * 4L / 32768L) + 1;
       exp = chan_b->level * 100;
       if (roll == 1) {
         /* a quarrel is made up: experience for level x 100 */
@@ -1529,9 +1529,9 @@ void write_spouse_news(void) /* daily news about the spouses         */
         "-=-\n",
         path);
     /* a 2 in 10 chance of a divorce or a departure */
-    pick = (int)(rand() * 10L / 0x8000L) + 1;
+    pick = (int)(rand() * 10L / 32768L) + 1;
     if (pick < 3) {
-      if ((int)(rand() * 2L / 0x8000L) + 1 == 1) {
+      if ((int)(rand() * 2L / 32768L) + 1 == 1) {
         /* the first divorce story: the spouse is unfaithful */
         sprintf(text,
                 "  `r4  `r0  `0Seth Able`2 divorces `0%s`2 for"
@@ -1579,7 +1579,7 @@ void write_spouse_news(void) /* daily news about the spouses         */
       bard_mate = -1;
     } else {
       /* one of four happy events, worth experience */
-      roll = (int)(rand() * 4L / 0x8000L) + 1;
+      roll = (int)(rand() * 4L / 32768L) + 1;
       exp = chan_b->level * 100;
       if (roll == 1) {
         /* a quarrel is made up: experience for level x 100 */
@@ -1722,7 +1722,7 @@ int marriage_bedroom_scene(void) /* the bedroom scene of a marriage      */
   if (curplr->draw_screen == 1 && usrptr->substt == 0x5C) {
     prf("\n");
   }
-  usrptr->substt = 0x5C;
+  usrptr->substt = 92;
   set_menu_keys_for_state();
   if (curplr->draw_screen == 1) {
     /* first call: roll the two moods */
@@ -1730,8 +1730,8 @@ int marriage_bedroom_scene(void) /* the bedroom scene of a marriage      */
     roll1 = random(10) + 1;
     roll2 = random(10) + 1;
 #else
-    roll1 = (int)(rand() * 10L / 0x8000L) + 1;
-    roll2 = (int)(rand() * 10L / 0x8000L) + 1;
+    roll1 = (int)(rand() * 10L / 32768L) + 1;
+    roll2 = (int)(rand() * 10L / 32768L) + 1;
 #endif
     /* the word for how the partner feels (ten of them) */
     if (roll1 == 1) {
@@ -2070,7 +2070,7 @@ int bar_conversation(void) /* the conversation at the bar          */
   char text[300]; /* one line for the file         */
   char path[100]; /* the wisdom file               */
 
-  usrptr->substt = 0xA5;
+  usrptr->substt = 165;
   set_menu_keys_for_state();
   if (curplr->draw_screen == 1) {
     show_prompt_with_figures(usrnum);
@@ -2109,7 +2109,7 @@ int bar_conversation(void) /* the conversation at the bar          */
     append_text_to_file(text, path);
     prf(colour_to_ansi_buf1("\n  `%Wisdom injected."), margv[0]);
     btumil(usrnum, 0);
-    trim_file_to_last_lines(path, 0x12);
+    trim_file_to_last_lines(path, 18);
 #ifdef GCWINNT
     goto tavern; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (tavern). */
 #else
@@ -2120,7 +2120,7 @@ int bar_conversation(void) /* the conversation at the bar          */
   tavern:
     btumil(usrnum, 300);
     prf("\n");
-    usrptr->substt = 0x10B;
+    usrptr->substt = 267;
     set_menu_keys_for_state();
     curplr->input_mode = 1;
     show_prompt_with_figures(usrnum);
@@ -2173,7 +2173,7 @@ int darkcloak_tavern(void) /* the Darkcloak Tavern                 */
 {
   char path[80]; /* the conversation file         */
 
-  usrptr->substt = 0x10B;
+  usrptr->substt = 267;
   set_menu_keys_for_state();
   if (curplr->draw_screen == 1) {
     prfmsg(CLOAK);
@@ -2191,7 +2191,7 @@ int darkcloak_tavern(void) /* the Darkcloak Tavern                 */
       prfmsg(DARKDEF);
       save_print_buffer_to_file(prfbuf, path);
     }
-    usrptr->substt = 0xA5;
+    usrptr->substt = 165;
     set_menu_keys_for_state();
     prfmsg(BARCLR);
     show_text_file_page(path);
@@ -2210,7 +2210,7 @@ int darkcloak_tavern(void) /* the Darkcloak Tavern                 */
 #ifdef GCWINNT
     curplr->gamble_game = random(2) + 1;
 #else
-    curplr->gamble_game = (int)(rand() * 2L / 0x8000L) + 1;
+    curplr->gamble_game = (int)(rand() * 2L / 32768L) + 1;
 #endif
     if (curplr->gamble_game == 1) {
       /* the old man */
@@ -2242,7 +2242,7 @@ int darkcloak_tavern(void) /* the Darkcloak Tavern                 */
     return (talk_with_chance());
   } else if (buf9c12[0] == 'E') {
     /* E: the entry; keep the hot keys for the way back */
-    usrptr->substt = 0x1A;
+    usrptr->substt = 26;
     curplr->pause_substt = CLOAK;
     strcpy(curplr->saved_keys, curplr->menu_keys);
     show_old_mans_rankings();
@@ -2250,7 +2250,7 @@ int darkcloak_tavern(void) /* the Darkcloak Tavern                 */
   } else if ((buf9c12[0] == 'R') | (buf9c12[0] == 'Q')) {
     /* R or Q: leave the tavern */
     prf(colour_to_ansi_buf1("\n\n  `2You bid the happy patrons fairwell.\n"));
-    usrptr->substt = 0xD2;
+    usrptr->substt = 210;
     set_menu_keys_for_state();
     show_prompt_with_figures(usrnum);
 #ifndef GCWINNT
@@ -2388,7 +2388,7 @@ int gamble_with_old_man(void) /* gambling with the old man            */
 #ifdef GCWINNT
       if (random(2) == 0) {
 #else
-      if ((int)(rand() * 2L / 0x8000L) == 0) {
+      if ((int)(rand() * 2L / 32768L) == 0) {
 #endif
         /* the old man gives up and pays the bet */
         prf(colour_to_ansi_buf1("\n  `%THE OLD MAN SULKILY CRAWLS OUT!"));
@@ -2432,7 +2432,7 @@ int gamble_with_old_man(void) /* gambling with the old man            */
 #ifdef GCWINNT
         amt = random(6) + 1;
 #else
-        amt = (int)(rand() * 6L / 0x8000L) + 1;
+        amt = (int)(rand() * 6L / 32768L) + 1;
 #endif
         if (amt == 1) {
           strcpy(thing, "cat urine");
@@ -2465,7 +2465,7 @@ int gamble_with_old_man(void) /* gambling with the old man            */
 #ifdef GCWINNT
         if (random(2) == 0) {
 #else
-        if ((int)(rand() * 2L / 0x8000L) == 0) {
+        if ((int)(rand() * 2L / 32768L) == 0) {
 #endif
           /* the old man throws it away: the player pays */
           prf(
@@ -2507,7 +2507,7 @@ int gamble_with_old_man(void) /* gambling with the old man            */
 #ifdef GCWINNT
         amt = random(6) + 1;
 #else
-        amt = (int)(rand() * 6L / 0x8000L) + 1;
+        amt = (int)(rand() * 6L / 32768L) + 1;
 #endif
         if (amt == 1) {
           strcpy(thing, "cherry coke");
@@ -2544,7 +2544,7 @@ int gamble_with_old_man(void) /* gambling with the old man            */
 #ifdef GCWINNT
         if (random(2) == 0) {
 #else
-        if ((int)(rand() * 2L / 0x8000L) == 0) {
+        if ((int)(rand() * 2L / 32768L) == 0) {
 #endif
           /* one sniff and he faints: the player wins */
           prf(colour_to_ansi_buf1(
@@ -2566,7 +2566,7 @@ int gamble_with_old_man(void) /* gambling with the old man            */
 #ifdef GCWINNT
           if (random(2) == 0) {
 #else
-          if ((int)(rand() * 2L / 0x8000L) == 0) {
+          if ((int)(rand() * 2L / 32768L) == 0) {
 #endif
             /* he likes it, but Chance wins the bet */
             prf(
@@ -2610,7 +2610,7 @@ int gamble_with_old_man(void) /* gambling with the old man            */
     leave:
       /* back to the inn menu: no bet, no game, prompt */
       curplr->input_mode = 1;
-      usrptr->substt = 0x10B;
+      usrptr->substt = 267;
       set_menu_keys_for_state();
       curplr->gamble_game = 0;
       curplr->master_exp = 0;
@@ -2647,7 +2647,7 @@ Original address: 4:3965.
 #endif
 int chance_pick_career(void) /* a question put by Chance             */
 {
-  usrptr->substt = 0x110;
+  usrptr->substt = 272;
   set_menu_keys_for_state();
   if (curplr->draw_screen == 1) {
     prfmsg(GETINT2);
@@ -2661,7 +2661,7 @@ int chance_pick_career(void) /* a question put by Chance             */
     chan_a->skill_class = 1;
     prfmsg(DEATHKN);
   again:
-    usrptr->substt = 0x10D;
+    usrptr->substt = 269;
     set_menu_keys_for_state();
     show_prompt_with_figures(usrnum);
 #ifdef GCWINNT
@@ -2726,7 +2726,7 @@ Original address: 4:3A58.
 #endif
 int talk_with_chance(void) /* the talk with Chance                 */
 {
-  usrptr->substt = 0x10D;
+  usrptr->substt = 269;
   if (curplr->input_mode == 2) {
     /* the typed test line */
     rstrin();
@@ -2768,7 +2768,7 @@ int talk_with_chance(void) /* the talk with Chance                 */
       prf(
           colour_to_ansi_buf1("\n\n  `0\"Ok friend, type in a test line using"
                               " colors.\""));
-      curplr->prompt_msg = 0x10F;
+      curplr->prompt_msg = 271;
       show_prompt_with_figures(usrnum);
       curplr->input_mode = 2;
 #ifdef GCWINNT
@@ -2779,7 +2779,7 @@ int talk_with_chance(void) /* the talk with Chance                 */
       prf(colour_to_ansi_buf1(
               "\n\n  `0\"I'm here anytime you need me, %s`0.\"\n"),
           colour_to_ansi_buf2(curplr->name));
-      usrptr->substt = 0x10B;
+      usrptr->substt = 267;
 #ifdef GCWINNT
 
 #else
@@ -2869,7 +2869,7 @@ void show_old_mans_rankings(void) {
     page = 20;
     btutsw(usrnum, 0);
     strcpy(curplr->menu_keys, "MQ");
-    curplr->prompt_msg = 0x2F;
+    curplr->prompt_msg = 47;
     curplr->last_key = 0xFF;
     if (curplr->list_pos == -1) {
       /* first page: show the heading, clear the table, rank */
@@ -2914,7 +2914,7 @@ void show_old_mans_rankings(void) {
   page[1] = 20;
   btutsw(usrnum, 0);
   strcpy(curplr->menu_keys, "MQ");
-  curplr->prompt_msg = 0x2F;
+  curplr->prompt_msg = 47;
   curplr->last_key = 0xFF;
   if (curplr->list_pos == -1) {
     /* first page: show the heading, clear the table, rank */
@@ -2990,25 +2990,25 @@ void show_old_mans_rankings(void) {
          text is built but not shown, as in the original) */
         strcpy(rank_txt, "");
         /* a mark for each skill: bright from 40, normal from 20 */
-        if ((unsigned char)lordlist[i].dk_skill > 0x27) {
+        if ((unsigned char)lordlist[i].dk_skill > 39) {
           strcat(rank_txt, "`%D");
         }
         if ((unsigned char)lordlist[i].dk_skill > 0x13 &&
-            (unsigned char)lordlist[i].dk_skill < 0x28) {
+            (unsigned char)lordlist[i].dk_skill < 40) {
           strcat(rank_txt, "`0D");
         }
-        if ((unsigned char)lordlist[i].mystic_skill > 0x27) {
+        if ((unsigned char)lordlist[i].mystic_skill > 39) {
           strcat(rank_txt, "`%M");
         }
         if ((unsigned char)lordlist[i].mystic_skill > 0x13 &&
-            (unsigned char)lordlist[i].mystic_skill < 0x28) {
+            (unsigned char)lordlist[i].mystic_skill < 40) {
           strcat(rank_txt, "`5M");
         }
-        if ((unsigned char)lordlist[i].thief_skill > 0x27) {
+        if ((unsigned char)lordlist[i].thief_skill > 39) {
           strcat(rank_txt, "`%T");
         }
         if ((unsigned char)lordlist[i].thief_skill > 0x13 &&
-            (unsigned char)lordlist[i].thief_skill < 0x28) {
+            (unsigned char)lordlist[i].thief_skill < 40) {
           strcat(rank_txt, "`1T");
         }
         strcpy(rank_txt, pad_colored_text(rank_txt, 7));
@@ -3030,7 +3030,7 @@ void show_old_mans_rankings(void) {
       /* step to the next page */
       curplr->list_pos = curplr->list_pos + page;
       curplr->list_pos++;
-      if (acct_cnt >= 0x12) {
+      if (acct_cnt >= 18) {
         break;
       }
 #else
@@ -3124,25 +3124,25 @@ void show_old_mans_rankings(void) {
          text is built but not shown, as in the original) */
       strcpy(rank_txt, "");
       /* a mark for each skill: bright from 40, normal from 20 */
-      if ((unsigned char)lordlist[i].dk_skill > 0x27) {
+      if ((unsigned char)lordlist[i].dk_skill > 39) {
         strcat(rank_txt, "`%D");
       }
       if ((unsigned char)lordlist[i].dk_skill > 0x13 &&
-          (unsigned char)lordlist[i].dk_skill < 0x28) {
+          (unsigned char)lordlist[i].dk_skill < 40) {
         strcat(rank_txt, "`0D");
       }
-      if ((unsigned char)lordlist[i].mystic_skill > 0x27) {
+      if ((unsigned char)lordlist[i].mystic_skill > 39) {
         strcat(rank_txt, "`%M");
       }
       if ((unsigned char)lordlist[i].mystic_skill > 0x13 &&
-          (unsigned char)lordlist[i].mystic_skill < 0x28) {
+          (unsigned char)lordlist[i].mystic_skill < 40) {
         strcat(rank_txt, "`5M");
       }
-      if ((unsigned char)lordlist[i].thief_skill > 0x27) {
+      if ((unsigned char)lordlist[i].thief_skill > 39) {
         strcat(rank_txt, "`%T");
       }
       if ((unsigned char)lordlist[i].thief_skill > 0x13 &&
-          (unsigned char)lordlist[i].thief_skill < 0x28) {
+          (unsigned char)lordlist[i].thief_skill < 40) {
         strcat(rank_txt, "`1T");
       }
       strcpy(rank_txt, pad_colored_text(rank_txt, 7));
@@ -3164,7 +3164,7 @@ void show_old_mans_rankings(void) {
     /* step to the next page */
     curplr->list_pos = curplr->list_pos + page[1];
     curplr->list_pos++;
-    if (acct_cnt >= 0x12) {
+    if (acct_cnt >= 18) {
       goto more;
     }
   }
@@ -3489,7 +3489,7 @@ int bank_menu(void) /* the bank                             */
   char path[100];     /* the receiver's mail file     */
   char note[200];     /* the text of the bank note    */
 
-  usrptr->substt = 0x44;
+  usrptr->substt = 68;
   /* the gold in hand and in the bank, with commas, for the prompts */
   bal = chan_a->gold;
   strcpy(gold_txt, format_with_commas(bal));
@@ -3536,7 +3536,7 @@ int bank_menu(void) /* the bank                             */
       show_prompt_with_figures(usrnum);
     }
     /* withdraw (sub-state 0xA) */
-    if (curplr->state == 0xA) {
+    if (curplr->state == 10) {
       /* an amount of 1 means all the gold in the bank */
       if (amt == 1) {
         amt = chan_a->bank_gold;
@@ -3567,7 +3567,7 @@ int bank_menu(void) /* the bank                             */
       show_prompt_with_figures(usrnum);
     }
     /* transfer (sub-state 0xF): the amount to send */
-    if (curplr->state == 0xF) {
+    if (curplr->state == 15) {
       /* an amount of 1 means all the gold in the bank */
       if (amt == 1) {
         amt = chan_a->bank_gold;
@@ -3606,7 +3606,7 @@ int bank_menu(void) /* the bank                             */
       prf(
           colour_to_ansi_buf1("\n  `0\"And who would you like to send this"
                               " to?\"\n"));
-      curplr->state = 0x14;
+      curplr->state = 20;
       curplr->transfer_gold = amt;
       prompt_for_player_name();
       return (1);
@@ -3648,7 +3648,7 @@ int bank_menu(void) /* the bank                             */
   if ((buf9c12[0] == 'Q') | (buf9c12[0] == 'R')) {
     /* back to the town square */
     curplr->state = 0;
-    usrptr->substt = 0x11A;
+    usrptr->substt = 282;
     curplr->draw_screen = 1;
     return (main_menu_command());
   }
@@ -3665,7 +3665,7 @@ int bank_menu(void) /* the bank                             */
     prfmsg(BANKWITH, gold_txt, bank_txt);
     curplr->input_mode = 2;
     curplr->prompt_msg = BANKWITH;
-    curplr->state = 0xA;
+    curplr->state = 10;
     return (1);
   }
   if (buf9c12[0] == 'T') {
@@ -3680,7 +3680,7 @@ int bank_menu(void) /* the bank                             */
     prfmsg(BANKTRAN, gold_txt, bank_txt);
     curplr->prompt_msg = BANKTRAN;
     curplr->input_mode = 2;
-    curplr->state = 0xF;
+    curplr->state = 15;
 #ifdef GCWINNT
 
     return 1;
@@ -3739,7 +3739,7 @@ int start_forest_fight(          /* start a fight with an enemy          */
     n = n + area * 11 - 11;
     sprintf(path, "RTSLORD%s\\LENEMY.DAT", LORD_INSTANCE);
 #else
-    n = (int)(rand() * 10L / 0x8000L) + 1;
+    n = (int)(rand() * 10L / 32768L) + 1;
     n = (area - 1) * 11 + n;
     sprintf(path, "RTSLORD%s\\LENEMY.DAT", GAME_NO);
 #endif
@@ -3778,14 +3778,14 @@ int start_forest_fight(          /* start a fight with an enemy          */
   curplr->acct_b = -1;
   /* show the enemy and start the fight */
   prfmsg(FIGHT, curplr->foe_name);
-  usrptr->substt = 0xEE;
+  usrptr->substt = 238;
   curplr->draw_screen = 1;
   flush_output(usrnum);
   /* one in ten: the enemy surprises the player */
 #ifdef GCWINNT
   if (random(10) == 1) {
 #else
-  if ((int)(rand() * 10L / 0x8000L) == 1) {
+  if ((int)(rand() * 10L / 32768L) == 1) {
 #endif
     prf(colour_to_ansi_buf1("  `0%s `2surprises you!\r\r"), curplr->foe_name);
     monster_hits_back();
@@ -4606,12 +4606,12 @@ int healer_menu(void) /* the healer                           */
     /* first call: nothing to heal, or the screen */
     if (chan_a->hit_points == chan_a->max_hit_points) {
       prfmsg(HEALFINE);
-      usrptr->substt = 0x11A;
+      usrptr->substt = 282;
       curplr->pause_due = 1;
       set_menu_keys_for_state();
       curplr->draw_screen = 0;
       if (curplr->state == 1) {
-        usrptr->substt = 0xD2;
+        usrptr->substt = 210;
         curplr->pause_due = 1;
         set_menu_keys_for_state();
         curplr->draw_screen = 0;
@@ -4660,11 +4660,11 @@ int healer_menu(void) /* the healer                           */
   }
   if ((buf9c12[0] == 'Q') | (buf9c12[0] == 'R')) {
     /* Q or R: leave */
-    usrptr->substt = 0x11A;
+    usrptr->substt = 282;
     curplr->draw_screen = 1;
     if (curplr->state == 1) {
       prfmsg(CLEAR);
-      usrptr->substt = 0xD2;
+      usrptr->substt = 210;
       set_menu_keys_for_state();
       show_prompt_with_figures(usrnum);
       curplr->draw_screen = 0;
@@ -4696,9 +4696,9 @@ int healer_menu(void) /* the healer                           */
     if (chan_a->hit_points == chan_a->max_hit_points) {
       /* whole again: back to the town square or the shop */
       curplr->draw_screen = 1;
-      usrptr->substt = 0x11A;
+      usrptr->substt = 282;
       if (curplr->state == 1) {
-        usrptr->substt = 0xD2;
+        usrptr->substt = 210;
       }
       curplr->pause_due = 1;
 #ifdef GCWINNT
@@ -4749,9 +4749,9 @@ int sysop_editor_menu(void) /* the sysop's editor menu              */
 
   if (curplr->draw_screen == 1) {
     /* first call: prompt and hot keys */
-    curplr->prompt_msg = 0xF9;
+    curplr->prompt_msg = 249;
     show_prompt_with_figures(usrnum);
-    usrptr->substt = 0xF9;
+    usrptr->substt = 249;
     curplr->draw_screen = 0;
     curplr->input_mode = 1;
     strcpy(curplr->menu_keys, "QXPGSKIU");
@@ -4847,7 +4847,7 @@ int bar_wisdom_wall(void) /* the wall of wisdom at the bar        */
   char path[80];  /* the wisdom file               */
   char text[300]; /* one line for the file         */
 
-  usrptr->substt = 0xA7;
+  usrptr->substt = 167;
   set_menu_keys_for_state();
   if (curplr->draw_screen == 1) {
     show_prompt_with_figures(usrnum);
@@ -4887,7 +4887,7 @@ int bar_wisdom_wall(void) /* the wall of wisdom at the bar        */
     append_text_to_file(text, path);
     prf(colour_to_ansi_buf1("\n  `%Wisdom injected."), margv[0]);
     btumil(usrnum, 0);
-    trim_file_to_last_lines(path, 0x12);
+    trim_file_to_last_lines(path, 18);
 #ifdef GCWINNT
     goto bar; /* (sic) BCC32 enters this shared block inside another arm; hoisting changes fallthrough and branch displacements (bar). */
 #else
@@ -4897,7 +4897,7 @@ int bar_wisdom_wall(void) /* the wall of wisdom at the bar        */
     /* C: back to the bar screen */
   bar:
     prf("\n");
-    usrptr->substt = 0xCF;
+    usrptr->substt = 207;
     set_menu_keys_for_state();
     show_prompt_with_figures(usrnum);
 #ifdef GCWINNT
@@ -4953,7 +4953,7 @@ int inn_menu(void) /* the inn: keys of the inn screen      */
 {
   char path[80]; /* BAR.TXT, the wall of wisdom   */
 
-  usrptr->substt = 0xCF;
+  usrptr->substt = 207;
   set_menu_keys_for_state();
   if (curplr->draw_screen == 1) {
     /* first call: the inn screen for a man or a woman */
@@ -4970,7 +4970,7 @@ int inn_menu(void) /* the inn: keys of the inn screen      */
   } else if ((buf9c12[0] == 'Q') | (buf9c12[0] == 'R')) {
     /* Q or R: leave */
     if (chan_a->expert_mode != 0) {
-      usrptr->substt = 0x11A;
+      usrptr->substt = 282;
       curplr->draw_screen = 0;
       set_menu_keys_for_state();
       prf("\n");
@@ -5069,7 +5069,7 @@ int inn_menu(void) /* the inn: keys of the inn screen      */
     } else {
       prf(colour_to_ansi_buf1(
           "\n\n  `2The bartender signals you to follow him."));
-      usrptr->substt = 0x8F;
+      usrptr->substt = 143;
       set_menu_keys_for_state();
       curplr->draw_screen = 1;
       return (tavern_talk_menu());
@@ -5085,18 +5085,18 @@ int inn_menu(void) /* the inn: keys of the inn screen      */
 #ifdef GCWINNT
       prfmsg(BAR1 + random(5));
 #else
-      prfmsg(BAR1 + (int)(rand() * 5L / 0x8000L));
+      prfmsg(BAR1 + (int)(rand() * 5L / 32768L));
 #endif
       save_print_buffer_to_file(prfbuf, path);
     }
-    usrptr->substt = 0xA7;
+    usrptr->substt = 167;
     set_menu_keys_for_state();
     prfmsg(BARCLR);
     show_text_file_page(path);
     return (bar_wisdom_wall());
   } else if (buf9c12[0] == 'D') {
     /* D: the daily log */
-    curplr->state = 0x29;
+    curplr->state = 41;
     curplr->draw_screen = 1;
     return (daily_log_screens());
   }
@@ -5265,7 +5265,7 @@ void show_warrior_list(void) /* list of the warriors                 */
     page = 20;
     btutsw(usrnum, 0);
     strcpy(curplr->menu_keys, "MQ");
-    curplr->prompt_msg = 0x2F;
+    curplr->prompt_msg = 47;
     curplr->last_key = 0xFF;
     if (last_acct == -1) {
       prfmsg(LISTWAR, ver_major, ver_minor);
@@ -5278,7 +5278,7 @@ void show_warrior_list(void) /* list of the warriors                 */
   page[1] = 20;
   btutsw(usrnum, 0);
   strcpy(curplr->menu_keys, "MQ");
-  curplr->prompt_msg = 0x2F;
+  curplr->prompt_msg = 47;
   curplr->last_key = 0xFF;
   if (last_acct == -1) {
     prfmsg(LISTWAR, ver_major, ver_minor);
@@ -5401,34 +5401,34 @@ void show_warrior_list(void) /* list of the warriors                 */
         strcpy(rank_txt, "");
         /* a mark for each skill: bright from 40, normal from 20, blank
          below */
-        if ((unsigned char)lordlist[i].dk_skill > 0x27) {
+        if ((unsigned char)lordlist[i].dk_skill > 39) {
           strcat(rank_txt, "`%D ");
         }
         if ((unsigned char)lordlist[i].dk_skill > 0x13 &&
-            (unsigned char)lordlist[i].dk_skill < 0x28) {
+            (unsigned char)lordlist[i].dk_skill < 40) {
           strcat(rank_txt, "`0D ");
         }
-        if ((unsigned char)lordlist[i].dk_skill < 0x14) {
+        if ((unsigned char)lordlist[i].dk_skill < 20) {
           strcat(rank_txt, "  ");
         }
-        if ((unsigned char)lordlist[i].mystic_skill > 0x27) {
+        if ((unsigned char)lordlist[i].mystic_skill > 39) {
           strcat(rank_txt, "`%M ");
         }
         if ((unsigned char)lordlist[i].mystic_skill > 0x13 &&
-            (unsigned char)lordlist[i].mystic_skill < 0x28) {
+            (unsigned char)lordlist[i].mystic_skill < 40) {
           strcat(rank_txt, "`5M ");
         }
-        if ((unsigned char)lordlist[i].mystic_skill < 0x14) {
+        if ((unsigned char)lordlist[i].mystic_skill < 20) {
           strcat(rank_txt, "  ");
         }
-        if ((unsigned char)lordlist[i].thief_skill > 0x27) {
+        if ((unsigned char)lordlist[i].thief_skill > 39) {
           strcat(rank_txt, "`%T ");
         }
         if ((unsigned char)lordlist[i].thief_skill > 0x13 &&
-            (unsigned char)lordlist[i].thief_skill < 0x28) {
+            (unsigned char)lordlist[i].thief_skill < 40) {
           strcat(rank_txt, "`1T ");
         }
-        if ((unsigned char)lordlist[i].thief_skill < 0x14) {
+        if ((unsigned char)lordlist[i].thief_skill < 20) {
           strcat(rank_txt, "  ");
         }
         strcpy(rank_txt, pad_colored_text(rank_txt, 7));
@@ -5448,7 +5448,7 @@ void show_warrior_list(void) /* list of the warriors                 */
       /* step to the next page */
       curplr->list_pos = curplr->list_pos + page;
       curplr->list_pos++;
-      if (acct_cnt >= 0x12) {
+      if (acct_cnt >= 18) {
         break;
       }
 #else
@@ -5518,34 +5518,34 @@ void show_warrior_list(void) /* list of the warriors                 */
       strcpy(rank_txt, "");
       /* a mark for each skill: bright from 40, normal from 20, blank
          below */
-      if ((unsigned char)lordlist[i].dk_skill > 0x27) {
+      if ((unsigned char)lordlist[i].dk_skill > 39) {
         strcat(rank_txt, "`%D ");
       }
       if ((unsigned char)lordlist[i].dk_skill > 0x13 &&
-          (unsigned char)lordlist[i].dk_skill < 0x28) {
+          (unsigned char)lordlist[i].dk_skill < 40) {
         strcat(rank_txt, "`0D ");
       }
-      if ((unsigned char)lordlist[i].dk_skill < 0x14) {
+      if ((unsigned char)lordlist[i].dk_skill < 20) {
         strcat(rank_txt, "  ");
       }
-      if ((unsigned char)lordlist[i].mystic_skill > 0x27) {
+      if ((unsigned char)lordlist[i].mystic_skill > 39) {
         strcat(rank_txt, "`%M ");
       }
       if ((unsigned char)lordlist[i].mystic_skill > 0x13 &&
-          (unsigned char)lordlist[i].mystic_skill < 0x28) {
+          (unsigned char)lordlist[i].mystic_skill < 40) {
         strcat(rank_txt, "`5M ");
       }
-      if ((unsigned char)lordlist[i].mystic_skill < 0x14) {
+      if ((unsigned char)lordlist[i].mystic_skill < 20) {
         strcat(rank_txt, "  ");
       }
-      if ((unsigned char)lordlist[i].thief_skill > 0x27) {
+      if ((unsigned char)lordlist[i].thief_skill > 39) {
         strcat(rank_txt, "`%T ");
       }
       if ((unsigned char)lordlist[i].thief_skill > 0x13 &&
-          (unsigned char)lordlist[i].thief_skill < 0x28) {
+          (unsigned char)lordlist[i].thief_skill < 40) {
         strcat(rank_txt, "`1T ");
       }
-      if ((unsigned char)lordlist[i].thief_skill < 0x14) {
+      if ((unsigned char)lordlist[i].thief_skill < 20) {
         strcat(rank_txt, "  ");
       }
       strcpy(rank_txt, pad_colored_text(rank_txt, 7));
@@ -5563,7 +5563,7 @@ void show_warrior_list(void) /* list of the warriors                 */
     /* step to the next page */
     curplr->list_pos = curplr->list_pos + page[1];
     curplr->list_pos++;
-    if (acct_cnt >= 0x12) {
+    if (acct_cnt >= 18) {
       goto more;
     }
   }
@@ -5617,7 +5617,7 @@ int sysop_cleanup_menu(void) /* sysop clean-up menu                  */
 
   if (curplr->draw_screen == 1) {
     /* first call: show the prompt */
-    usrptr->substt = 0x102;
+    usrptr->substt = 258;
     set_menu_keys_for_state();
     curplr->draw_screen = 0;
     show_prompt_with_figures(usrnum);
@@ -5738,7 +5738,7 @@ int jabber_room_command(void) /* chat room of the inn: commands       */
 
   /* the chat room of the inn is state 0x75; show its menu keys and let
      the player type lines of up to 300 characters */
-  usrptr->substt = 0x75;
+  usrptr->substt = 117;
   set_menu_keys_for_state();
   btumil(usrnum, 300);
   /* point the current player and channel pointers at this caller again */
@@ -5753,15 +5753,15 @@ int jabber_room_command(void) /* chat room of the inn: commands       */
     flush_output(usrnum);
     /* a player who was not in the room yet is marked as in it (state
        0xC3), with nobody challenged and nobody whispered to */
-    if (curplr->state != 0xC3) {
-      curplr->state = 0xC3;
+    if (curplr->state != 195) {
+      curplr->state = 195;
       curplr->acct_b = -1;
       curplr->whisper_acct = -1;
       /* one of three arrival lines is picked at random */
 #ifdef GCWINNT
       pick = random(3);
 #else
-      pick = (int)(rand() * 3L / 0x8000L);
+      pick = (int)(rand() * 3L / 32768L);
 #endif
       /* a player without a body (a ghost, +0x9A set) arrives in
          his own way */
@@ -6013,15 +6013,15 @@ int jabber_room_command(void) /* chat room of the inn: commands       */
             othplr = ptrblok(plrblock, slot);
             /* both players are in the duel state 0xC4
                now, each pointing at the other's channel */
-            othplr->state = 0xC4;
-            curplr->state = 0xC4;
+            othplr->state = 196;
+            curplr->state = 196;
             othplr->input_mode = 1;
             othplr->foe_chan = usrnum;
             curplr->foe_chan = slot;
             othplr->reread_record = 1;
             /* the opponent's echo is turned off */
             btuech(slot, 0);
-            othplr->last_key = 0x2A;
+            othplr->last_key = 42;
             /* the opponent is shown the accept screen,
                then the duel begins */
             prfmsg(ACCEPT);
@@ -6580,7 +6580,7 @@ int jabber_room_command(void) /* chat room of the inn: commands       */
 #ifdef GCWINNT
     pick = random(2);
 #else
-    pick = (int)(rand() * 2L / 0x8000L);
+    pick = (int)(rand() * 2L / 32768L);
 #endif
     /* a ghost leaves the whole realm (the routine returns 0) */
     if (chan_a->dead > 0) {
@@ -6627,7 +6627,7 @@ int jabber_room_command(void) /* chat room of the inn: commands       */
         break;
     }
     /* back to the inn screen */
-    usrptr->substt = 0xCF;
+    usrptr->substt = 207;
     set_menu_keys_for_state();
     show_prompt_with_figures(usrnum);
     flush_output(usrnum);
