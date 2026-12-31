@@ -18,7 +18,7 @@ sys.dont_write_bytecode = True
 from ne import NE
 
 SRC, WORK = HERE.parent / 'src', HERE / 'work'
-KIT = Path.home().joinpath('agent/dedos') / 'research/wg200-patches'
+KIT = Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'research/wg200-patches'
 ORIG_ZIP = Path.home().joinpath('Claude/ibw/bbs/software/MAJORBBS-WORLDGROUP/2 Modules/Games/'
                 'T-LORD 2/T-LORD 2 1.26 DOS.zip')
 MOUNTS = {
