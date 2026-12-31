@@ -34,7 +34,6 @@ words (+0x27B for the inn chat room, otherwise the sub-state +0x243), the
 default being the adventuring text; a player who is inside another
 module is shown as in an IGM.  The line gives the marker, the padded
 name, the time field (+0x26E), the level and the place.
-Original address: 0x0041D350.
 */
 #else
 /*
@@ -49,7 +48,6 @@ words (+0x27B for the inn chat room, otherwise the sub-state +0x243), the
 default being the adventuring text; a player who is inside another
 module is shown as in an IGM.  The line gives the marker, the padded
 name, the time field (+0x26E), the level and the place.
-Original address: 4:0000.
 */
 #endif
 void show_online_list(void) /* show the online list                 */
@@ -252,7 +250,6 @@ key to go on (PAUSE1).
 elements of one local array, as in 3:C7E7, and the tests that skip an
 entry form one condition: separate "continue" statements made the
 compiler keep the entry's address in a register (4:10BB).
-Original address: 0x0041D9C1.
 */
 #else
 /*
@@ -277,7 +274,6 @@ Compiler note: the page size and a constant zero are the two
 elements of one local array, as in 3:C7E7, and the tests that skip an
 entry form one condition: separate "continue" statements made the
 compiler keep the entry's address in a register (4:10BB).
-Original address: 4:08DF.
 */
 #endif
 void show_field_people_list(void) /* list: people in the field            */
@@ -621,7 +617,6 @@ entry: a list entry is left out when its +0x40 is 5, when its +0x3F is 0,
 or when its +0x3F is 5 and the player is on line.  The other steps are
 the same: rank by the figure at +0x34, show a page of WHOBDY lines, step
 on with PAUSE1, and put back the sub-state saved at +0x245 at the end.
-Original address: 0x0041E059.
 */
 #else
 /*
@@ -631,7 +626,6 @@ entry: a list entry is left out when its +0x40 is 5, when its +0x3F is 0,
 or when its +0x3F is 5 and the player is on line.  The other steps are
 the same: rank by the figure at +0x34, show a page of WHOBDY lines, step
 on with PAUSE1, and put back the sub-state saved at +0x245 at the end.
-Original address: 4:10BB.
 */
 #endif
 void show_inn_people_list(void) /* list: people in the inn              */
@@ -986,7 +980,6 @@ told to the player.  The record is then saved.
 after the buffers and never read again; the compiler keeps it in a
 register (mov dx,ax before the compare), which a bare comparison of the
 expression does not give.
-Original address: 0x0041E6DF.
 */
 #else
 /*
@@ -1009,7 +1002,6 @@ Compiler note: the first roll sits in a local that is declared
 after the buffers and never read again; the compiler keeps it in a
 register (mov dx,ax before the compare), which a bare comparison of the
 expression does not give.
-Original address: 4:1886.
 */
 #endif
 void write_spouse_news(void) /* daily news about the spouses         */
@@ -1688,7 +1680,6 @@ shows JABP2, sets the state 5000 and restores the menu keys.  Any
 other key is ignored.
 (sic) BCC32 note: the B arm jumps into the A arm's ending (goto),
 as the original does; the ending is not written a second time.
-Original address: 0x0041F14F.
 */
 #else
 /*
@@ -1708,7 +1699,6 @@ shows JABP2, sets the state 5000 and restores the menu keys.  Any
 other key is ignored.
 Compiler note: the B arm jumps into the A arm's ending (goto),
 as the original does; the ending is not written a second time.
-Original address: 4:22CF.
 */
 #endif
 int marriage_bedroom_scene(void) /* the bedroom scene of a marriage      */
@@ -1886,7 +1876,6 @@ wordings used in turn.  Only the first of each pair is shown (the
 partner's link points at a higher index).  A link of -2 prints that the
 player is the property of the bard, a link of -3 that the player
 belongs to the barmaid.  Nobody married gives one line of its own.
-Original address: 0x0041F712.
 */
 #else
 /*
@@ -1897,7 +1886,6 @@ wordings used in turn.  Only the first of each pair is shown (the
 partner's link points at a higher index).  A link of -2 prints that the
 player is the property of the bard, a link of -3 that the player
 belongs to the barmaid.  Nobody married gives one line of its own.
-Original address: 4:2894.
 */
 #endif
 void list_marriages(void) /* list: who is married to whom         */
@@ -2048,7 +2036,6 @@ appended to CLOAK.TXT under the player's name ("Wisdom injected.") and
 the file is trimmed to its last 18 lines.  Both go back to the tavern
 (the key C does so too).  The key A starts a new line: +0x3BC is set to
 2 and the prompt BARSAY asks for it.
-Original address: 0x0041F94B.
 */
 #else
 /*
@@ -2062,7 +2049,6 @@ appended to CLOAK.TXT under the player's name ("Wisdom injected.") and
 the file is trimmed to its last 18 lines.  Both go back to the tavern
 (the key C does so too).  The key A starts a new line: +0x3BC is set to
 2 and the prompt BARSAY asks for it.
-Original address: 4:2B08.
 */
 #endif
 int bar_conversation(void) /* the conversation at the bar          */
@@ -2153,7 +2139,6 @@ or Chance as the opponent, +0x3BC becomes 2 and the gamble prompt is
 shown); T talks to Chance, the bartender (state 0x10D, function 4:3A58);
 E is the entry of the next screen (state 0x1A, keys saved, function
 4:3C7D); R or Q leaves for the armour shop (state 0xD2).
-Original address: 0x0041FBA8.
 */
 #else
 /*
@@ -2166,7 +2151,6 @@ or Chance as the opponent, +0x3BC becomes 2 and the gamble prompt is
 shown); T talks to Chance, the bartender (state 0x10D, function 4:3A58);
 E is the entry of the next screen (state 0x1A, keys saved, function
 4:3C7D); R or Q leaves for the armour shop (state 0xD2).
-Original address: 4:2D93.
 */
 #endif
 int darkcloak_tavern(void) /* the Darkcloak Tavern                 */
@@ -2282,7 +2266,6 @@ inside the leaving arm, as in the original (a goto from each of them);
 the label again shares the start-of-game lines between the first call
 and the accepted bet.  The gold updates are written out in each arm and
 the compiler merges them.
-Original address: 0x0041FE40.
 */
 #else
 /*
@@ -2306,7 +2289,6 @@ inside the leaving arm, as in the original (a goto from each of them);
 the label again shares the start-of-game lines between the first call
 and the accepted bet.  The gold updates are written out in each arm and
 the compiler merges them.
-Original address: 4:30C6.
 */
 #endif
 int gamble_with_old_man(void) /* gambling with the old man            */
@@ -2630,7 +2612,6 @@ message DEATHKN, DABBLE or THIEF; then the state becomes 0x10D (the talk
 with Chance).  Always returns 1.
 (sic) BCC32 note: D and L jump back into the K arm's ending (goto),
 as the original does.
-Original address: 0x00420562.
 */
 #else
 /*
@@ -2642,7 +2623,6 @@ message DEATHKN, DABBLE or THIEF; then the state becomes 0x10D (the talk
 with Chance).  Always returns 1.
 Compiler note: D and L jump back into the K arm's ending (goto),
 as the original does.
-Original address: 4:3965.
 */
 #endif
 int chance_pick_career(void) /* a question put by Chance             */
@@ -2705,7 +2685,6 @@ goes back to the inn menu (state 0x10B).  Returns 1.
 (sic) BCC32 note: the first call and T end with their own return(1),
 which keeps the compiler from merging their prompt with the one of R or
 Q; the typed line and R or Q share the menu lines through the label again.
-Original address: 0x00420646.
 */
 #else
 /*
@@ -2721,7 +2700,6 @@ goes back to the inn menu (state 0x10B).  Returns 1.
 Compiler note: the first call and T end with their own return(1),
 which keeps the compiler from merging their prompt with the one of R or
 Q; the typed line and R or Q share the menu lines through the label again.
-Original address: 4:3A58.
 */
 #endif
 int talk_with_chance(void) /* the talk with Chance                 */
@@ -2815,7 +2793,6 @@ restored.  A long list asks for a key to go on (PAUSE1).
 (sic) BCC32 note: the page size and a constant zero are the two
 elements of one local array, as in 4:08DF, and the tests that skip an
 entry form one condition.
-Original address: 0x00420813.
 */
 #else
 /*
@@ -2840,7 +2817,6 @@ restored.  A long list asks for a key to go on (PAUSE1).
 Compiler note: the page size and a constant zero are the two
 elements of one local array, as in 4:08DF, and the tests that skip an
 entry form one condition.
-Original address: 4:3C7D.
 */
 #endif
 void show_old_mans_rankings(void) {
@@ -3188,14 +3164,12 @@ more:
 The table of the armour shop: armour number 1 to 15 gives the name
 (copied to NAME), the price (a long) and the defence value.  An unknown
 number changes nothing.
-Original address: 0x00420EE0.
 */
 #else
 /*
 The table of the armour shop: armour number 1 to 15 gives the name
 (copied to NAME), the price (a long) and the defence value.  An unknown
 number changes nothing.
-Original address: 4:4490.
 */
 #endif
 void armour_table(              /* armour number to its data            */
@@ -3307,14 +3281,12 @@ void armour_table(              /* armour number to its data            */
 The table of the weapon shop, twin of the armour table: weapon number 1
 to 15 gives the name (copied to NAME), the price (a long) and the
 attack value.  An unknown number changes nothing.
-Original address: 0x004210F2.
 */
 #else
 /*
 The table of the weapon shop, twin of the armour table: weapon number 1
 to 15 gives the name (copied to NAME), the price (a long) and the
 attack value.  An unknown number changes nothing.
-Original address: 4:4752.
 */
 #endif
 void weapon_table(             /* weapon number to its data            */
@@ -3451,7 +3423,6 @@ returns for Q and R).
 (sic) BCC32 note: the original has no else between the first-call
 arm and the amount arms; each arm that finishes the call says
 return(1) and the compiler merges the shared ending.
-Original address: 0x00421304.
 */
 #else
 /*
@@ -3475,7 +3446,6 @@ returns for Q and R).
 Compiler note: the original has no else between the first-call
 arm and the amount arms; each arm that finishes the call says
 return(1) and the compiler merges the shared ending.
-Original address: 4:4A14.
 */
 #endif
 int bank_menu(void) /* the bank                             */
@@ -3702,7 +3672,6 @@ fight starts (state 0xEE).  One time in ten the enemy surprises the
 player and hits first, which may kill the player; otherwise the player
 has the first strike.  Returns 0 when LENEMY.DAT cannot be opened, else
 what the fight routine returns.
-Original address: 0x004218C7.
 */
 #else
 /*
@@ -3717,7 +3686,6 @@ fight starts (state 0xEE).  One time in ten the enemy surprises the
 player and hits first, which may kill the player; otherwise the player
 has the first strike.  Returns 0 when LENEMY.DAT cannot be opened, else
 what the fight routine returns.
-Original address: 4:5242.
 */
 #endif
 int start_forest_fight(          /* start a fight with an enemy          */
@@ -3811,7 +3779,6 @@ player's name ("... is the ugliest person in the realm. Easily.").
 There are two complete tables, one for each sex, of 101 texts each.
 (sic) BCC32 note: the first table is the then-part and the second
 the else-part of one if; no arm returns early.
-Original address: 0x00421AC6.
 */
 #else
 /*
@@ -3824,7 +3791,6 @@ player's name ("... is the ugliest person in the realm. Easily.").
 There are two complete tables, one for each sex, of 101 texts each.
 Compiler note: the first table is the then-part and the second
 the else-part of one if; no arm returns early.
-Original address: 4:5556.
 */
 #endif
 void describe_looks(int sex,    /* 0 for a man                  */
@@ -4563,7 +4529,6 @@ pay for (HEALPOOR); a good amount is paid for and added to the hit
 points (HEALALL).  The keys: Q or R leave (back to the town square, or
 to the armour shop), C asks how many points to heal (HEALHOW) and H
 heals as many as the player can pay for, up to the maximum.
-Original address: 0x00422B81.
 */
 #else
 /*
@@ -4580,7 +4545,6 @@ pay for (HEALPOOR); a good amount is paid for and added to the hit
 points (HEALALL).  The keys: Q or R leave (back to the town square, or
 to the armour shop), C asks how many points to heal (HEALHOW) and H
 heals as many as the player can pay for, up to the maximum.
-Original address: 4:6857.
 */
 #endif
 int healer_menu(void) /* the healer                           */
@@ -4723,7 +4687,6 @@ armour, U runs the editor at 4:838B, I the list of in-game modules, and
 P edits a player: when PLAYER.DAT exists the record is read (+0x277 is
 cleared first) and the editor of 2:653E starts, otherwise "No
 PLAYER.DAT found" is shown.
-Original address: 0x0042305D.
 */
 #else
 /*
@@ -4736,7 +4699,6 @@ armour, U runs the editor at 4:838B, I the list of in-game modules, and
 P edits a player: when PLAYER.DAT exists the record is read (+0x277 is
 cleared first) and the editor of 2:653E starts, otherwise "No
 PLAYER.DAT found" is shown.
-Original address: 4:6F74.
 */
 #endif
 int sysop_editor_menu(void) /* the sysop's editor menu              */
@@ -4825,7 +4787,6 @@ is appended to BAR.TXT under the player's name ("Wisdom injected.")
 after which the file is trimmed to its last 18 lines.  Both go back to
 the bar screen (state 0xCF; the key C does so too).  The key A starts a
 new line: +0x3BC is set to 2 and the prompt BARSAY asks for it.
-Original address: 0x004231F3.
 */
 #else
 /*
@@ -4839,7 +4800,6 @@ is appended to BAR.TXT under the player's name ("Wisdom injected.")
 after which the file is trimmed to its last 18 lines.  Both go back to
 the bar screen (state 0xCF; the key C does so too).  The key A starts a
 new line: +0x3BC is set to 2 and the prompt BARSAY asks for it.
-Original address: 4:71B5.
 */
 #endif
 int bar_wisdom_wall(void) /* the wall of wisdom at the bar        */
@@ -4931,7 +4891,6 @@ refusal), G rents a room, T talks to the bartender (a first level
 player is turned away), C reads the wall of wisdom (BAR.TXT is
 created from one of five starting lines when it is missing) and D
 shows the daily log.
-Original address: 0x00423422.
 */
 #else
 /*
@@ -4946,7 +4905,6 @@ refusal), G rents a room, T talks to the bartender (a first level
 player is turned away), C reads the wall of wisdom (BAR.TXT is
 created from one of five starting lines when it is missing) and D
 shows the daily log.
-Original address: 4:7416.
 */
 #endif
 int inn_menu(void) /* the inn: keys of the inn screen      */
@@ -5112,7 +5070,6 @@ a tie goes to the higher level (+0x3A), and a tie of those to the
 larger long at +0x34.  The entry's sex byte (+0x15) picks the title
 (0 is a King).  Returns the index of the entry, or 0 with "Nobody!"
 when the path of BAR.TXT, which is built first and never used, is null.
-Original address: 0x00423899.
 */
 int find_king_or_queen(char *out) /* find the ruler, King or Queen        */
 #else
@@ -5124,7 +5081,6 @@ a tie goes to the higher level (+0x3A), and a tie of those to the
 larger long at +0x34.  The entry's sex byte (+0x15) picks the title
 (0 is a King).  Returns the index of the entry, or 0 with "Nobody!"
 when the path of BAR.TXT, which is built first and never used, is null.
-Original address: 4:79A4.
 */
 int find_king_or_queen(char* out) /* find the ruler, King or Queen        */
 #endif
@@ -5223,7 +5179,6 @@ shorter than three letters; then a page of WHOBDY lines is shown, 18 or
 20 names, with PAUSE1 to go on.  The mark for a player who is on line
 comes from find_player_by_account (the others call list_flag_set).  Q
 or the end of the list restores the saved sub-state.
-Original address: 0x00423A0C.
 */
 #else
 /*
@@ -5237,7 +5192,6 @@ shorter than three letters; then a page of WHOBDY lines is shown, 18 or
 20 names, with PAUSE1 to go on.  The mark for a player who is on line
 comes from find_player_by_account (the others call list_flag_set).  Q
 or the end of the list restores the saved sub-state.
-Original address: 4:7BCC.
 */
 #endif
 void show_warrior_list(void) /* list of the warriors                 */
@@ -5593,7 +5547,6 @@ full stop and stores it back, saving each record ("..ALL DONE!" at the
 end; the player file is loaded again); 1 deletes BAR.TXT (the tavern
 chatwall) and 2 does the same for the Darkcloak Tavern's wall.  Each
 action ends by showing the menu screen (message 46).
-Original address: 0x004240A0.
 */
 #else
 /*
@@ -5606,7 +5559,6 @@ full stop and stores it back, saving each record ("..ALL DONE!" at the
 end; the player file is loaded again); 1 deletes BAR.TXT (the tavern
 chatwall) and 2 does the same for the Darkcloak Tavern's wall.  Each
 action ends by showing the menu screen (message 46).
-Original address: 4:838B.
 */
 #endif
 int sysop_cleanup_menu(void) /* sysop clean-up menu                  */
@@ -5693,7 +5645,6 @@ status, P the people on line, Q and X leave the room (a ghost leaves the whole
 realm), an empty line lists the members, and anything else is said aloud.
 Every scan of the players in the room remembers the channel number in slot
 first; only the duel needs it.
-Original address: 0x004242C6.
 */
 #else
 /*
@@ -5711,7 +5662,6 @@ status, P the people on line, Q and X leave the room (a ghost leaves the whole
 realm), an empty line lists the members, and anything else is said aloud.
 Every scan of the players in the room remembers the channel number in slot
 first; only the duel needs it.
-Original address: 4:8614.
 */
 #endif
 int jabber_room_command(void) /* chat room of the inn: commands       */

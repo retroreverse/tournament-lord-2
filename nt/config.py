@@ -17,10 +17,7 @@ NT_SDK_INC = Path(os.environ.get(
 FAKETIME_LIB = Path(os.environ.get(
     'FAKETIME_LIB',
     DEDOS / 'research/elwynor-rebuilds/ezedmpst/classic/EZEDMPST/libfaketime.so.1'))
-ARCHIVE = Path(os.environ.get(
-    'TLORD2_ZIP',
-    '/home/retroreverse/Claude/ibw/bbs/software/MAJORBBS-WORLDGROUP/2 Modules/'
-    'Games/T-LORD 2/T-LORD 2 1.26 NT.zip'))
+ARCHIVE = Path(os.environ.get('TLORD2_ZIP', str(HERE / 'TLORD2-1.26-NT.zip')))
 
 MEMBER = 'RTSLORD2.DLL'
 TARGET_SHA256 = 'dacd5f25fef680f123686248cfcccec5bddff10f89e2762247dfc188c855d32c'

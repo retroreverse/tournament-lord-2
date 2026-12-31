@@ -59,14 +59,12 @@ STATIC void get_master_details(int master_num, char* master_name,
 Appends one character to the end of a text: the character is stored at
 the old terminating zero and a new zero follows it.  The text must have
 room for one more character.
-Original address: 0x004104BC.
 */
 #else
 /*
 Appends one character to the end of a text: the character is stored at
 the old terminating zero and a new zero follows it.  The text must have
 room for one more character.
-Original address: 3:0000.
 */
 #endif
 void append_character(            /* append a character to a text         */
@@ -101,7 +99,6 @@ menu: "Q" or "R" leaves (through the main menu when the player has used
 up the day's weapon turns), "S" offers to sell the weapon he carries,
 "B" asks which weapon to buy and "Y" or "V" shows the weapon list.
 Always returns 1.
-Original address: 0x004104D8.
 */
 #else
 /*
@@ -120,7 +117,6 @@ menu: "Q" or "R" leaves (through the main menu when the player has used
 up the day's weapon turns), "S" offers to sell the weapon he carries,
 "B" asks which weapon to buy and "Y" or "V" shows the weapon list.
 Always returns 1.
-Original address: 3:0038.
 */
 #endif
 int weapon_shop(void) /* weapon shop                          */
@@ -330,7 +326,6 @@ Reverses a text.  The characters of the text, from the terminating zero
 back to the first one, are appended one by one to a 256-byte work
 buffer that is local to the function, and the address of that buffer
 is returned (the buffer does not outlive the call).
-Original address: 0x00410B6F.
 */
 char *reverse_text(            /* reverse a text                       */
                    char *text) /*   text to reverse                    */
@@ -340,7 +335,6 @@ Reverses a text.  The characters of the text, from the terminating zero
 back to the first one, are appended one by one to a 256-byte work
 buffer that is local to the function, and the address of that buffer
 is returned (the buffer does not outlive the call).
-Original address: 3:090E.
 */
 char* reverse_text(            /* reverse a text                       */
                    char* text) /*   text to reverse                    */
@@ -371,7 +365,6 @@ function returns 0.  In state 0xC5 the game name stored in the channel
 record is shown through the "killer" message and the player-record
 reader at 2:9C59 is called; otherwise the screen is redrawn.  Returns 1
 except in the case above.
-Original address: 0x00410BB7.
 */
 #else
 /*
@@ -385,7 +378,6 @@ function returns 0.  In state 0xC5 the game name stored in the channel
 record is shown through the "killer" message and the player-record
 reader at 2:9C59 is called; otherwise the screen is redrawn.  Returns 1
 except in the case above.
-Original address: 3:0963.
 */
 #endif
 int confirm_press_statement(void) /* confirm the press statement          */
@@ -465,7 +457,6 @@ the player's game name.  A blank line and the line are shown, the
 player's flag (+0x3BA) is set, and the confirmation step takes over.
 With the flag already set the mood menu message is shown and the
 function returns 1.
-Original address: 0x00410D60.
 */
 #else
 /*
@@ -480,7 +471,6 @@ the player's game name.  A blank line and the line are shown, the
 player's flag (+0x3BA) is set, and the confirmation step takes over.
 With the flag already set the mood menu message is shown and the
 function returns 1.
-Original address: 3:0B7E.
 */
 #endif
 int build_press_statement(void) /* build the press statement            */
@@ -550,7 +540,6 @@ in state 0x4B, told so) and 0 is returned; otherwise the day's line is
 written to the log by log_player_saying and the player goes on to the inn
 menu (state 0x3B), or, in state 0xC5, to the jabber room.  Returns 1,
 except as noted.
-Original address: 0x00410F06.
 */
 #else
 /*
@@ -569,7 +558,6 @@ in state 0x4B, told so) and 0 is returned; otherwise the day's line is
 written to the log by log_player_saying and the player goes on to the inn
 menu (state 0x3B), or, in state 0xC5, to the jabber room.  Returns 1,
 except as noted.
-Original address: 3:0DCC.
 */
 #endif
 int press_statement_entry(void) /* press statement, first step          */
@@ -682,7 +670,6 @@ two lines are built, each from a colour code, the player's game name
 tag, and run through replace_word_in_text with the colour codes "`g" and "`e";
 the result is written to the log through append_to_lognow_file and a separator
 line follows.
-Original address: 0x00411143.
 */
 #else
 /*
@@ -693,7 +680,6 @@ two lines are built, each from a colour code, the player's game name
 tag, and run through replace_word_in_text with the colour codes "`g" and "`e";
 the result is written to the log through append_to_lognow_file and a separator
 line follows.
-Original address: 3:106F.
 */
 #endif
 STATIC void log_player_saying(void) /* log the player's saying              */
@@ -730,7 +716,6 @@ when there is none.  "C" or "Q" leaves: a fighter whose channel record
 has +0x9A equal to 5 gets 0 back at once; a player in state 0x29, or
 with +0x9B equal to 5, returns to menu state 0xCF with the state word
 cleared, anybody else to menu state 0x11A.  Returns 1 except as noted.
-Original address: 0x0041126E.
 */
 #pragma option -r-
 #else
@@ -743,7 +728,6 @@ when there is none.  "C" or "Q" leaves: a fighter whose channel record
 has +0x9A equal to 5 gets 0 back at once; a player in state 0x29, or
 with +0x9B equal to 5, returns to menu state 0xCF with the state word
 cleared, anybody else to menu state 0x11A.  Returns 1 except as noted.
-Original address: 3:117D.
 */
 #endif
 int daily_log_screens(void) /* daily log screens                    */
@@ -840,7 +824,6 @@ otherwise the fight begins and the master or the player strikes first
 here.  "Q" shows how much more experience is needed and the master's
 advice for the player's level.  Returns 1, or the result of the fight
 routine started.
-Original address: 0x00411452.
 */
 #else
 /*
@@ -864,7 +847,6 @@ otherwise the fight begins and the master or the player strikes first
 here.  "Q" shows how much more experience is needed and the master's
 advice for the player's level.  Returns 1, or the result of the fight
 routine started.
-Original address: 3:138D.
 */
 #endif
 int training_master_hall(void) /* training master                      */
@@ -1122,7 +1104,6 @@ away, and Disappear is refused while the player is too drunk (state
 0xC4).  Any other letter is turned into the digit of its skill (P 1,
 D 2, H 3, L 4, S 5, M 6) and handed to fight_round_key_command, which casts it.
 Returns 1, except for the result of fight_round_key_command.
-Original address: 0x00411BD8.
 */
 #else
 /*
@@ -1139,7 +1120,6 @@ away, and Disappear is refused while the player is too drunk (state
 0xC4).  Any other letter is turned into the digit of its skill (P 1,
 D 2, H 3, L 4, S 5, M 6) and handed to fight_round_key_command, which casts it.
 Returns 1, except for the result of fight_round_key_command.
-Original address: 3:1D3E.
 */
 #endif
 int mystical_skills_menu(void) /* mystical skills menu                 */
@@ -1304,7 +1284,6 @@ the "sleepytime" text, and a fairy that is still in his pocket buzzes off
 while he sleeps.  The answer is a letter: "Y" pays and sleeps (refused
 when the gold at +0x6D falls short), "N" sends the player back to the bar
 (state 0xCF).  Returns 1, or 0 after a night's sleep.
-Original address: 0x00411F0E.
 */
 #else
 /*
@@ -1315,7 +1294,6 @@ the "sleepytime" text, and a fairy that is still in his pocket buzzes off
 while he sleeps.  The answer is a letter: "Y" pays and sleeps (refused
 when the gold at +0x6D falls short), "N" sends the player back to the bar
 (state 0xCF).  Returns 1, or 0 after a night's sleep.
-Original address: 3:21D8.
 */
 #endif
 int rent_room_at_inn(void) /* rent a room at the inn               */
@@ -1399,7 +1377,6 @@ developer's characters, the sysop (unless the caller is one), famous
 people and the bar's own folk.  Each one is answered with a short
 sarcastic line.  Returns 1 when the name was refused (the line has been
 shown), 0 when it is free to use.
-Original address: 0x00412098.
 */
 char is_forbidden_game_name(void) /* is the typed name forbidden?         */
 #else
@@ -1410,7 +1387,6 @@ developer's characters, the sysop (unless the caller is one), famous
 people and the bar's own folk.  Each one is answered with a short
 sarcastic line.  Returns 1 when the name was refused (the line has been
 shown), 0 when it is free to use.
-Original address: 3:23A0.
 */
 int is_forbidden_game_name(void) /* is the typed name forbidden?         */
 #endif
@@ -1530,7 +1506,6 @@ to "Y" and "N".  "N" asks for the name again (message GETNAM, state 0x98).
 "Y" stores the name in the list entry of the account, in the player record
 and (as a length byte and text) in the channel record, and confirms.
 Returns 1.
-Original address: 0x00412419.
 */
 #else
 /*
@@ -1540,7 +1515,6 @@ to "Y" and "N".  "N" asks for the name again (message GETNAM, state 0x98).
 "Y" stores the name in the list entry of the account, in the player record
 and (as a length byte and text) in the channel record, and confirms.
 Returns 1.
-Original address: 3:270E.
 */
 #endif
 int confirm_name_change(void) /* confirm a change of game name        */
@@ -1596,7 +1570,6 @@ int confirm_name_change(void) /* confirm a change of game name        */
 Gives the player experience: the amount is added to the long at +0x9E of
 the channel record and "You receive N experience!" is shown, with the
 figure written with commas.
-Original address: 0x004125B7.
 */
 STATIC void award_experience(          /* award experience points              */
 #else
@@ -1604,7 +1577,6 @@ STATIC void award_experience(          /* award experience points              *
 Gives the player experience: the amount is added to the long at +0x9E of
 the channel record and "You receive N experience!" is shown, with the
 figure written with commas.
-Original address: 3:292B.
 */
 STATIC void award_experience(/* award experience points              */
 #endif
@@ -1622,14 +1594,12 @@ STATIC void award_experience(/* award experience points              */
 Takes hit points off the player: the amount is subtracted from the hit
 points at +0x48 of the channel record, which never fall below 1, and
 "YOU LOSE N HIT POINTS!" is shown, with the figure written with commas.
-Original address: 0x004125FD.
 */
 #else
 /*
 Takes hit points off the player: the amount is subtracted from the hit
 points at +0x48 of the channel record, which never fall below 1, and
 "YOU LOSE N HIT POINTS!" is shown, with the figure written with commas.
-Original address: 3:29A2.
 */
 #endif
 STATIC void lose_hit_points(         /* take hit points off the player       */
@@ -1652,7 +1622,6 @@ The bard sings to a male player: one of four songs is picked with rand
 the verse).  Song 1 sets the hit points at +0x48 of the channel record
 to the figure at +0x4E (presumably the maximum); songs 2 and 3 add 3 and
 song 4 adds 2 to the figure at +0x69.  Returns 1.
-Original address: 0x0041265A.
 */
 #else
 /*
@@ -1661,7 +1630,6 @@ The bard sings to a male player: one of four songs is picked with rand
 the verse).  Song 1 sets the hit points at +0x48 of the channel record
 to the figure at +0x4E (presumably the maximum); songs 2 and 3 add 3 and
 song 4 adds 2 to the figure at +0x69.  Returns 1.
-Original address: 3:2A2B.
 */
 #endif
 STATIC int bard_sings_song(void) /* the bard sings a song                */
@@ -1702,7 +1670,6 @@ figure at +0x6B of the channel record, verse 2 doubles the long figure
 at +0x71 while it is below 1,000,000,000, verse 3 adds 2 to the figure
 at +0x69, verse 4 adds 1 to it and verse 5 adds 1 to the figure at
 +0x4E.  Returns 1.
-Original address: 0x0041273E.
 */
 #else
 /*
@@ -1713,7 +1680,6 @@ figure at +0x6B of the channel record, verse 2 doubles the long figure
 at +0x71 while it is below 1,000,000,000, verse 3 adds 2 to the figure
 at +0x69, verse 4 adds 1 to it and verse 5 adds 1 to the figure at
 +0x4E.  Returns 1.
-Original address: 3:2B89.
 */
 #endif
 STATIC int bard_sings_unisex_song(void) /* the bard sings a song (SONGU) */
@@ -1760,7 +1726,6 @@ rand (messages SONGF1 to SONGF3, each with the player's game name
 worked into the verse).  Song 1 adds 1 to the figure at +0x79 of the
 channel record, song 2 adds 3 to the figure at +0x69 and song 3 adds 1
 to it.
-Original address: 0x00412857.
 */
 #else
 /*
@@ -1769,7 +1734,6 @@ rand (messages SONGF1 to SONGF3, each with the player's game name
 worked into the verse).  Song 1 adds 1 to the figure at +0x79 of the
 channel record, song 2 adds 3 to the figure at +0x69 and song 3 adds 1
 to it.
-Original address: 3:2D6A.
 */
 #endif
 STATIC void bard_sings_female_song(void) /* the bard sings to a female player */
@@ -1810,7 +1774,6 @@ record is written into the file at the position of that account (sizeof(struct c
 bytes per record), if the file exists, and then the list entry is
 refreshed. The pointers to the current user are put back before
 returning.
-Original address: 0x004128F8.
 */
 #else
 /*
@@ -1827,7 +1790,6 @@ record is written into the file at the position of that account (0xEC
 bytes per record), if the file exists, and then the list entry is
 refreshed. The pointers to the current user are put back before
 returning.
-Original address: 3:2E7F.
 */
 #endif
 void save_player_from_chan_b(void) /* write the player record back         */
@@ -1913,7 +1875,6 @@ bard_flirt_menu is called.  R and Q (state 0xCF) leave for the next
 screen.  Returns 1 in all but the F case without a remark and the other
 keys, where it returns whatever is left in the result register (the
 result of bard_flirt_menu in the first case).
-Original address: 0x00412A90.
 */
 #else
 /*
@@ -1936,7 +1897,6 @@ bard_flirt_menu is called.  R and Q (state 0xCF) leave for the next
 screen.  Returns 1 in all but the F case without a remark and the other
 keys, where it returns whatever is left in the result register (the
 result of bard_flirt_menu in the first case).
-Original address: 3:3113.
 */
 #endif
 int bard_menu(void) /* the bard's bar menu (state 0x16E)    */
@@ -2112,7 +2072,6 @@ is kept in barmaid_mate, the gold (long at +0x9E, while it is below
 2,000,000,000) grows by the level times 1000, +0xD0 becomes -3 and the
 wedding is logged. Every answer ends back at the bar menu (substate
 0xCF) with the state at +0x27B cleared. Returns 1.
-Original address: 0x00412E3D.
 */
 #else
 /*
@@ -2138,7 +2097,6 @@ is kept in barmaid_mate, the gold (long at +0x9E, while it is below
 2,000,000,000) grows by the level times 1000, +0xD0 becomes -3 and the
 wedding is logged. Every answer ends back at the bar menu (substate
 0xCF) with the state at +0x27B cleared. Returns 1.
-Original address: 3:355F.
 */
 #endif
 int violet_flirt_menu(void) /* Violet's flirt menu (state 0x13B)    */
@@ -2619,7 +2577,6 @@ times 1000, +0xD0 becomes -2 and the wedding is logged. Every answer
 ends back at the bar menu (substate 0x16E) with the state at +0x27B
 cleared. The men's lines are written for a female player: the texts
 about the other party speak of him. Returns 1.
-Original address: 0x0041373D.
 */
 #else
 /*
@@ -2650,7 +2607,6 @@ times 1000, +0xD0 becomes -2 and the wedding is logged. Every answer
 ends back at the bar menu (substate 0x16E) with the state at +0x27B
 cleared. The men's lines are written for a female player: the texts
 about the other party speak of him. Returns 1.
-Original address: 3:3E9D.
 */
 #endif
 int bard_flirt_menu(void) /* bard's flirt menu (state 0x155)      */
@@ -3123,7 +3079,6 @@ name of any account of the list is answered as taken. Otherwise the
 name is copied into the player record, the flag is set again and the
 confirmation question follows. Returns 1, or the result of that
 question.
-Original address: 0x004140CE.
 */
 #else
 /*
@@ -3141,7 +3096,6 @@ name of any account of the list is answered as taken. Otherwise the
 name is copied into the player record, the flag is set again and the
 confirmation question follows. Returns 1, or the result of that
 question.
-Original address: 3:488C.
 */
 #endif
 int ask_new_game_name(void) /* ask for a new game name (state 0x98) */
@@ -3229,7 +3183,6 @@ goes on to ask for the new name, otherwise a message tells the player
 he is too poor; N keeps the name. Both of those go back to the talk
 state 0x8F. Any other key is ignored. Returns 1, or the result of the
 name question.
-Original address: 0x0041433D.
 */
 #else
 /*
@@ -3241,7 +3194,6 @@ goes on to ask for the new name, otherwise a message tells the player
 he is too poor; N keeps the name. Both of those go back to the talk
 state 0x8F. Any other key is ignored. Returns 1, or the result of the
 name question.
-Original address: 3:4B66.
 */
 #endif
 int pay_for_name_change(void) /* pay for a new game name (state 0x96) */
@@ -3331,7 +3283,6 @@ when the byte at +0x9A is 5, JABACT when the sex byte is 0 and JABACTF
 otherwise. The kernel's current-user variables are restored at the end.
 Called by the code that puts a player into the room, with the arrival
 line.
-Original address: 0x004144DC.
 */
 void announce_jabber_arrival(           /* action line for the jabber room      */
                              char *fmt) /*   the words, with one %s */
@@ -3350,7 +3301,6 @@ when the byte at +0x9A is 5, JABACT when the sex byte is 0 and JABACTF
 otherwise. The kernel's current-user variables are restored at the end.
 Called by the code that puts a player into the room, with the arrival
 line.
-Original address: 3:4D57.
 */
 void announce_jabber_arrival(/* action line for the jabber room      */
                              char* fmt) /*   the words, with one %s */
@@ -3408,7 +3358,6 @@ channel record, moves on to state 0x29 and shows one of five random
 remarks (a different set for a man and for a woman). Any other key
 returns 1 at once. After M or F the function at 3:8965 runs and its
 result is the return value.
-Original address: 0x004146AE.
 */
 #else
 /*
@@ -3421,7 +3370,6 @@ channel record, moves on to state 0x29 and shows one of five random
 remarks (a different set for a man and for a woman). Any other key
 returns 1 at once. After M or F the function at 3:8965 runs and its
 result is the return value.
-Original address: 3:4F61.
 */
 #endif
 int ask_player_sex(void) /* sex question for a new player        */
@@ -3535,7 +3483,6 @@ the day's player fights (+0x6B). The target is awake and hits first when
 his level is above the attacker's, or equal and a coin comes up 1; the
 attacker's skill lets him creep in otherwise. N backs out to the inn
 menu. Returns 1, or the result of the fight routines.
-Original address: 0x004148F4.
 */
 #else
 /*
@@ -3551,7 +3498,6 @@ the day's player fights (+0x6B). The target is awake and hits first when
 his level is above the attacker's, or equal and a coin comes up 1; the
 attacker's skill lets him creep in otherwise. N backs out to the inn
 menu. Returns 1, or the result of the fight routines.
-Original address: 3:521C.
 */
 #endif
 int confirm_inn_attack(void) /* confirm an attack at the inn         */
@@ -3651,14 +3597,12 @@ int confirm_inn_attack(void) /* confirm an attack at the inn         */
 #ifdef GCWINNT
 /*
 Deletes a file if it exists. The path is a far string.
-Original address: 0x00414BD4.
 */
 void delete_file_if_present(            /* delete a file if it is there         */
                             char *path) /*   the file name */
 #else
 /*
 Deletes a file if it exists. The path is a far string.
-Original address: 3:55D9.
 */
 void delete_file_if_present(/* delete a file if it is there         */
                             char* path) /*   the file name */
@@ -3690,7 +3634,6 @@ PLAYER.DAT, BAR.TXT, LOGNOW.TXT, LOGOLD.TXT and CLOAK.TXT, writes the
 first lines of a new daily log, sets the days played to 1, saves the
 configuration and reloads the player file; anything else prints "Option
 aborted". Returns 1, or what the editor's nested calls return.
-Original address: 0x00414BF0.
 */
 #else
 /*
@@ -3713,7 +3656,6 @@ PLAYER.DAT, BAR.TXT, LOGNOW.TXT, LOGOLD.TXT and CLOAK.TXT, writes the
 first lines of a new daily log, sets the days played to 1, saves the
 configuration and reloads the player file; anything else prints "Option
 aborted". Returns 1, or what the editor's nested calls return.
-Original address: 3:5609.
 */
 #endif
 int sysop_config_editor(void) /* sysop configuration editor           */
@@ -3916,7 +3858,6 @@ and the player block of that channel is made current.  Otherwise the
 record is read from the account's place in PLAYER.DAT (sizeof(struct chan) bytes per
 account); a missing file ends the game with a message.  The kernel's
 current-user variables are restored before returning.
-Original address: 0x004150B7.
 */
 #else
 /*
@@ -3929,7 +3870,6 @@ and the player block of that channel is made current.  Otherwise the
 record is read from the account's place in PLAYER.DAT (0xEC bytes per
 account); a missing file ends the game with a message.  The kernel's
 current-user variables are restored before returning.
-Original address: 3:5D0C.
 */
 #endif
 void read_player_record(void) /* read the player record               */
@@ -4004,7 +3944,6 @@ text.  Step 2 takes that text (an empty answer keeps the old one): the
 options 1 to 5 store it, in capitals, as the name in the configuration
 record (+0x108, +0x11C, +0x130, +0x144, +0x158), and the menu is shown
 again.
-Original address: 0x0041524E.
 */
 #else
 /*
@@ -4019,7 +3958,6 @@ text.  Step 2 takes that text (an empty answer keeps the old one): the
 options 1 to 5 store it, in capitals, as the name in the configuration
 record (+0x108, +0x11C, +0x130, +0x144, +0x158), and the menu is shown
 again.
-Original address: 3:5FAE.
 */
 #endif
 int sysop_swear_editor(void) /* sysop swear options                   */
@@ -4115,7 +4053,6 @@ and D store a text (sysop_key, free_key, crippled_key, banned_key), B, F
 and G a number (credit_rate, crippled_level, kid_age).  The menu keys Q
 and X leave (to the function at 4:6F74), any other key is an option
 letter that asks (NUMINPUT) for its value.
-Original address: 0x00415492.
 */
 #else
 /*
@@ -4126,7 +4063,6 @@ and D store a text (sysop_key, free_key, crippled_key, banned_key), B, F
 and G a number (credit_rate, crippled_level, kid_age).  The menu keys Q
 and X leave (to the function at 4:6F74), any other key is an option
 letter that asks (NUMINPUT) for its value.
-Original address: 3:628E.
 */
 #endif
 int sysop_keys_editor(void) /* sysop key options                     */
@@ -4205,7 +4141,6 @@ options store a number (or, for G, A, B and H, the typed text) in the
 record; U and V search the account list for a name or BBS user-id.  At
 the end of step 2 the editor is entered again to show the new record.
 Each option letter matches a field of the screen of message 259.
-Original address: 0x0041565D.
 */
 #else
 /*
@@ -4222,7 +4157,6 @@ options store a number (or, for G, A, B and H, the typed text) in the
 record; U and V search the account list for a name or BBS user-id.  At
 the end of step 2 the editor is entered again to show the new record.
 Each option letter matches a field of the screen of message 259.
-Original address: 3:653E.
 */
 #endif
 int sysop_player_editor(void) /* sysop player editor                  */
@@ -4611,7 +4545,6 @@ sees the target's weapon and is asked to confirm the attack.  The cost
 of backing out is worked out first, from the level: the square of the
 level times 400 times half the level, and half of it is given back on Q
 or R.  L goes to the list of the inn's guests and S asks for a name.
-Original address: 0x00416143.
 */
 #else
 /*
@@ -4627,7 +4560,6 @@ sees the target's weapon and is asked to confirm the attack.  The cost
 of backing out is worked out first, from the level: the square of the
 level times 400 times half the level, and half of it is given back on Q
 or R.  L goes to the list of the inn's guests and S asks for a name.
-Original address: 3:748F.
 */
 #endif
 int inn_look_for_warrior(void) {
@@ -4796,7 +4728,6 @@ flag at +0x3BC to 1 and the answer keys to Y and N.  N tells the player
 the answer is no, shows the name prompt again and sets step 2.  Y gives
 the channel record its starting values, adds the account, deletes the
 account's mail file if it exists and goes on to ask the player's sex.
-Original address: 0x004166D7.
 */
 #else
 /*
@@ -4807,7 +4738,6 @@ flag at +0x3BC to 1 and the answer keys to Y and N.  N tells the player
 the answer is no, shows the name prompt again and sets step 2.  Y gives
 the channel record its starting values, adds the account, deletes the
 account's mail file if it exists and goes on to ask the player's sex.
-Original address: 3:7AE3.
 */
 #endif
 int confirm_new_character(void) {
@@ -4863,7 +4793,6 @@ price is the square of the level times 800 times half the level.  The
 first call (flag at +0x3BA is 1) shows the prompt.  Y with too little
 gold gets an insult.  Y with enough takes the price, creeps up the
 stairs and goes on to the look-for-a-warrior step.  N ends the deal.
-Original address: 0x0041681E.
 */
 #else
 /*
@@ -4872,7 +4801,6 @@ price is the square of the level times 800 times half the level.  The
 first call (flag at +0x3BA is 1) shows the prompt.  Y with too little
 gold gets an insult.  Y with enough takes the price, creeps up the
 stairs and goes on to the look-for-a-warrior step.  N ends the deal.
-Original address: 3:7C62.
 */
 #endif
 int inn_creep_upstairs_offer(void) {
@@ -4948,7 +4876,6 @@ The old man's offer at the inn (state 0x125).  The first call (flag at
 +0x79 goes up by one and the counter at +0x69 goes down by one when it
 is above zero.  N is turned down coldly.  Both end by going back to the
 inn menu (state 0xD2) with the pause message and the flags set.
-Original address: 0x0041695F.
 */
 #else
 /*
@@ -4958,7 +4885,6 @@ The old man's offer at the inn (state 0x125).  The first call (flag at
 +0x79 goes up by one and the counter at +0x69 goes down by one when it
 is above zero.  N is turned down coldly.  Both end by going back to the
 inn menu (state 0xD2) with the pause message and the flags set.
-Original address: 3:7E0C.
 */
 #endif
 int old_man_inn_event(void) {
@@ -5031,7 +4957,6 @@ the prisoner) or 2 (plead for him); a coin toss made before the answer
 decides whether the prisoner was guilty, and the matching text and the
 return to the inn menu (state 0xD2) follow.  A good outcome shows the
 mastery screen.
-Original address: 0x00416AB5.
 */
 #else
 /*
@@ -5046,7 +4971,6 @@ the prisoner) or 2 (plead for him); a coin toss made before the answer
 decides whether the prisoner was guilty, and the matching text and the
 return to the inn menu (state 0xD2) follow.  A good outcome shows the
 mastery screen.
-Original address: 3:7F9F.
 */
 #endif
 int death_knight_court_event(void) {
@@ -5191,7 +5115,6 @@ than the guess.  Other keys knock at the door (B hard, K politely): the
 old man is out one time in four, otherwise the player is offered the
 six guesses.  L walks away.  Every way out of the riddle ends in the
 same few lines that return to state 0xD2.
-Original address: 0x00416E03.
 */
 #else
 /*
@@ -5205,7 +5128,6 @@ than the guess.  Other keys knock at the door (B hard, K politely): the
 old man is out one time in four, otherwise the player is offered the
 six guesses.  L walks away.  Every way out of the riddle ends in the
 same few lines that return to state 0xD2.
-Original address: 3:8307.
 */
 #endif
 int old_man_number_test(void) {
@@ -5475,7 +5397,6 @@ needs one, +0x9C of the channel record, and it is used up), S spits in
 the leader's face and M calls the player a coward.  Every way out ends
 in the same few lines that return to state 0xD2.  The word "boy" or
 "girl" for the player's sex is kept for the S answer.
-Original address: 0x00417161.
 */
 #else
 /*
@@ -5487,7 +5408,6 @@ needs one, +0x9C of the channel record, and it is used up), S spits in
 the leader's face and M calls the player a coward.  Every way out ends
 in the same few lines that return to state 0xD2.  The word "boy" or
 "girl" for the player's sex is kept for the S answer.
-Original address: 3:86DA.
 */
 #endif
 int thieves_guild_entrance(void) {
@@ -5599,7 +5519,6 @@ keys K, D and L on the menu and sets the prompt.  K, D and L each choose
 a class: the choice (1, 2 or 3) goes into +0xB3 of the channel record,
 a message describes the chosen way of life and the prompt state is set
 to 0x7D0.
-Original address: 0x004173B7.
 */
 #else
 /*
@@ -5609,7 +5528,6 @@ keys K, D and L on the menu and sets the prompt.  K, D and L each choose
 a class: the choice (1, 2 or 3) goes into +0xB3 of the channel record,
 a message describes the chosen way of life and the prompt state is set
 to 0x7D0.
-Original address: 3:8965.
 */
 #endif
 int choose_childhood_class(void) {
@@ -5677,7 +5595,6 @@ the shop waits for "Y" or "N".  Otherwise this is the shop menu: "Q" or
 "R" leaves (through the main menu when the player has used up the day's
 armour turns), "S" offers to sell the armour he wears, "B" asks which
 armour to buy and "Y" or "V" shows the armour list.  Always returns 1.
-Original address: 0x00417510.
 */
 #else
 /*
@@ -5697,7 +5614,6 @@ the shop waits for "Y" or "N".  Otherwise this is the shop menu: "Q" or
 "R" leaves (through the main menu when the player has used up the day's
 armour turns), "S" offers to sell the armour he wears, "B" asks which
 armour to buy and "Y" or "V" shows the armour list.  Always returns 1.
-Original address: 3:8B0E.
 */
 #endif
 int armour_shop(void) /* armour shop                          */
@@ -5905,7 +5821,6 @@ is not above the kid-mode age limit kept in the configuration record at
 +0x170 (the sysop sets it, 12 by default), otherwise 0.  The flirting
 menus use it to refuse the bolder options to a young user.  It reads no
 data of its own module, so it has no frame and loads no data segment.
-Original address: 0x00417BC5.
 */
 char user_is_kid(void) /* kid mode test                         */
 #else
@@ -5915,7 +5830,6 @@ is not above the kid-mode age limit kept in the configuration record at
 +0x170 (the sysop sets it, 12 by default), otherwise 0.  The flirting
 menus use it to refuse the bolder options to a young user.  It reads no
 data of its own module, so it has no frame and loads no data segment.
-Original address: 3:93EC.
 */
 int user_is_kid(void) /* kid mode test                         */
 #endif
@@ -5954,7 +5868,6 @@ change hands) unless the sender is already married (list +0x46 is not
 Every answer ends with the same prompt message, the hot keys back to a new
 line and the reply state cleared; the target account (+0x277), which
 is borrowed for the sender, is put back.  Always returns 1.
-Original address: 0x00417BE5.
 */
 #else
 /*
@@ -5981,7 +5894,6 @@ change hands) unless the sender is already married (list +0x46 is not
 Every answer ends with the same prompt message, the hot keys back to a new
 line and the reply state cleared; the target account (+0x277), which
 is borrowed for the sender, is put back.  Always returns 1.
-Original address: 3:9415.
 */
 #endif
 int answer_romantic_mail(void) /* answer a piece of romantic mail     */
@@ -6426,7 +6338,6 @@ letter for the act (T, Y, U, I or O) and holds the sender's account
 number.  The target account is then cleared (+0x277 is -1), the
 channel record byte at +0xE8 is set to 5 and "romantic mail sent" is
 shown.  Always returns 1.
-Original address: 0x00418C88.
 */
 #else
 /*
@@ -6447,7 +6358,6 @@ letter for the act (T, Y, U, I or O) and holds the sender's account
 number.  The target account is then cleared (+0x277 is -1), the
 channel record byte at +0xE8 is set to 5 and "romantic mail sent" is
 shown.  Always returns 1.
-Original address: 3:A678.
 */
 #endif
 int send_romantic_mail(void) /* mail the romantic act to the target  */
@@ -6723,7 +6633,6 @@ the inn (0x130, refused to kids) and "P" proposes (0x131, needs 30
 charm).  For these acts +0x3BA is set to 1 and the typing step,
 send_romantic_mail, is called and its result returned; a refusal shows
 its line and the prompt.  Returns 1 in every other case.
-Original address: 0x004193FF.
 */
 #else
 /*
@@ -6741,7 +6650,6 @@ the inn (0x130, refused to kids) and "P" proposes (0x131, needs 30
 charm).  For these acts +0x3BA is set to 1 and the typing step,
 send_romantic_mail, is called and its result returned; a refusal shows
 its line and the prompt.  Returns 1 in every other case.
-Original address: 3:AE40.
 */
 #endif
 int romance_action_menu(void) /* romance menu for the chosen person   */
@@ -6880,7 +6788,6 @@ fairy (player field +0x26C), a horse (+0xB4; tethered outside when the
 player field +0x27B is 0xC3) and the number of children (+0xD2) are
 listed when present, and the last line names the class the player is
 interested in.
-Original address: 0x0041975B.
 */
 #else
 /*
@@ -6899,7 +6806,6 @@ fairy (player field +0x26C), a horse (+0xB4; tethered outside when the
 player field +0x27B is 0xC3) and the number of children (+0xD2) are
 listed when present, and the last line names the class the player is
 interested in.
-Original address: 3:B1D6.
 */
 #endif
 void show_status_with_skills(void) /* show the status with skills          */
@@ -7038,7 +6944,6 @@ fairies: on a roll of 1 the hit points go down to 1, otherwise the
 player catches a fairy (+0x26C is set).  Both end in the pause
 message and the inn menu (state 0xD2, +0x26A is 1, +0x3BA is 1).
 Always returns 1.
-Original address: 0x00419D09.
 */
 #else
 /*
@@ -7054,7 +6959,6 @@ fairies: on a roll of 1 the hit points go down to 1, otherwise the
 player catches a fairy (+0x26C is set).  Both end in the pause
 message and the inn menu (state 0xD2, +0x26A is 1, +0x3BA is 1).
 Always returns 1.
-Original address: 3:B96E.
 */
 #endif
 int fairy_glade_blessing(void) /* the fairy glade                      */
@@ -7234,7 +7138,6 @@ prompt.  Afterwards the player's key picks a brew: H adds the number
 typed before (brew_amount) to the figure at +0x4E, S to +0x77
 and V to +0x75, each with its own message.  Then the state is set to
 0x8F and the prompt is shown again.  Always returns 1.
-Original address: 0x0041A176.
 */
 #else
 /*
@@ -7243,7 +7146,6 @@ prompt.  Afterwards the player's key picks a brew: H adds the number
 typed before (brew_amount) to the figure at +0x4E, S to +0x77
 and V to +0x75, each with its own message.  Then the state is set to
 0x8F and the prompt is shown again.  Always returns 1.
-Original address: 3:BE4C.
 */
 #endif
 int brew_menu(void) /* the brew seller                      */
@@ -7294,7 +7196,6 @@ half of the gems (+0x9C).  An amount of zero, a negative one or more
 than half of the gems is turned away with a remark and the player is
 sent back to state 0x8F.  Otherwise twice the amount is taken from the
 gems and the brew seller's menu follows.
-Original address: 0x0041A272.
 */
 #else
 /*
@@ -7305,7 +7206,6 @@ half of the gems (+0x9C).  An amount of zero, a negative one or more
 than half of the gems is turned away with a remark and the player is
 sent back to state 0x8F.  Otherwise twice the amount is taken from the
 gems and the brew seller's menu follows.
-Original address: 3:BF8B.
 */
 #endif
 int ask_gems_for_brew(void) /* ask for the amount of gems           */
@@ -7392,7 +7292,6 @@ otherwise the player gets the first strike.  R (retreat) says the
 player wisely departs and returns to sub-state 0xD2.  Any other key
 leaves the function without setting a return value (the original has
 no return statement there).
-Original address: 0x0041A3FA.
 */
 #else
 /*
@@ -7412,7 +7311,6 @@ otherwise the player gets the first strike.  R (retreat) says the
 player wisely departs and returns to sub-state 0xD2.  Any other key
 leaves the function without setting a return value (the original has
 no return statement there).
-Original address: 3:C153.
 */
 #endif
 int red_dragon_lair_menu(void) /* the Red Dragon's lair                */
@@ -7482,7 +7380,6 @@ deletes any old file of that name, writes the first line " <game name>
 announces:" into it (append_text_to_file appends a line to a file), keeps the
 file name in the text buffer at +0x201, sets the flag at +0x22B and
 hands the player over to the message text editor.  Always returns 1.
-Original address: 0x0041A5B7.
 */
 #else
 /*
@@ -7494,7 +7391,6 @@ deletes any old file of that name, writes the first line " <game name>
 announces:" into it (append_text_to_file appends a line to a file), keeps the
 file name in the text buffer at +0x201, sets the flag at +0x22B and
 hands the player over to the message text editor.  Always returns 1.
-Original address: 3:C3BB.
 */
 #endif
 int ask_make_announcement(void) /* ask whether to make an announcement  */
@@ -7552,7 +7448,6 @@ message.  The last page (END3) returns to sub-state 0xD2 and clears
 +0x27B.  When +0x27B holds none of these, the first call (+0x3BA is 1)
 shows the opening page END and starts the story at 0x320, and any
 later call just returns to sub-state 0xD2.  Always returns 1.
-Original address: 0x0041A707.
 */
 #else
 /*
@@ -7566,7 +7461,6 @@ message.  The last page (END3) returns to sub-state 0xD2 and clears
 +0x27B.  When +0x27B holds none of these, the first call (+0x3BA is 1)
 shows the opening page END and starts the story at 0x320, and any
 later call just returns to sub-state 0xD2.  Always returns 1.
-Original address: 3:C522.
 */
 #endif
 int ending_story_pages(void) /* the ending story, page by page       */
@@ -7695,7 +7589,6 @@ restored.  A long list asks for a key to go on (PAUSE1).
 elements of one local array.  Plain int locals made the compiler keep
 the count of accounts in DX across the page set-up; a store into an
 array element does not, and gives the original's bytes.
-Original address: 0x0041A9BF.
 */
 #else
 /*
@@ -7717,7 +7610,6 @@ Compiler note: the page size and a constant zero are the two
 elements of one local array.  Plain int locals made the compiler keep
 the count of accounts in DX across the page set-up; a store into an
 array element does not, and gives the original's bytes.
-Original address: 3:C7E7.
 */
 #endif
 void show_heroes_list(void) /* show the list of heroes              */
@@ -8057,7 +7949,6 @@ message with that name.  Then the key typed is tested: V (Violet), S
 when that person is not the one on offer; G sends the player to the gem
 brew, B to the sleeper's room offer and C to the name change; Q and R
 return to sub-state 0xCF.
-Original address: 0x0041B007.
 */
 #else
 /*
@@ -8070,7 +7961,6 @@ message with that name.  Then the key typed is tested: V (Violet), S
 when that person is not the one on offer; G sends the player to the gem
 brew, B to the sleeper's room offer and C to the name change; Q and R
 return to sub-state 0xCF.
-Original address: 3:CF50.
 */
 #endif
 int tavern_talk_menu(void) /* tavern talk menu                     */
@@ -8176,7 +8066,6 @@ the text at +0x3BE in colour 0, each closed with colour 2) and passes
 each, with the codes "`g" and "`e", to replace_word_in_text together with the
 work area.  The work area is finally appended to the log file by
 append_to_lognow_file, followed by a separator line (log_separator_line).
-Original address: 0x0041B253.
 */
 #else
 /*
@@ -8188,7 +8077,6 @@ the text at +0x3BE in colour 0, each closed with colour 2) and passes
 each, with the codes "`g" and "`e", to replace_word_in_text together with the
 work area.  The work area is finally appended to the log file by
 append_to_lognow_file, followed by a separator line (log_separator_line).
-Original address: 3:D196.
 */
 #endif
 STATIC void log_bad_saying(void) /* log a saying                         */
@@ -8224,7 +8112,6 @@ Picks one of five greetings at random, for a patron who speaks to the
 player: roll 1 and 4 give "Greetings.  How fare you, traveler?", 2 and
 3 and 5 give other remarks, and a roll outside 1 to 5 (which cannot
 happen) gives an error text.  Returns the text.
-Original address: 0x0041B37E.
 */
 char *random_greeting(void) /* a random greeting                    */
 #else
@@ -8233,7 +8120,6 @@ Picks one of five greetings at random, for a patron who speaks to the
 player: roll 1 and 4 give "Greetings.  How fare you, traveler?", 2 and
 3 and 5 give other remarks, and a roll outside 1 to 5 (which cannot
 happen) gives an error text.  Returns the text.
-Original address: 3:D2A4.
 */
 char* random_greeting(void) /* a random greeting                    */
 #endif
@@ -8271,13 +8157,11 @@ char* random_greeting(void) /* a random greeting                    */
 /*
 Appends a text to a file.  Does nothing when the text is empty.  The
 file is opened for append when it exists and created otherwise.
-Original address: 0x0041B3CB.
 */
 #else
 /*
 Appends a text to a file.  Does nothing when the text is empty.  The
 file is opened for append when it exists and created otherwise.
-Original address: 3:D30D.
 */
 #endif
 void append_text_to_file(            /* append text to a file                */
@@ -8319,12 +8203,10 @@ void append_text_to_file(            /* append text to a file                */
 #ifdef GCWINNT
 /*
 Appends a line to the log file LOGNOW.TXT in the data folder.
-Original address: 0x0041B449.
 */
 #else
 /*
 Appends a line to the log file LOGNOW.TXT in the data folder.
-Original address: 3:D394.
 */
 #endif
 void append_to_lognow_file(           /* add a line to the log file           */
@@ -8354,7 +8236,6 @@ multiple of the running total.  A last pair of steps adds and subtracts
 the total times two of the characters; if that leaves zero, the total
 before the subtraction is used instead.  Only the check in
 check_activation_code calls it, and the entered code must equal the result.
-Original address: 0x0041B478.
 */
 #else
 /*
@@ -8366,7 +8247,6 @@ multiple of the running total.  A last pair of steps adds and subtracts
 the total times two of the characters; if that leaves zero, the total
 before the subtraction is used instead.  Only the check in
 check_activation_code calls it, and the entered code must equal the result.
-Original address: 3:D3CC.
 */
 #endif
 STATIC unsigned long
@@ -8429,7 +8309,6 @@ it ends with the same add, subtract and "if zero use the earlier total"
 steps (using characters 2 and 3).  In this second game only the title
 screen's entry command (intro_menu_command) still calls it, for the limit
 of four living players.
-Original address: 0x0041B576.
 */
 #else
 /*
@@ -8438,7 +8317,6 @@ serial number with another run of products and other constants;
 it ends with the same add, subtract and "if zero use the earlier total"
 steps (using characters 2 and 3).  Only the check in check_activation_code
 calls it.
-Original address: 3:D545.
 */
 #endif
 STATIC unsigned long
@@ -8501,7 +8379,6 @@ A random line number from 0 up to that count is picked, the file is
 read down to it (or to its end), and the line found is returned in the
 caller's buffer, led by the colour code "`2".  If the file cannot be
 opened the player is told so and the buffer is left alone.
-Original address: 0x0041B675.
 */
 #else
 /*
@@ -8511,7 +8388,6 @@ A random line number from 0 up to that count is picked, the file is
 read down to it (or to its end), and the line found is returned in the
 caller's buffer, led by the colour code "`2".  If the file cannot be
 opened the player is told so and the buffer is left alone.
-Original address: 3:D6BC.
 */
 #endif
 void read_random_text_line(            /* read a random text line             */
@@ -8569,7 +8445,6 @@ daily uses count (Death Knight and Thief), and each lesson prints how
 many more are needed for the next raise; the Mystical class gets a
 visit from an old man at the lessons that teach a new skill.  A class
 that has reached the top (more than 0x27 lessons) is told so.
-Original address: 0x0041B753.
 */
 #else
 /*
@@ -8580,7 +8455,6 @@ daily uses count (Death Knight and Thief), and each lesson prints how
 many more are needed for the next raise; the Mystical class gets a
 visit from an old man at the lessons that teach a new skill.  A class
 that has reached the top (more than 0x27 lessons) is told so.
-Original address: 3:D805.
 */
 #endif
 void raise_class_skill(void) {
@@ -8850,13 +8724,11 @@ void raise_class_skill(void) {
 /*
 Copies a file byte by byte.  If the source cannot be opened or the copy
 cannot be created the player is told so and nothing is copied.
-Original address: 0x0041BDEB.
 */
 #else
 /*
 Copies a file byte by byte.  If the source cannot be opened or the copy
 cannot be created the player is told so and nothing is copied.
-Original address: 3:E040.
 */
 #endif
 void copy_file(                /* copy a file                         */
@@ -8902,7 +8774,6 @@ Appends one file to another, byte by byte.  When the target does not
 exist yet the source is simply copied to it.  Otherwise the target is
 opened for appending and the source for reading, and the player is told
 if either fails.
-Original address: 0x0041BE85.
 */
 #else
 /*
@@ -8910,7 +8781,6 @@ Appends one file to another, byte by byte.  When the target does not
 exist yet the source is simply copied to it.  Otherwise the target is
 opened for appending and the source for reading, and the player is told
 if either fails.
-Original address: 3:E101.
 */
 #endif
 void append_file(                /* append a file                       */
@@ -8960,7 +8830,6 @@ Shows the three-line screen that says the game is now registered and
 that the module developer supports the product (tech-support phone
 line).  Each line goes through the colour-code translator before it is
 printed.
-Original address: 0x0041BF3A.
 */
 #else
 /*
@@ -8968,7 +8837,6 @@ Shows the three-line screen that says the game is now registered and
 that the module developer supports the product (tech-support phone
 line).  Each line goes through the colour-code translator before it is
 printed.
-Original address: 3:E1E6.
 */
 #endif
 STATIC void show_game_registered(void) /* "game is now registered" screen */
@@ -8994,7 +8862,6 @@ blessing. 7 starts the death knight's court, the old man's number test
 or the thieves' guild, depending on a flag of the channel record. 8
 takes one off a counter, 9 adds five to it and 10 asks for a key press
 in sub-state 0x10B. Any other roll shows the pause message.
-Original address: 0x0041BF71.
 */
 #else
 /*
@@ -9008,7 +8875,6 @@ blessing. 7 starts the death knight's court, the old man's number test
 or the thieves' guild, depending on a flag of the channel record. 8
 takes one off a counter, 9 adds five to it and 10 asks for a key press
 in sub-state 0x10B. Any other roll shows the pause message.
-Original address: 3:E234.
 */
 #endif
 void random_forest_event(void) /* random event in the forest            */
@@ -9131,7 +8997,6 @@ the first generator derives from the serial number (bturno); a match
 accepts it.  The first game also tries the second generator's code
 (the 4-node license) here; this one does not.  Returns 1 for an
 accepted code and 0 for a wrong one.
-Original address: 0x0041C1F7.
 */
 char check_activation_code(           /* is this activation code right?       */
                            long code) /*   the code the sysop entered         */
@@ -9143,7 +9008,6 @@ accepts it.  Otherwise, only in the first game, whose game number is the
 empty string, the second generator's code is tried the same way; the
 test compares the addresses of the two literals, so it fails here.
 Returns 1 for an accepted code and 0 for a wrong one.
-Original address: 3:E5E0.
 */
 int check_activation_code(           /* is this activation code right?       */
                           long code) /*   the code the sysop entered         */
@@ -9187,7 +9051,6 @@ out; the temporary file then replaces the original.  Returns 0 when
 done, 1 when the ring cannot be allocated, 2 when the file cannot be
 opened and 3 when the positioning fails (the file stays open then, and
 the ring is not freed).
-Original address: 0x0041C218.
 */
 int trim_file_to_last_lines(            /* trim a text file to its last lines   */
                             char *path, /*   name of the text file */
@@ -9204,7 +9067,6 @@ out; the temporary file then replaces the original.  Returns 0 when
 done, 1 when the ring cannot be allocated, 2 when the file cannot be
 opened and 3 when the positioning fails (the file stays open then, and
 the ring is not freed).
-Original address: 3:E64F.
 */
 int trim_file_to_last_lines(/* trim a text file to its last lines   */
                             char* path, /*   name of the text file */
@@ -9316,7 +9178,6 @@ into a line; a line feed, a vertical tab or a carriage return ends it,
 and the line, closed with a line feed, is appended to the file named
 by path.  The print buffer is cleared at the end.  (The test for
 position 4 inside the loop can never hold, as the loop starts at 5.)
-Original address: 0x0041C3F6.
 */
 #else
 /*
@@ -9327,7 +9188,6 @@ into a line; a line feed, a vertical tab or a carriage return ends it,
 and the line, closed with a line feed, is appended to the file named
 by path.  The print buffer is cleared at the end.  (The test for
 position 4 inside the loop can never hold, as the loop starts at 5.)
-Original address: 3:E8E3.
 */
 #endif
 void save_print_buffer_to_file(/* save the print buffer to a file      */
@@ -9368,7 +9228,6 @@ void save_print_buffer_to_file(/* save the print buffer to a file      */
 Shows one of seven gory finishing blows, picked at random, that the
 player deals to an enemy.  foe_name is the enemy's name and weapon the
 player's weapon, which some of the texts name.
-Original address: 0x0041C4BE.
 */
 void show_gory_finishing_blow(                /* player's winning move, in words      */
                               char *foe_name, /*   the enemy's name */
@@ -9378,7 +9237,6 @@ void show_gory_finishing_blow(                /* player's winning move, in words
 Shows one of seven gory finishing blows, picked at random, that the
 player deals to an enemy.  foe_name is the enemy's name and weapon the
 player's weapon, which some of the texts name.
-Original address: 3:E9EB.
 */
 void show_gory_finishing_blow(/* player's winning move, in words      */
                               char* foe_name, /*   the enemy's name */
@@ -9481,7 +9339,6 @@ void show_gory_finishing_blow(/* player's winning move, in words      */
 Shows one of five cunning finishing moves, picked at random, that the
 player uses on an enemy.  foe_name is the enemy's name and weapon the
 player's weapon, which one of the texts names.
-Original address: 0x0041C6F4.
 */
 void show_cunning_finishing_move(                /* player's winning move, in words      */
                                  char *foe_name, /*   the enemy's name */
@@ -9491,7 +9348,6 @@ void show_cunning_finishing_move(                /* player's winning move, in wo
 Shows one of five cunning finishing moves, picked at random, that the
 player uses on an enemy.  foe_name is the enemy's name and weapon the
 player's weapon, which one of the texts names.
-Original address: 3:EC81.
 */
 void show_cunning_finishing_move(/* player's winning move, in words      */
                                  char* foe_name, /*   the enemy's name */
@@ -9583,7 +9439,6 @@ each of the five words of the configuration record that are not set to
 NONE, each time with an empty replacement, so these are taken out of
 the text (replace_word_in_text takes the word out when the
 replacement is empty).
-Original address: 0x0041C8C0.
 */
 #else
 /*
@@ -9597,7 +9452,6 @@ each of the five words of the configuration record that are not set to
 NONE, each time with an empty replacement, so these are taken out of
 the text (replace_word_in_text takes the word out when the
 replacement is empty).
-Original address: 3:EE9B.
 */
 #endif
 void clean_player_text(           /* clean a line of text                 */
@@ -9672,7 +9526,6 @@ hit_points and exp_needed (long) and in hp_gain, str_gain and def_gain
 (int); the figures grow with the number.  Master 12 only gets a name
 ("yourself").  Any other number leaves everything alone.  Called by
 training_master_hall with the level of the player as master_num.
-Original address: 0x0041CB69.
 */
 #else
 /*
@@ -9684,7 +9537,6 @@ hit_points and exp_needed (long) and in hp_gain, str_gain and def_gain
 (int); the figures grow with the number.  Master 12 only gets a name
 ("yourself").  Any other number leaves everything alone.  Called by
 training_master_hall with the level of the player as master_num.
-Original address: 3:F219.
 */
 #endif
 STATIC void
@@ -9866,7 +9718,6 @@ whatever the case of the letters, and repeats until find_str no longer
 occurs.  When the first letter of the match is in capitals (below "a")
 the first letter of repl is made a capital.  Works on copies of 500
 and 200 characters, so a longer text overflows them.
-Original address: 0x0041D059.
 */
 void replace_word_in_text(                /* replace a word in a text             */
                           char *find_str, /*   the word to find */
@@ -9879,7 +9730,6 @@ whatever the case of the letters, and repeats until find_str no longer
 occurs.  When the first letter of the match is in capitals (below "a")
 the first letter of repl is made a capital.  Works on copies of 500
 and 200 characters, so a longer text overflows them.
-Original address: 3:F7AB.
 */
 void replace_word_in_text(/* replace a word in a text             */
                           char* find_str, /*   the word to find */
@@ -9967,7 +9817,6 @@ Cleans a line of text typed by a player (clean_player_text) and then
 swaps eight rude words for mild ones, whatever their case: each rude
 word is replaced through replace_word_in_text by the word that follows it
 in this list.  The text is changed in place.
-Original address: 0x0041D27E.
 */
 #else
 /*
@@ -9975,7 +9824,6 @@ Cleans a line of text typed by a player (clean_player_text) and then
 swaps eight rude words for mild ones, whatever their case: each rude
 word is replaced through replace_word_in_text by the word that follows it
 in this list.  The text is changed in place.
-Original address: 3:FA7E.
 */
 #endif
 void filter_rude_words(           /* clean and tone down typed text       */

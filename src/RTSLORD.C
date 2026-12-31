@@ -207,7 +207,6 @@ terminator; the data files evidently come from a Pascal program) into
 a C string.  The text is copied from src, then cut off after len
 characters.  Returns dst.  Callers pass the record's length byte as len
 and the address of the characters that follow it as src.
-Original address: 0x0040115C.
 */
 char *pascal_to_c_string(           /* Pascal string to C string            */
                          char *dst, /*   buffer that receives the text      */
@@ -218,7 +217,6 @@ terminator; the data files evidently come from a Pascal program) into
 a C string.  The text is copied from src, then cut off after len
 characters.  Returns dst.  Callers pass the record's length byte as len
 and the address of the characters that follow it as src.
-Original address: 2:0000.
 */
 char* pascal_to_c_string(           /* Pascal string to C string            */
                          char* dst, /*   buffer that receives the text      */
@@ -244,7 +242,6 @@ but not on the screen, so the width asked of the padding routine is
 widened by the number of characters the codes occupy.  The result is
 built in a work buffer, passed through the colour-code translator and
 returned.
-Original address: 0x0040117D.
 */
 char *pad_colored_text(            /* pad text to a visible width          */
                        char *text, /*   text, may hold colour codes        */
@@ -256,7 +253,6 @@ but not on the screen, so the width asked of the padding routine is
 widened by the number of characters the codes occupy.  The result is
 built in a work buffer, passed through the colour-code translator and
 returned.
-Original address: 2:0038.
 */
 char* pad_colored_text(            /* pad text to a visible width          */
                        char* text, /*   text, may hold colour codes        */
@@ -290,7 +286,6 @@ helper opens its first file to read and its second to write; the rest
 of the damaged file is lost).  last_acct ends as the number of the last
 account (the count minus one), acct_cnt as the number of accounts
 with a name; both are -1 when there is no PLAYER.DAT.
-Original address: 0x004011CF.
 */
 #else
 /*
@@ -311,7 +306,6 @@ helper opens its first file to read and its second to write; the rest
 of the damaged file is lost).  last_acct ends as the number of the last
 account (the count minus one), acct_cnt as the number of accounts
 with a name; both are -1 when there is no PLAYER.DAT.
-Original address: 2:00A3.
 */
 #endif
 void load_player_file(void) /* load PLAYER.DAT into the list        */
@@ -567,14 +561,12 @@ done:
 Tests whether a file exists by opening it for reading.  Returns 1 when
 it can be opened, 0 when it cannot.  (sic) The file pointer is closed
 even when the open failed.
-Original address: 0x0040162D.
 */
 #else
 /*
 Tests whether a file exists by opening it for reading.  Returns 1 when
 it can be opened, 0 when it cannot.  (sic) The file pointer is closed
 even when the open failed.
-Original address: 2:04BE.
 */
 #endif
 char file_exists(            /* does the file exist?                 */
@@ -606,7 +598,6 @@ current channel's record (chan_a): both names, the level and the other
 figures the list screens show.  Called after the record was changed, so
 that the list agrees with it.  With trace set it reports the copy
 on the sysop's screen.
-Original address: 0x0040165A.
 */
 #else
 /*
@@ -615,7 +606,6 @@ current channel's record (chan_a): both names, the level and the other
 figures the list screens show.  Called after the record was changed, so
 that the list agrees with it.  With trace set it reports the copy
 on the sysop's screen.
-Original address: 2:0511.
 */
 #endif
 void refresh_list_from_chan_a(void) /* update the list from channel A       */
@@ -654,7 +644,6 @@ decimal text and appended to a work buffer, a comma after every third
 one, and the buffer is reversed.  A number of fewer than four digits is
 returned as it is.  (sic) The result lives in the function's own stack
 frame and is only good until the next call.
-Original address: 0x00401842.
 */
 char *format_with_commas(          /* number with thousands commas         */
 #else
@@ -665,7 +654,6 @@ decimal text and appended to a work buffer, a comma after every third
 one, and the buffer is reversed.  A number of fewer than four digits is
 returned as it is.  (sic) The result lives in the function's own stack
 frame and is only good until the next call.
-Original address: 2:070F.
 */
 char* format_with_commas(          /* number with thousands commas         */
 #endif
@@ -713,7 +701,6 @@ Like refresh_list_from_chan_a but for the second channel (chan_b), the account
 whose number is kept in the player record at +0x277.  The record at
 +0x243 is not touched here.  (sic) The sysop trace line prints the
 current player's account number (+0x22D), not the one that was copied.
-Original address: 0x004018E7.
 */
 #else
 /*
@@ -721,7 +708,6 @@ Like refresh_list_from_chan_a but for the second channel (chan_b), the account
 whose number is kept in the player record at +0x277.  The record at
 +0x243 is not touched here.  (sic) The sysop trace line prints the
 current player's account number (+0x22D), not the one that was copied.
-Original address: 2:07ED.
 */
 #endif
 void refresh_list_from_chan_b(void) /* update the list from channel B       */
@@ -754,13 +740,11 @@ void refresh_list_from_chan_b(void) /* update the list from channel B       */
 /*
 Points chan_a (the module's record for this user's channel) and curplr
 (the player block entry for this channel) at the current user.
-Original address: 0x00401AA0.
 */
 #else
 /*
 Points chan_a (the module's record for this user's channel) and curplr
 (the player block entry for this channel) at the current user.
-Original address: 2:09BB.
 */
 #endif
 void select_current_user(void) /* select the current user's records    */
@@ -779,7 +763,6 @@ stored there; when there is none the record is appended to the file
 as a new account.  Either way the account number goes into the player
 record (+0x22D), the names go into the list and the player's name
 fields, and the list entry is refreshed (refresh_list_from_chan_a).
-Original address: 0x00401AD5.
 */
 #else
 /*
@@ -791,7 +774,6 @@ stored there; when there is none the record is appended to the file
 as a new account.  Either way the account number goes into the player
 record (+0x22D), the names go into the list and the player's name
 fields, and the list entry is refreshed (refresh_list_from_chan_a).
-Original address: 2:0A07.
 */
 #endif
 void add_player_account(void) /* add the current account              */
@@ -890,7 +872,6 @@ Writes the current user's record (chan_a) back to its slot in
 PLAYER.DAT, at the byte position account number times sizeof(struct chan).  An account
 number beyond the last known account is refused with an error line on
 the sysop's screen.  Does nothing when PLAYER.DAT is missing.
-Original address: 0x00401DA6.
 */
 #else
 /*
@@ -898,7 +879,6 @@ Writes the current user's record (chan_a) back to its slot in
 PLAYER.DAT, at the byte position account number times 0xEC.  An account
 number beyond the last known account is refused with an error line on
 the sysop's screen.  Does nothing when PLAYER.DAT is missing.
-Original address: 2:0C88.
 */
 #endif
 STATIC void save_player_record(void) /* save the current account             */
@@ -948,7 +928,6 @@ module starts.  When the file does not exist it is created from the
 defaults set here: the preset texts, the limits and the settings the
 sysop editor changes later.  (sic) The
 failed open is followed by an fclose of the null pointer.
-Original address: 0x00401E68.
 */
 #else
 /*
@@ -957,7 +936,6 @@ module starts.  When the file does not exist it is created from the
 defaults set here: the preset texts, the limits and the settings the
 sysop editor changes later.  (sic) The
 failed open is followed by an fclose of the null pointer.
-Original address: 2:0D75.
 */
 #endif
 STATIC void load_config_file(void) /* load or create LORDCFG.DAT           */
@@ -1042,7 +1020,6 @@ file MPSWALL.DLL can be found, one line (the module number, spaces and
 the module's name) is appended to MPSCLUNC.DAT, which is opened for
 reading and writing or, when it does not exist yet, created.  Without
 that other module nothing happens.  Called once from init__rtslord.
-Original address: 2:0F99.
 */
 STATIC void
 register_in_mpsclunc(                /* add the game to MPSCLUNC.DAT         */
@@ -1078,7 +1055,6 @@ IGMLIST.DAT (the module number, then the game's own entry).  Then it
 opens the message file, allocates the player records (sizeof(struct plyr) bytes per
 channel) and two arrays of channel records (sizeof(struct chan) bytes per channel),
 clears the list of players and loads PLAYER.DAT and LORDCFG.DAT.
-Original address: 0x00402099.
 */
 void EXPORT init__rtslord2(void) {
 #else
@@ -1093,7 +1069,6 @@ IGMLIST.DAT (the module number, then the game's own entry).  Then it
 opens the message file, allocates the player records (0x4B0 bytes per
 channel) and two arrays of channel records (0xEC bytes per channel),
 clears the list of players and loads PLAYER.DAT and LORDCFG.DAT.
-Original address: 2:1037.
 */
 void EXPORT init__rtslord(void) {
 #endif
@@ -1215,14 +1190,12 @@ void EXPORT init__rtslord(void) {
 Copies a text into a buffer and returns its length.  The channel-record
 fields that hold a Pascal string are filled with it (the length goes
 into the byte in front of the text).
-Original address: 0x00402330.
 */
 #else
 /*
 Copies a text into a buffer and returns its length.  The channel-record
 fields that hold a Pascal string are filled with it (the length goes
 into the byte in front of the text).
-Original address: 2:12ED.
 */
 #endif
 int copy_text_return_len(           /* copy a text, return its length       */
@@ -1249,7 +1222,6 @@ old the game is and how many players it has (or, in the case of a game
 with a time limit, who is at the top of the list), then waits for ENTER
 and leaves the user at the state that follows the title.  Returns 1 when
 the module takes the user, 0 when it does not.
-Original address: 0x0040234D.
 */
 #else
 /*
@@ -1262,7 +1234,6 @@ old the game is and how many players it has (or, in the case of a game
 with a time limit, who is at the top of the list), then waits for ENTER
 and leaves the user at the state that follows the title.  Returns 1 when
 the module takes the user, 0 when it does not.
-Original address: 2:131F.
 */
 #endif
 int game_logon_routine(void) /* logon routine (lonrou)               */
@@ -1375,14 +1346,12 @@ int game_logon_routine(void) /* logon routine (lonrou)               */
 User logoff routine of the module: points chan_a, chan_b and curplr at
 this channel's records again and clears the player's name and account
 number.  Always returns 0.
-Original address: 0x0040263F.
 */
 #else
 /*
 User logoff routine of the module: points chan_a, chan_b and curplr at
 this channel's records again and clears the player's name and account
 number.  Always returns 0.
-Original address: 2:15EE.
 */
 #endif
 int game_logoff_routine(void) /* logoff routine (lofrou)              */
@@ -1399,7 +1368,6 @@ int game_logoff_routine(void) /* logoff routine (lofrou)              */
 /*
 Sends a text to the current player's channel one character at a time
 (chiout) until the terminating NUL.
-Original address: 0x004026B4.
 */
 STATIC void send_string_to_channel(            /* output a string character by character*/
                                    char *text) /*   text to send */
@@ -1407,7 +1375,6 @@ STATIC void send_string_to_channel(            /* output a string character by c
 /*
 Sends a text to the current player's channel one character at a time
 (chiout) until the terminating NUL.
-Original address: 2:167D.
 */
 STATIC void send_string_to_channel(/* output a string character by character*/
                                    char* text) /*   text to send */
@@ -1429,7 +1396,6 @@ happens next depends on the input mode word of the player's record
 (+0x3BC): in modes 0 and 1 the character is saved in the record (+0x261)
 and the caller sees a carriage return instead; in mode 3 only a
 carriage return is saved.  Returns the (possibly replaced) character.
-Original address: 0x004026E5.
 */
 #else
 /*
@@ -1440,7 +1406,6 @@ happens next depends on the input mode word of the player's record
 (+0x3BC): in modes 0 and 1 the character is saved in the record (+0x261)
 and the caller sees a carriage return instead; in mode 3 only a
 carriage return is saved.  Returns the (possibly replaced) character.
-Original address: 2:16C2.
 */
 #endif
 char filter_keystroke(          /* keystroke filter                     */
@@ -1502,7 +1467,6 @@ a new player (twenty hit points, a stick, a coat, the gold from the
 configuration, today's time of day as the time stamp and so on) and
 clears every other figure.  The record is the sizeof(struct chan)-byte one of
 PLAYER.DAT.
-Original address: 0x00402766.
 */
 void set_new_player_defaults(                  /* set a record to new-player defaults  */
                              struct chan *rec) /*   record to fill */
@@ -1513,7 +1477,6 @@ a new player (twenty hit points, a stick, a coat, the gold from the
 configuration, today's time of day as the time stamp and so on) and
 clears every other figure.  The record is the 0xEC-byte one of
 PLAYER.DAT.
-Original address: 2:1752.
 */
 void set_new_player_defaults(/* set a record to new-player defaults  */
                              struct chan* rec) /*   record to fill */
@@ -1610,7 +1573,6 @@ void set_new_player_defaults(/* set a record to new-player defaults  */
 Pads or cuts a text to a width.  The text is copied to a work buffer
 (buf160d), cut off at width characters and, if it is shorter, filled up
 with spaces on the right.  Returns the work buffer.
-Original address: 0x00402979.
 */
 STATIC char *pad_text_to_width(            /* cut or pad a text to a width         */
                                char *text, /*   text */
@@ -1619,7 +1581,6 @@ STATIC char *pad_text_to_width(            /* cut or pad a text to a width      
 Pads or cuts a text to a width.  The text is copied to a work buffer
 (buf160d), cut off at width characters and, if it is shorter, filled up
 with spaces on the right.  Returns the work buffer.
-Original address: 2:1A09.
 */
 STATIC char* pad_text_to_width(/* cut or pad a text to a width         */
                                char* text, /*   text */
@@ -1648,7 +1609,6 @@ Strips the colour codes from a text.  A back-quote and the character
 after it are dropped (a back-quote followed by 'r' takes one more
 character with it); every other character is appended to the work
 buffer buf140f, which is returned.
-Original address: 0x004029C1.
 */
 char *strip_color_codes(            /* text without colour codes            */
                         char *text) /*   text, may hold colour codes        */
@@ -1658,7 +1618,6 @@ Strips the colour codes from a text.  A back-quote and the character
 after it are dropped (a back-quote followed by 'r' takes one more
 character with it); every other character is appended to the work
 buffer buf140f, which is returned.
-Original address: 2:1A68.
 */
 char* strip_color_codes(            /* text without colour codes            */
                         char* text) /*   text, may hold colour codes        */
@@ -1692,7 +1651,6 @@ record and the player is left at the "more" state.  When the end of the
 file is met the record's line count and file name are cleared and the
 caller is told the file is finished (return 0); returns 1 when a page
 has been shown and more follows.
-Original address: 0x00402A06.
 */
 #else
 /*
@@ -1706,7 +1664,6 @@ record and the player is left at the "more" state.  When the end of the
 file is met the record's line count and file name are cleared and the
 caller is told the file is finished (return 0); returns 1 when a page
 has been shown and more follows.
-Original address: 2:1AD9.
 */
 #endif
 int show_text_file_page(             /* show a text file page by page        */
@@ -1856,7 +1813,6 @@ appended to the temporary file Q<account>.TMP (the reply text).  A
 missing file gives a message and the value 2; the end of the file removes
 the question file and gives 0; a page that was shown and has more to come
 gives 1 (the player is left at the "more" prompt).
-Original address: 0x00402E25.
 */
 STATIC int show_question_page(             /* show a page of a question file       */
                               char *fname) /*   name of the file */
@@ -1876,7 +1832,6 @@ appended to the temporary file Q<account>.TMP (the reply text).  A
 missing file gives a message and the value 2; the end of the file removes
 the question file and gives 0; a page that was shown and has more to come
 gives 1 (the player is left at the "more" prompt).
-Original address: 2:1EF5.
 */
 STATIC int show_question_page(/* show a page of a question file       */
                               char* fname) /*   name of the file */
@@ -2042,13 +1997,11 @@ STATIC int show_question_page(/* show a page of a question file       */
 /*
 Writes the configuration record (lordcfg, sizeof(struct cfg) bytes) to LORDCFG.DAT,
 replacing the file.  Called by the new-day routine, and from RTSLORD2.
-Original address: 0x00403367.
 */
 #else
 /*
 Writes the configuration record (lordcfg, 0x104B bytes) to LORDCFG.DAT,
 replacing the file.  Called by the new-day routine, and from RTSLORD2.
-Original address: 2:2456.
 */
 #endif
 void save_config_file(void) /* write LORDCFG.DAT                    */
@@ -2079,14 +2032,12 @@ void save_config_file(void) /* write LORDCFG.DAT                    */
 Appends one separator line (a row of coloured dashes) to the log file
 LOGNOW.TXT.  Called by the new-day routine and from RTSLORD2 and
 RTSLORD3.
-Original address: 0x004033B8.
 */
 #else
 /*
 Appends one separator line (a row of coloured dashes) to the log file
 LOGNOW.TXT.  Called by the new-day routine and from RTSLORD2 and
 RTSLORD3.
-Original address: 2:24B8.
 */
 #endif
 void log_separator_line(void) /* add a separator to LOGNOW.TXT        */
@@ -2106,7 +2057,6 @@ void log_separator_line(void) /* add a separator to LOGNOW.TXT        */
 /*
 Tells whether the flag word at +0x48 of a list entry (lordlist) is non-zero.
 Called from RTSLORD2 and RTSLORD3.
-Original address: 0x004033E9.
 */
 char list_flag_set(         /* test a list entry's flag word        */
                    int idx) /*   list index (account number)        */
@@ -2114,7 +2064,6 @@ char list_flag_set(         /* test a list entry's flag word        */
 /*
 Tells whether the flag word at +0x48 of a list entry (lordlist) is non-zero.
 Called from RTSLORD2 and RTSLORD3.
-Original address: 2:24EF.
 */
 int list_flag_set(         /* test a list entry's flag word        */
                   int idx) /*   list index (account number)        */
@@ -2135,7 +2084,6 @@ Looks through all channels for a player record whose name (colour codes
 removed) is longer than two characters and whose account number (+0x22D)
 is the given one.  The record last examined stays in othplr and othusn.
 Returns 1 when such a player is online, else 0.
-Original address: 0x00403402.
 */
 char find_player_by_account(             /* is this account online?              */
                             int acct_no) /*   account number to look for */
@@ -2145,7 +2093,6 @@ Looks through all channels for a player record whose name (colour codes
 removed) is longer than two characters and whose account number (+0x22D)
 is the given one.  The record last examined stays in othplr and othusn.
 Returns 1 when such a player is online, else 0.
-Original address: 2:2513.
 */
 int find_player_by_account(/* is this account online?              */
                            int acct_no) /*   account number to look for */
@@ -2176,7 +2123,6 @@ The same search as find_player_by_account, but it compares the second
 account number of the record (+0x277) and only looks at records whose flag
 at +0x262 is set.  When no channel matches, the current user's record is
 selected again (select_current_user) before 0 is returned.
-Original address: 0x00403478.
 */
 char find_player_by_partner(             /* is the partner online?               */
                             int acct_no) /*   account number to look for */
@@ -2186,7 +2132,6 @@ The same search as find_player_by_account, but it compares the second
 account number of the record (+0x277) and only looks at records whose flag
 at +0x262 is set.  When no channel matches, the current user's record is
 selected again (select_current_user) before 0 is returned.
-Original address: 2:25A7.
 */
 int find_player_by_partner(/* is the partner online?               */
                            int acct_no) /*   account number to look for */
@@ -2230,7 +2175,6 @@ its flag byte (+0x9A) cleared and the stamp set to the game day.  At the
 end the copy PLAYER.BAK is handed to the file-copy helper with PLAYER.DAT
 as the target, the player file is reloaded and the daily news screen is
 rebuilt.
-Original address: 0x004034FE.
 */
 #else
 /*
@@ -2250,7 +2194,6 @@ its flag byte (+0x9A) cleared and the stamp set to the game day.  At the
 end the copy PLAYER.BAK is handed to the file-copy helper with PLAYER.DAT
 as the target, the player file is reloaded and the daily news screen is
 rebuilt.
-Original address: 2:264B.
 */
 #endif
 STATIC void new_day_rotation(void) /* rotate the logs and the player file  */
@@ -2425,14 +2368,12 @@ STATIC void new_day_rotation(void) /* rotate the logs and the player file  */
 Sends the text collected for a channel and clears the output buffer, so
 that the next prf() starts afresh (outprf, then clrprf).  Called 13 times
 after a screen or a line of text.
-Original address: 0x00403833.
 */
 #else
 /*
 Sends the text collected for a channel and clears the output buffer, so
 that the next prf() starts afresh (outprf, then clrprf).  Called 13 times
 after a screen or a line of text.
-Original address: 2:29F2.
 */
 #endif
 void flush_output(          /* send and clear the output buffer     */
@@ -2454,7 +2395,6 @@ redrawn and the flag cleared; with the pending key (buf9c12[0]) 'A' the
 player is told that it is not their turn; 'Y' calls 2:7138, then 'S' or
 'V' call 3:B1D6 and 'P' calls 4:0000 (each followed by a blank line and
 the prompt, 2:D645).  Always returns 1.
-Original address: 0x00403846.
 */
 #else
 /*
@@ -2468,7 +2408,6 @@ redrawn and the flag cleared; with the pending key (buf9c12[0]) 'A' the
 player is told that it is not their turn; 'Y' calls 2:7138, then 'S' or
 'V' call 3:B1D6 and 'P' calls 4:0000 (each followed by a blank line and
 the prompt, 2:D645).  Always returns 1.
-Original address: 2:2A10.
 */
 #endif
 STATIC int turn_notice(void) /* handle the partner's turn            */
@@ -2533,7 +2472,6 @@ message follows.  The uses left of the three special skills (channel
 record +0xD9, +0xDA and +0xDB: death knight attack, mystical and thieving
 skills) are listed when non-zero, and the prompt message ends the screen
 with the player's list-entry name.
-Original address: 0x004039AE.
 */
 #else
 /*
@@ -2545,7 +2483,6 @@ message follows.  The uses left of the three special skills (channel
 record +0xD9, +0xDA and +0xDB: death knight attack, mystical and thieving
 skills) are listed when non-zero, and the prompt message ends the screen
 with the player's list-entry name.
-Original address: 2:2B73.
 */
 #endif
 void show_own_fight_status(void) /* show gold and special skill uses     */
@@ -2605,7 +2542,6 @@ uses left of the three special skills (second channel record +0xD9,
 +0xDA and +0xDB: death knight attack, mystical and thieving skills) are
 listed when non-zero, and the prompt message ends the screen with the
 current player's text field (+0x3BE).
-Original address: 0x00403B91.
 */
 #else
 /*
@@ -2620,7 +2556,6 @@ uses left of the three special skills (second channel record +0xD9,
 +0xDA and +0xDB: death knight attack, mystical and thieving skills) are
 listed when non-zero, and the prompt message ends the screen with the
 current player's text field (+0x3BE).
-Original address: 2:2D80.
 */
 #endif
 STATIC void show_opponent_fight_status(
@@ -2675,7 +2610,6 @@ returns the result, which is built in a 255-byte buffer shared by all
 calls (27 callers).  A back-quote and one character select a colour,
 "r" and a digit after the back-quote a background colour; any other
 character is copied as it is.
-Original address: 0x00403D6D.
 */
 char *colour_to_ansi_buf1(            /* translate colour codes, buf 1   */
                           char *text) /*   text with colour codes             */
@@ -2686,7 +2620,6 @@ returns the result, which is built in a 255-byte buffer shared by all
 calls (27 callers).  A back-quote and one character select a colour,
 "r" and a digit after the back-quote a background colour; any other
 character is copied as it is.
-Original address: 2:2F86.
 */
 char* colour_to_ansi_buf1(            /* translate colour codes, buf 1   */
                           char* text) /*   text with colour codes             */
@@ -2801,7 +2734,6 @@ char* colour_to_ansi_buf1(            /* translate colour codes, buf 1   */
 Same translation as the first colour-code translator (2:2F86), with the
 same table of 26 codes, but built in a second 255-byte buffer of its
 own and called from 8 places.
-Original address: 0x00403FF8.
 */
 char *colour_to_ansi_buf2(            /* translate colour codes, buf 2   */
                           char *text) /*   text with colour codes             */
@@ -2810,7 +2742,6 @@ char *colour_to_ansi_buf2(            /* translate colour codes, buf 2   */
 Same translation as the first colour-code translator (2:2F86), with the
 same table of 26 codes, but built in a second 255-byte buffer of its
 own and called from 8 places.
-Original address: 2:3303.
 */
 char* colour_to_ansi_buf2(            /* translate colour codes, buf 2   */
                           char* text) /*   text with colour codes             */
@@ -2929,7 +2860,6 @@ commas) and, when the player fell and a fairy was trapped earlier,
 revives the player.  It then tells the cases apart by the opponent
 (account number in +0x277, hit points of the opponent in +0x445, the
 opponent's strength in +0x251) and by the player's own hit points.
-Original address: 0x00404283.
 */
 #else
 /*
@@ -2940,7 +2870,6 @@ commas) and, when the player fell and a fairy was trapped earlier,
 revives the player.  It then tells the cases apart by the opponent
 (account number in +0x277, hit points of the opponent in +0x445, the
 opponent's strength in +0x251) and by the player's own hit points.
-Original address: 2:3680.
 */
 #endif
 int resolve_fight_outcome(void) {
@@ -3343,7 +3272,6 @@ A positive result is announced with message HITBACK (opponent, "its",
 "his" or "her" by the account in +0x277, attack, amount with commas) and
 taken off the hit points at chan_a +0x48; zero or less gives the miss
 message MISSED.
-Original address: 0x004052AA.
 */
 #else
 /*
@@ -3360,7 +3288,6 @@ A positive result is announced with message HITBACK (opponent, "its",
 "his" or "her" by the account in +0x277, attack, amount with commas) and
 taken off the hit points at chan_a +0x48; zero or less gives the miss
 message MISSED.
-Original address: 2:4883.
 */
 #endif
 void monster_hits_back(void) {
@@ -3482,7 +3409,6 @@ works:
 Several tails are written out once in every arm and joined by the compiler;
 the jumps into the strike code (strike_lands, strike_done, monsters_turn,
 escape) are real gotos of the original.
-Original address: 0x004054C2.
 */
 #else
 /*
@@ -3523,7 +3449,6 @@ works:
 Several tails are written out once in every arm and joined by the compiler;
 the jumps into the strike code (strike_lands, strike_done, monsters_turn,
 escape) are real gotos of the original.
-Original address: 2:4B58.
 */
 #endif
 int fight_round_key_command(void) /* fight round: key of a fighter        */
@@ -4379,7 +4304,6 @@ Asks for a player name (message 73, "full or partial name"): the prompt
 is sent and the player record is set up to wait for the answer (state
 word +0x235 = 73, +0x27F = 5, +0x3BC = 2), with the chosen account
 (+0x277) and the pending mail number (+0x281) cleared to -1.
-Original address: 0x00406F82.
 */
 #else
 /*
@@ -4387,7 +4311,6 @@ Asks for a player name (message 73, "full or partial name"): the prompt
 is sent and the player record is set up to wait for the answer (state
 word +0x235 = 73, +0x27F = 5, +0x3BC = 2), with the chosen account
 (+0x277) and the pending mail number (+0x281) cleared to -1.
-Original address: 2:659E.
 */
 #endif
 void prompt_for_player_name(void) /* ask for a player name                */
@@ -4415,7 +4338,6 @@ must be above 11, else the same call as H), _ (the sysop hand-off), B
 +0x71 and cleared) and L (a one in seven chance of the hand-off, else
 the call for the level).  Most arms hand control to the screen routine
 that follows and return 1.
-Original address: 0x00406FD4.
 */
 #else
 /*
@@ -4432,7 +4354,6 @@ must be above 11, else the same call as H), _ (the sysop hand-off), B
 +0x71 and cleared) and L (a one in seven chance of the hand-off, else
 the call for the level).  Most arms hand control to the screen routine
 that follows and return 1.
-Original address: 2:65E9.
 */
 #endif
 STATIC int town_square_extra_commands(void) /* Town Square key commands */
@@ -4636,7 +4557,6 @@ name.  With Y the message 140 is shown, two remarks follow when the
 player's word +0x26C is set (a fairy sneaks away) and when the channel's
 byte +0x9B is set (the innkeeper offers a free night), and 0 is
 returned; any other key returns 1.
-Original address: 0x0040745E.
 */
 #else
 /*
@@ -4648,7 +4568,6 @@ name.  With Y the message 140 is shown, two remarks follow when the
 player's word +0x26C is set (a fairy sneaks away) and when the channel's
 byte +0x9B is set (the innkeeper offers a free night), and 0 is
 returned; any other key returns 1.
-Original address: 2:6AAA.
 */
 #endif
 STATIC int quit_to_fields_answer(void) /* answer to the quit-to-fields prompt */
@@ -4693,7 +4612,6 @@ into 28 short texts (figures with thousands separators, the two Pascal
 strings, "Nobody", "Male" or "Female", "Yes!" or "No!", "Alive" or
 "Dead"), and the screen message (number 259) is shown with all of them
 in the order of its fields.
-Original address: 0x00407543.
 */
 #else
 /*
@@ -4703,7 +4621,6 @@ into 28 short texts (figures with thousands separators, the two Pascal
 strings, "Nobody", "Male" or "Female", "Yes!" or "No!", "Alive" or
 "Dead"), and the screen message (number 259) is shown with all of them
 in the order of its fields.
-Original address: 2:6B99.
 */
 #endif
 void show_sysop_player_edit(void) /* show the sysop player edit screen    */
@@ -4806,14 +4723,12 @@ void show_sysop_player_edit(void) /* show the sysop player edit screen    */
 Sends the prompt of message 50 (the player is asked what to scream to
 everybody) and sets the player record to wait for it: +0x3BC = 2 and
 +0x241 = 1.
-Original address: 0x00407A3D.
 */
 #else
 /*
 Sends the prompt of message 50 (the player is asked what to scream to
 everybody) and sets the player record to wait for it: +0x3BC = 2 and
 +0x241 = 1.
-Original address: 2:7138.
 */
 #endif
 STATIC void prompt_for_scream(void) /* ask what to scream                   */
@@ -4838,7 +4753,6 @@ colour code in front, `2 for announcements and mail and `% for the
 dirt, and the message-writing prompt (113) shown again.  The first call
 with the second-screen flag set (+0x3BA) ends the session with the input
 mask (btumil) and the header message (116, "Enter message now").
-Original address: 0x00407A61.
 */
 #else
 /*
@@ -4855,7 +4769,6 @@ colour code in front, `2 for announcements and mail and `% for the
 dirt, and the message-writing prompt (113) shown again.  The first call
 with the second-screen flag set (+0x3BA) ends the session with the input
 mask (btumil) and the header message (116, "Enter message now").
-Original address: 2:7162.
 */
 #endif
 int message_text_input(void) /* announcement and mail input          */
@@ -5059,7 +4972,6 @@ to set the substate and call the hot-key menu reader.  Then:
     IGM is added to the activated list and announced with its comment,
     and a name that is not loaded is refused.
 Returns 1, or what the main menu returns.
-Original address: 0x00407DBB.
 */
 #else
 /*
@@ -5084,7 +4996,6 @@ to set the substate and call the hot-key menu reader.  Then:
     IGM is added to the activated list and announced with its comment,
     and a name that is not loaded is refused.
 Returns 1, or what the main menu returns.
-Original address: 2:749A.
 */
 #endif
 int igm_manager_command(void) {
@@ -5413,7 +5324,6 @@ status, players, bank transfers, kid mode, a remark about the player),
 U, L, S, O, W, G, E (expert mode), C, M, D, V, A, K, F, H, T, Y, I, P
 and the space bar; most keys hand control to the screen routine that
 follows and return 1.
-Original address: 0x004086B4.
 */
 #else
 /*
@@ -5431,7 +5341,6 @@ status, players, bank transfers, kid mode, a remark about the player),
 U, L, S, O, W, G, E (expert mode), C, M, D, V, A, K, F, H, T, Y, I, P
 and the space bar; most keys hand control to the screen routine that
 follows and return 1.
-Original address: 2:7DED.
 */
 #endif
 int main_menu_command(void) {
@@ -5782,13 +5691,11 @@ int main_menu_command(void) {
 /*
 Clears the screen (message 13), calls the routine at 2:B1D6, sets the
 flag at +0x239 and puts the player in state 4.
-Original address: 0x00409134.
 */
 #else
 /*
 Clears the screen (message 13), calls the routine at 2:B1D6, sets the
 flag at +0x239 and puts the player in state 4.
-Original address: 2:87E3.
 */
 #endif
 STATIC int clear_and_show_menu(void) {
@@ -5819,7 +5726,6 @@ Children (+0xD2) inspire extra hit points, a gold balance of more than
 is announced in the mail file of both partners.  A character who
 already entered today (+0x81 equal to the day) is sent on to the next
 screen at once.
-Original address: 0x00409162.
 */
 #else
 /*
@@ -5841,7 +5747,6 @@ Children (+0xD2) inspire extra hit points, a gold balance of more than
 is announced in the mail file of both partners.  A character who
 already entered today (+0x81 equal to the day) is sent on to the next
 screen at once.
-Original address: 2:8815.
 */
 #endif
 STATIC int daily_entry_to_realm(void) {
@@ -6126,7 +6031,6 @@ the check at 2:23A0, longer than 19 characters, shorter than 3 or equal
 to a name already in the list (after the colour codes are removed) get
 the matching message and the question again.  A good name is copied to
 the channel record (name, user-id) and the next screen is started.
-Original address: 0x004099E8.
 */
 #else
 /*
@@ -6139,7 +6043,6 @@ the check at 2:23A0, longer than 19 characters, shorter than 3 or equal
 to a name already in the list (after the colour codes are removed) get
 the matching message and the question again.  A good name is copied to
 the channel record (name, user-id) and the next screen is started.
-Original address: 2:90D5.
 */
 #endif
 STATIC int new_player_name_entry(void) {
@@ -6226,7 +6129,6 @@ the "game full" message is sent with the pause message and the player
 goes back to state 0x11B; otherwise the name prompt follows (state 0x24
 and the routine at 2:90D5).  N or Q: the mask is cleared and the loser
 message is shown (returns 0).
-Original address: 0x00409C83.
 */
 #else
 /*
@@ -6238,7 +6140,6 @@ the "game full" message is sent with the pause message and the player
 goes back to state 0x11B; otherwise the name prompt follows (state 0x24
 and the routine at 2:90D5).  N or Q: the mask is cleared and the loser
 message is shown (returns 0).
-Original address: 2:9398.
 */
 #endif
 STATIC int join_game_question(void) {
@@ -6297,7 +6198,6 @@ backspaces that erase the prompt are sent, and the flag in +0x27B
 the routine to continue with: 2:355F or 2:3E9D (by sex, +0xA2 = 0 or
 5), 2:117D after the "second screen" message, the status screens (state
 0xEE), the forest menu at 2:B2B0 (state 0x11B) or 2:ED58.
-Original address: 0x00409DBC.
 */
 #else
 /*
@@ -6308,7 +6208,6 @@ backspaces that erase the prompt are sent, and the flag in +0x27B
 the routine to continue with: 2:355F or 2:3E9D (by sex, +0xA2 = 0 or
 5), 2:117D after the "second screen" message, the status screens (state
 0xEE), the forest menu at 2:B2B0 (state 0x11B) or 2:ED58.
-Original address: 2:94BE.
 */
 #endif
 STATIC int resume_saved_state(void) {
@@ -6376,7 +6275,6 @@ the user-id of a record equals the user's, the account number is set
 (+0x22D = the record number), the game name is copied from the record
 and the list entry is refreshed (returns 1).  Returns 0 when the file
 is missing or the user has no record.
-Original address: 0x00409F4E.
 */
 #else
 /*
@@ -6386,7 +6284,6 @@ the user-id of a record equals the user's, the account number is set
 (+0x22D = the record number), the game name is copied from the record
 and the list entry is refreshed (returns 1).  Returns 0 when the file
 is missing or the user has no record.
-Original address: 2:965E.
 */
 #endif
 STATIC char find_player_by_userid(void) {
@@ -6460,7 +6357,6 @@ speaker's channel record (+0x9A: dead, +0xA2: sex).  Each message is
 sent at once with outprf, the current-player pointer is left on the
 last listener while the loop runs, and select_current_user puts it
 back at the end.
-Original address: 0x0040A058.
 */
 void send_jabber_message(              /* one chat line to all listeners       */
                          char *text,   /*   the words spoken                   */
@@ -6479,7 +6375,6 @@ speaker's channel record (+0x9A: dead, +0xA2: sex).  Each message is
 sent at once with outprf, the current-player pointer is left on the
 last listener while the loop runs, and select_current_user puts it
 back at the end.
-Original address: 2:9787.
 */
 void send_jabber_message(            /* one chat line to all listeners       */
                          char* text, /*   the words spoken                   */
@@ -6537,7 +6432,6 @@ active user, and every player with a real name (more than two
 letters) in state 0xC3 who is not the current player (compared by
 account number, +0x22D) gets message BATMES with the text, sent at
 once.  The current-player pointer is restored at the end.
-Original address: 0x0040A228.
 */
 void send_action_to_others(            /* action line to the other listeners   */
                            char *text) /*   the words (translated in place) */
@@ -6550,7 +6444,6 @@ active user, and every player with a real name (more than two
 letters) in state 0xC3 who is not the current player (compared by
 account number, +0x22D) gets message BATMES with the text, sent at
 once.  The current-player pointer is restored at the end.
-Original address: 2:9959.
 */
 void send_action_to_others(/* action line to the other listeners   */
                            char* text) /*   the words (translated in place) */
@@ -6605,7 +6498,6 @@ text is translated in place, then for each active user (the kernel's
 0xC3 gets message BATMES and a player in state 0xC4, a fighter, gets
 BATMESF followed by a call to the kernel's injoth routine.  The
 current-player pointer is restored at the end.
-Original address: 0x0040A317.
 */
 void send_action_to_everyone(            /* action line to all in the room      */
                              char *text) /*   the words (translated in place) */
@@ -6617,7 +6509,6 @@ text is translated in place, then for each active user (the kernel's
 0xC3 gets message BATMES and a player in state 0xC4, a fighter, gets
 BATMESF followed by a call to the kernel's injoth routine.  The
 current-player pointer is restored at the end.
-Original address: 2:9AC7.
 */
 void send_action_to_everyone(/* action line to all in the room      */
                              char* text) /*   the words (translated in place) */
@@ -6682,7 +6573,6 @@ a note when the player's list entry shows a non-zero flag (+0x40, the
 a closing phrase and the ones between are separated by commas.
 Nobody else here, or just one, gets a sentence of its own, and the
 jabber prompt (JABPRMT) follows.
-Original address: 0x0040A41C.
 */
 #else
 /*
@@ -6697,7 +6587,6 @@ a note when the player's list entry shows a non-zero flag (+0x40, the
 a closing phrase and the ones between are separated by commas.
 Nobody else here, or just one, gets a sentence of its own, and the
 jabber prompt (JABPRMT) follows.
-Original address: 2:9C59.
 */
 #endif
 void show_jabber_room_members(void) {
@@ -6775,7 +6664,6 @@ opponent's key reply is AMDTRYSP, and the function returns 1).
 Otherwise the challenger strikes first, both players are told the hit
 points (message NOTYET with the two figures and the name text) and the
 fight loop 4B58 is entered; its result is returned.
-Original address: 0x0040A6CF.
 */
 #else
 /*
@@ -6793,7 +6681,6 @@ opponent's key reply is AMDTRYSP, and the function returns 1).
 Otherwise the challenger strikes first, both players are told the hit
 points (message NOTYET with the two figures and the name text) and the
 fight loop 4B58 is entered; its result is returned.
-Original address: 2:9F56.
 */
 #endif
 int start_jabber_challenge(void) {
@@ -6935,7 +6822,6 @@ The fight loop 4B58 is entered, or, after the surprise and when the
 hit points (+0x48) have run out, the defeat routine 3680.  An N answer
 only tells the player that the attack was rethought.  Returns 1
 unless a fight routine says otherwise.
-Original address: 0x0040AB4B.
 */
 #else
 /*
@@ -6953,7 +6839,6 @@ The fight loop 4B58 is entered, or, after the surprise and when the
 hit points (+0x48) have run out, the defeat routine 3680.  An N answer
 only tells the player that the attack was rethought.  Returns 1
 unless a fight routine says otherwise.
-Original address: 2:A473.
 */
 #endif
 STATIC int jabber_attack_answer(void) {
@@ -7081,7 +6966,6 @@ reader.  Then, in the order the tests are made:
     today), otherwise a temporary file is started, the text is collected
     with message_text_input and the file name is kept at +0x201.
 Returns 1, or what the routine it hands over to returns.
-Original address: 0x0040ADFE.
 */
 #else
 /*
@@ -7112,7 +6996,6 @@ reader.  Then, in the order the tests are made:
     today), otherwise a temporary file is started, the text is collected
     with message_text_input and the file name is kept at +0x201.
 Returns 1, or what the routine it hands over to returns.
-Original address: 2:A73A.
 */
 #endif
 STATIC int slaughter_menu_command(void) /* slaughter menu key commands */
@@ -7339,7 +7222,6 @@ IGM that is loaded: its name, its module number and one more.  The steps:
     returned.  If the list is missing or the IGM is not loaded, the
     player is told.
 Returns 1 on every other path.
-Original address: 0x0040B4BE.
 */
 #else
 /*
@@ -7364,7 +7246,6 @@ IGM that is loaded: its name, its module number and one more.  The steps:
     returned.  If the list is missing or the IGM is not loaded, the
     player is told.
 Returns 1 on every other path.
-Original address: 2:AD46.
 */
 #endif
 STATIC int other_places_command(void) /* other places menu and IGM launcher   */
@@ -7647,7 +7528,6 @@ STATIC int other_places_command(void) /* other places menu and IGM launcher   */
 /*
 Import the NT text accounts into PLAYER.DAT, converting each record field.
 Returns 0 after closing both files and removing CONVERT.TXT; updates file_line.
-Original address: 0x0040B98D.
 */
 STATIC int convert_player_records(void) {
   FILE *out;
@@ -7821,7 +7701,6 @@ order the routine tests:
   * L: a list screen (show_warrior_list, substate 0x15) that comes back here
     when finished; P: the online list.
 Returns 1, or what the routine it hands over to returns.
-Original address: 0x0040C141.
 */
 #else
 /*
@@ -7849,7 +7728,6 @@ order the routine tests:
   * L: a list screen (show_warrior_list, substate 0x15) that comes back here
     when finished; P: the online list.
 Returns 1, or what the routine it hands over to returns.
-Original address: 2:B2B0.
 */
 #endif
 int intro_menu_command(void) /* title screen key commands            */
@@ -8094,7 +7972,6 @@ user's line drops while the game is running: it points the per-channel
 records and the player record at the user, runs player_leaves_realm to
 save the player and tell the others, flushes output, clears the channel
 character mode (btuchi, btutru) and turns the echo back on.  Returns 0.
-Original address: 0x0040C8A8.
 */
 #else
 /*
@@ -8103,7 +7980,6 @@ user's line drops while the game is running: it points the per-channel
 records and the player record at the user, runs player_leaves_realm to
 save the player and tell the others, flushes output, clears the channel
 character mode (btuchi, btutru) and turns the echo back on.  Returns 0.
-Original address: 2:B857.
 */
 #endif
 int game_hangup_routine(void) /* line dropped: the player leaves      */
@@ -8131,7 +8007,6 @@ others gets LORDIMES (in the Jabber Room) or LORDGMES with the sender's
 name.  Walks all users, skips those who are not logged on, those whose
 player record has no name and the sender; select_current_user restores
 the kernel's pointers afterwards.
-Original address: 0x0040C923.
 */
 #else
 /*
@@ -8142,7 +8017,6 @@ others gets LORDIMES (in the Jabber Room) or LORDGMES with the sender's
 name.  Walks all users, skips those who are not logged on, those whose
 player record has no name and the sender; select_current_user restores
 the kernel's pointers afterwards.
-Original address: 2:B908.
 */
 #endif
 void bellow_to_everyone(void) /* shout the typed line to everyone     */
@@ -8216,7 +8090,6 @@ flushed first; each other logged-on player whose record holds a name
 gets the text (colour codes translated), after a blank line unless he
 is in the Jabber Room (state 0xC3), and it is injected into his line
 (injoth).  Used for the departure line of player_leaves_realm.
-Original address: 0x0040CAF2.
 */
 STATIC void announce_to_other_players(            /* text to all the other players        */
                                       char *text) /*   the line to send */
@@ -8227,7 +8100,6 @@ flushed first; each other logged-on player whose record holds a name
 gets the text (colour codes translated), after a blank line unless he
 is in the Jabber Room (state 0xC3), and it is injected into his line
 (injoth).  Used for the departure line of player_leaves_realm.
-Original address: 2:BB2B.
 */
 STATIC void announce_to_other_players(/* text to all the other players        */
                                       char* text) /*   the line to send */
@@ -8297,7 +8169,6 @@ kept in +0x277 and the answer buffer is set to the Y or N choice.  When
 the list is used up, a "not found" text is shown, the menu is redrawn,
 and the search state is reset (+0x247, +0x277 and +0x281 to -1, state
 +0x27B to 0x14).
-Original address: 0x0040CBDF.
 */
 #else
 /*
@@ -8310,7 +8181,6 @@ kept in +0x277 and the answer buffer is set to the Y or N choice.  When
 the list is used up, a "not found" text is shown, the menu is redrawn,
 and the search state is reset (+0x247, +0x277 and +0x281 to -1, state
 +0x27B to 0x14).
-Original address: 2:BC92.
 */
 #endif
 STATIC void find_next_matching_name(
@@ -8372,7 +8242,6 @@ deleted and the other players are told that he has left.  The list entry
 is marked as not online and the player record is cleared (name, state
 words, account numbers).  Finally, when the configuration record asks
 for it (+0x180), a flag bit of the kernel's user structure is cleared.
-Original address: 0x0040CD46.
 */
 #else
 /*
@@ -8383,7 +8252,6 @@ deleted and the other players are told that he has left.  The list entry
 is marked as not online and the player record is cleared (name, state
 words, account numbers).  Finally, when the configuration record asks
 for it (+0x180), a flag bit of the kernel's user structure is cleared.
-Original address: 2:BDF9.
 */
 #endif
 void player_leaves_realm(void) /* save, tell the others, clear record  */
@@ -8461,7 +8329,6 @@ screen of the user's substate.  In the order it works:
     keyboard mode is set again and, when mail is waiting for the player,
     the user is stopped with the news first (state 0x2E, any key).
 Returns 1 to stay in the game, 0 to leave it, or the screen's result.
-Original address: 0x0040CE51.
 */
 #else
 /*
@@ -8503,7 +8370,6 @@ screen of the user's substate.  In the order it works:
     keyboard mode is set again and, when mail is waiting for the player,
     the user is stopped with the news first (state 0x2E, any key).
 Returns 1 to stay in the game, 0 to leave it, or the screen's result.
-Original address: 2:BF00.
 */
 #endif
 int game_input_routine(void) /* input routine (sttrou)               */
@@ -9352,14 +9218,12 @@ check_result:
 Finish-up routine of the module (struct module finrou, called when the
 system shuts down): deletes the temporary list file IGMLIST.DAT and
 closes the module's message file.
-Original address: 0x0040E2A7.
 */
 #else
 /*
 Finish-up routine of the module (struct module finrou, called when the
 system shuts down): deletes the temporary list file IGMLIST.DAT and
 closes the module's message file.
-Original address: 2:D498.
 */
 #endif
 void game_shutdown_routine(void) /* finish-up (system shutdown) routine  */
@@ -9376,7 +9240,6 @@ and channel records current, shows the user the prompt the game is at
 (unless the player's +0x3BC is 3 or +0x27B is 0xC3), sends the output
 buffer to that user and puts the current records back as they were.
 Always returns 1.
-Original address: 0x0040E2BF.
 */
 #else
 /*
@@ -9386,7 +9249,6 @@ and channel records current, shows the user the prompt the game is at
 (unless the player's +0x3BC is 3 or +0x27B is 0xC3), sends the output
 buffer to that user and puts the current records back as they were.
 Always returns 1.
-Original address: 2:D4C0.
 */
 #endif
 int redisplay_prompt_for_user(void) /* inject output into another user      */
@@ -9420,7 +9282,6 @@ int redisplay_prompt_for_user(void) /* inject output into another user      */
 Reads one sizeof(struct chan)-byte record of a player file into a buffer: when the
 file exists it is opened, the record is found by its number times the
 record size, read, and the file closed.
-Original address: 0x0040E370.
 */
 STATIC void read_record_from_file(               /* read record number N of a file       */
                                   char *rec_buf, /*   buffer for the record */
@@ -9430,7 +9291,6 @@ STATIC void read_record_from_file(               /* read record number N of a fi
 Reads one 0xEC-byte record of a player file into a buffer: when the
 file exists it is opened, the record is found by its number times the
 record size, read, and the file closed.
-Original address: 2:D5AC.
 */
 STATIC void read_record_from_file(/* read record number N of a file       */
                                   char* rec_buf, /*   buffer for the record */
@@ -9471,7 +9331,6 @@ into text first and passed to the message as its macros.  A player
 at a pause (+0x249 is 1, or +0x21F is above 0 while +0x23B is 0) only
 gets the pause message.  Any other prompt is shown as it is, with
 the player's name.  Output is flushed before and after.
-Original address: 0x0040E3C3.
 */
 void show_prompt_with_figures(          /* show the current prompt, filled in   */
 #else
@@ -9484,7 +9343,6 @@ into text first and passed to the message as its macros.  A player
 at a pause (+0x249 is 1, or +0x21F is above 0 while +0x23B is 0) only
 gets the pause message.  Any other prompt is shown as it is, with
 the player's name.  Output is flushed before and after.
-Original address: 2:D645.
 */
 void show_prompt_with_figures(/* show the current prompt, filled in   */
 #endif
@@ -9802,7 +9660,6 @@ A substate that is not listed leaves the record as it was.  Special cases:
   * BARPMT and BAR2PMT (0xA7, 0xA5) share one arm; GEMS (0x91) has no
     keys.
 The shared arms are entered with goto, as the original's code is laid out.
-Original address: 0x0040F005.
 */
 #else
 /*
@@ -9830,7 +9687,6 @@ A substate that is not listed leaves the record as it was.  Special cases:
   * BARPMT and BAR2PMT (0xA7, 0xA5) share one arm; GEMS (0x91) has no
     keys.
 The shared arms are entered with goto, as the original's code is laid out.
-Original address: 2:E1BB.
 */
 #endif
 void set_menu_keys_for_state(void) {
@@ -10127,7 +9983,6 @@ RTSLORD\PLAYER.DAT into the current channel, makes the hot-key list for
 the new substate (set_menu_keys_for_state) and shows the Other Places
 menu.  This test runs after the dispatch, so a handler can set the
 substate to 0x7D00 and have it take effect at once.
-Original address: 0x0040FD15.
 */
 #else
 /*
@@ -10152,7 +10007,6 @@ RTSLORD\PLAYER.DAT into the current channel, makes the hot-key list for
 the new substate (set_menu_keys_for_state) and shows the Other Places
 menu.  This test runs after the dispatch, so a handler can set the
 substate to 0x7D00 and have it take effect at once.
-Original address: 2:ED58.
 */
 #endif
 STATIC int dispatch_screen_by_state(void) {
