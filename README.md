@@ -28,13 +28,10 @@ python3 build.py --target utils  # support utilities only
 
 Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `utils/`, or `docs/`.
 
-## Known Original Bugs & DOS/NT Divergences (For Future Light-Patch Pass)
+## Historical Bugs & DOS/NT Notes
 
-> Kept verbatim in this repository to preserve byte-exactness (`cmp -s` exit 0). Planned for cleanup in a future light-patch branch.
+> Original quirks are preserved on the `byte-exact` tag; all applied fixes are listed under **Release Notes** below.
 
-- **Corrupted string literals (lazy search-and-replace of `long`/`short`):**
-  - `RTSLORD2.C`: `"\n  `2You talk so LONG the press gets bored and"`
-  - `RTSLORD2.C`: `"  head, as LONG as I have a breath in me"`
 - **Preserved original bugs / `(sic)` quirks:**
   - `RTSLORD.C`: /* (sic) counts records copied, never read; written volatile only so the compiler keeps the counter the original code increments */
   - `RTSLORD.C`: /* (sic) BCC32 exits nested scopes to this shared tail; an inner break cannot reach it without extra control flow (repair). */
@@ -46,7 +43,6 @@ Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `
   - *Build and check:*
     - No separate data units: variables are typed C in `RTSLORD.C`; literals are in the functions using them.
     - Registration logic is ordinary C in `RTSLORD2.C`. No code is printed by the build or listed here.
-
 
 ## Release Notes (Patched / Dual-Platform)
 
