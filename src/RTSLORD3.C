@@ -50,15 +50,16 @@ module is shown as in an IGM.  The line gives the marker, the padded
 name, the time field (+0x26E), the level and the place.
 */
 #endif
+/* List online players with their level and current activity. */
 void show_online_list(void) /* show the online list                 */
 {
 #ifdef GCWINNT
   volatile int unused1, unused2, unused3;
 #endif
-  char marker;
-  char name_ansi[150];
-  char name_pad[150];
-  char where[150];
+  char marker; /* roster marker printed before the character name */
+  char name_ansi[150]; /* display name with ANSI colour sequences */
+  char name_pad[150]; /* name padded to the display width */
+  char where[150]; /* formatted description of the player's location */
 
   /* the heading, then every user line in turn */
 #ifndef GCWINNT
@@ -276,6 +277,7 @@ entry form one condition: separate "continue" statements made the
 compiler keep the entry's address in a register (4:10BB).
 */
 #endif
+/* Page through players staying in the fields. */
 void show_field_people_list(void) /* list: people in the field            */
 {
 #ifdef GCWINNT
@@ -292,8 +294,8 @@ void show_field_people_list(void) /* list: people in the field            */
   char kind[10], mark[10]; /* class colour and letter, flag */
   long bestval;            /* best figure so far            */
   int page[2];             /* [0] a zero, [1] names a page  */
-  char tint[20], online[20], score_txt[20];
-  char name_txt[150], rank_txt[100], state_txt[20];
+  char tint[20], online[20], score_txt[20]; /* colour prefix used in the output */
+  char name_txt[150], rank_txt[100], state_txt[20]; /* character name as display text */
 #endif
 
 #ifdef GCWINNT
@@ -628,6 +630,7 @@ the same: rank by the figure at +0x34, show a page of WHOBDY lines, step
 on with PAUSE1, and put back the sub-state saved at +0x245 at the end.
 */
 #endif
+/* Page through players staying at the inn. */
 void show_inn_people_list(void) /* list: people in the inn              */
 {
 #ifdef GCWINNT
@@ -644,8 +647,8 @@ void show_inn_people_list(void) /* list: people in the inn              */
   char kind[10], mark[10]; /* class colour and letter, flag */
   long bestval;            /* best figure so far            */
   int page[2];             /* [0] a zero, [1] names a page  */
-  char tint[20], online[20], score_txt[20];
-  char name_txt[150], rank_txt[100], state_txt[20];
+  char tint[20], online[20], score_txt[20]; /* colour prefix used in the output */
+  char name_txt[150], rank_txt[100], state_txt[20]; /* character name as display text */
 #endif
 
 #ifdef GCWINNT
@@ -1004,6 +1007,8 @@ register (mov dx,ax before the compare), which a bare comparison of the
 expression does not give.
 */
 #endif
+/* The daily news about the two married characters of the game: the barmaid
+ * (the wife) and the bard (the husband). */
 void write_spouse_news(void) /* daily news about the spouses         */
 {
   int roll;       /* which event happened          */
@@ -1011,7 +1016,7 @@ void write_spouse_news(void) /* daily news about the spouses         */
   char path[50];  /* the player's news file        */
   char text[120]; /* one line being built          */
 #ifdef GCWINNT
-  int pick;
+  int pick; /* the roll of 10 (only tested) */
   do {
     do { /* the roll of 10 (only tested)  */
 #else
@@ -1701,6 +1706,8 @@ Compiler note: the B arm jumps into the A arm's ending (goto),
 as the original does; the ending is not written a second time.
 */
 #endif
+/* The scene of state 0x5C, the bedroom of a married player (prompt MARW:
+ * the player finds the partner asleep in the bed). */
 int marriage_bedroom_scene(void) /* the bedroom scene of a marriage      */
 {
   int roll1, roll2; /* the two rolls of 10           */
@@ -1888,6 +1895,7 @@ player is the property of the bard, a link of -3 that the player
 belongs to the barmaid.  Nobody married gives one line of its own.
 */
 #endif
+/* The list of marriages, the Conjugality list (heading MARHEAD). */
 void list_marriages(void) /* list: who is married to whom         */
 {
 #ifdef GCWINNT
@@ -2051,6 +2059,8 @@ the file is trimmed to its last 18 lines.  Both go back to the tavern
 2 and the prompt BARSAY asks for it.
 */
 #endif
+/* State 0xA5, the conversation at the bar of the Darkcloak Tavern (prompt
+ * BAR2PMT). */
 int bar_conversation(void) /* the conversation at the bar          */
 {
   char text[300]; /* one line for the file         */
@@ -2153,6 +2163,7 @@ E is the entry of the next screen (state 0x1A, keys saved, function
 4:3C7D); R or Q leaves for the armour shop (state 0xD2).
 */
 #endif
+/* State 0x10B, the Darkcloak Tavern (screen CLOAK). */
 int darkcloak_tavern(void) /* the Darkcloak Tavern                 */
 {
   char path[80]; /* the conversation file         */
@@ -2291,6 +2302,8 @@ and the accepted bet.  The gold updates are written out in each arm and
 the compiler merges them.
 */
 #endif
+/* The gambling scene with the old man of the inn (state 0x10A; messages
+ * GAM1 and GAM2). */
 int gamble_with_old_man(void) /* gambling with the old man            */
 {
   long amt;        /* the bet typed, then a roll   */
@@ -2625,6 +2638,8 @@ Compiler note: D and L jump back into the K arm's ending (goto),
 as the original does.
 */
 #endif
+/* The menu of the inn's talk with Chance, state 0x110 (message GETINT2,
+ * "tired of what you do?"). */
 int chance_pick_career(void) /* a question put by Chance             */
 {
   usrptr->substt = 272;
@@ -2702,6 +2717,7 @@ which keeps the compiler from merging their prompt with the one of R or
 Q; the typed line and R or Q share the menu lines through the label again.
 */
 #endif
+/* The talk with Chance, the bartender (state 0x10D, message CHANCE). */
 int talk_with_chance(void) /* the talk with Chance                 */
 {
   usrptr->substt = 269;
@@ -2819,6 +2835,7 @@ elements of one local array, as in 4:08DF, and the tests that skip an
 entry form one condition.
 */
 #endif
+/* Show the rankings available through the old man's inn encounter. */
 void show_old_mans_rankings(void) {
 #ifdef GCWINNT
   do {
@@ -2836,8 +2853,8 @@ void show_old_mans_rankings(void) {
   long bestval;            /* best figure so far            */
   long extra;              /* the figure at +0x3C           */
   int page[2];             /* [0] a zero, [1] names a page  */
-  char tint[20], online[20], score_txt[20], extra_txt[20];
-  char name_txt[150], rank_txt[100], state_txt[20];
+  char tint[20], online[20], score_txt[20], extra_txt[20]; /* colour prefix used in the output */
+  char name_txt[150], rank_txt[100], state_txt[20]; /* character name as display text */
 #endif
 
 #ifdef GCWINNT
@@ -3172,6 +3189,8 @@ The table of the armour shop: armour number 1 to 15 gives the name
 number changes nothing.
 */
 #endif
+/* Return the selected armour's name, price, and defence through output
+ * arguments. */
 void armour_table(              /* armour number to its data            */
                   int armour,   /*   armour number, 1 to 15             */
 #ifdef GCWINNT
@@ -3289,6 +3308,8 @@ to 15 gives the name (copied to NAME), the price (a long) and the
 attack value.  An unknown number changes nothing.
 */
 #endif
+/* Return the selected weapon's name, price, and attack power through output
+ * arguments. */
 void weapon_table(             /* weapon number to its data            */
                   int weapon,  /*   weapon number, 1 to 15             */
 #ifdef GCWINNT
@@ -3448,6 +3469,7 @@ arm and the amount arms; each arm that finishes the call says
 return(1) and the compiler merges the shared ending.
 */
 #endif
+/* The bank of the realm (state 0x44). */
 int bank_menu(void) /* the bank                             */
 {
   char sirma[8];      /* "sir" or "ma'am" for the text */
@@ -3688,6 +3710,7 @@ has the first strike.  Returns 0 when LENEMY.DAT cannot be opened, else
 what the fight routine returns.
 */
 #endif
+/* Start a fight with a random enemy of the area. */
 int start_forest_fight(          /* start a fight with an enemy          */
                        int area) /*   area number, 1 to 12               */
 {
@@ -3793,6 +3816,7 @@ Compiler note: the first table is the then-part and the second
 the else-part of one if; no arm returns early.
 */
 #endif
+/* Write the character's appearance description into the caller's buffer. */
 void describe_looks(int sex,    /* 0 for a man                  */
                     int charm,  /* looks score, 1 to 99         */
 #ifdef GCWINNT
@@ -4547,6 +4571,8 @@ to the armour shop), C asks how many points to heal (HEALHOW) and H
 heals as many as the player can pay for, up to the maximum.
 */
 #endif
+/* The healer (state 0x11A, or 0xD2 when the player came from the armour
+ * shop). */
 int healer_menu(void) /* the healer                           */
 {
   long amt;          /* the amount typed             */
@@ -4701,6 +4727,7 @@ cleared first) and the editor of 2:653E starts, otherwise "No
 PLAYER.DAT found" is shown.
 */
 #endif
+/* The menu of the sysop's editors (state 0xF9, keys QXPGSKIU). */
 int sysop_editor_menu(void) /* the sysop's editor menu              */
 {
   char path[80]; /* the player file              */
@@ -4802,6 +4829,7 @@ the bar screen (state 0xCF; the key C does so too).  The key A starts a
 new line: +0x3BC is set to 2 and the prompt BARSAY asks for it.
 */
 #endif
+/* State 0xA7, the wall of wisdom at the bar (prompt BAR2PMT's twin). */
 int bar_wisdom_wall(void) /* the wall of wisdom at the bar        */
 {
   char path[80];  /* the wisdom file               */
@@ -4907,6 +4935,7 @@ created from one of five starting lines when it is missing) and D
 shows the daily log.
 */
 #endif
+/* The inn screen (state 0xCF). */
 int inn_menu(void) /* the inn: keys of the inn screen      */
 {
   char path[80]; /* BAR.TXT, the wall of wisdom   */
@@ -5071,6 +5100,8 @@ larger long at +0x34.  The entry's sex byte (+0x15) picks the title
 (0 is a King).  Returns the index of the entry, or 0 with "Nobody!"
 when the path of BAR.TXT, which is built first and never used, is null.
 */
+/* Find the ruler of the realm and writes "King <name>" or "Queen <name>"
+ * into the caller's text. */
 int find_king_or_queen(char *out) /* find the ruler, King or Queen        */
 #else
 /*
@@ -5082,6 +5113,8 @@ larger long at +0x34.  The entry's sex byte (+0x15) picks the title
 (0 is a King).  Returns the index of the entry, or 0 with "Nobody!"
 when the path of BAR.TXT, which is built first and never used, is null.
 */
+/* Find the ruler of the realm and writes "King <name>" or "Queen <name>"
+ * into the caller's text. */
 int find_king_or_queen(char* out) /* find the ruler, King or Queen        */
 #endif
 {
@@ -5194,6 +5227,7 @@ comes from find_player_by_account (the others call list_flag_set).  Q
 or the end of the list restores the saved sub-state.
 */
 #endif
+/* Display the paged warrior roster. */
 void show_warrior_list(void) /* list of the warriors                 */
 {
 #ifdef GCWINNT
@@ -5210,8 +5244,8 @@ void show_warrior_list(void) /* list of the warriors                 */
   char kind[10], mark[10]; /* class colour and letter, flag */
   long bestval;            /* best figure so far            */
   int page[2];             /* [0] a zero, [1] names a page  */
-  char tint[20], online[20], score_txt[20];
-  char name_txt[150], rank_txt[100], state_txt[20];
+  char tint[20], online[20], score_txt[20]; /* colour prefix used in the output */
+  char name_txt[150], rank_txt[100], state_txt[20]; /* character name as display text */
 #endif
 
 #ifdef GCWINNT
@@ -5561,6 +5595,8 @@ chatwall) and 2 does the same for the Darkcloak Tavern's wall.  Each
 action ends by showing the menu screen (message 46).
 */
 #endif
+/* The sysop's clean-up menu (state 0x102, from the key U of the sysop
+ * editor menu). */
 int sysop_cleanup_menu(void) /* sysop clean-up menu                  */
 {
   int i;          /* account being cleaned         */
@@ -5664,6 +5700,7 @@ Every scan of the players in the room remembers the channel number in slot
 first; only the duel needs it.
 */
 #endif
+/* The chat room of the inn, the "jabber room" (state 0x75). */
 int jabber_room_command(void) /* chat room of the inn: commands       */
 {
 #ifdef GCWINNT
